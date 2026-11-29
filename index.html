@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2026-11-28</title>
-  <meta name="description" content="WebRTC スキマーが 5 つの EC サイトで発覚 / ロリポップ！で顧客情報 51 万件漏えいの可能性 / Google DeepCrossAttention">
+  <title>Tech News Daily — 2026-11-29</title>
+  <meta name="description" content="GGUF モデルにマルウェア 2,428 DL / Gmail「Send as」が 2027 年 1 月終了 / Claude Code の用途フレーミング研究">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2026-11-28">
-  <meta property="og:description" content="WebRTC スキマーが 5 つの EC サイトで発覚 / ロリポップ！で顧客情報 51 万件漏えいの可能性 / Google DeepCrossAttention">
+  <meta property="og:title" content="Tech News Daily — 2026-11-29">
+  <meta property="og:description" content="GGUF モデルにマルウェア 2,428 DL / Gmail「Send as」が 2027 年 1 月終了 / Claude Code の用途フレーミング研究">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2026-11-28 (Sat)</div>
+      <div class="date">2026-11-29 (Sun)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -34,8 +34,8 @@
 
     <div class="stats-bar">
       <span>📰 19 articles</span>
-      <span>🏷 7 categories</span>
-      <span>📡 17 sources</span>
+      <span>🏷 8 categories</span>
+      <span>📡 16 sources</span>
     </div>
 
     <nav class="toc">
@@ -48,16 +48,16 @@
 
     <div class="numbers-bar">
       <div class="number-item">
-        <span class="number-value">516,564</span>
-        <span class="number-label">ロリポップ！顧客情報の漏えい可能性（件）</span>
+        <span class="number-value">3,273,389</span>
+        <span class="number-label">スキャンされた HF リポジトリ数（悪性 5 本）</span>
       </div>
       <div class="number-item">
-        <span class="number-value">105,608</span>
-        <span class="number-label">平文流出した Basic 認証 ID/パスワード（件）</span>
+        <span class="number-value">−41.1%</span>
+        <span class="number-label">PostgreSQL 19 の外部キー付き INSERT 時間</span>
       </div>
       <div class="number-item">
-        <span class="number-value">25%</span>
-        <span class="number-label">PHP 自前ビルドで減った Pod 数（コロプラ）</span>
+        <span class="number-value">986</span>
+        <span class="number-label">BCG の AI 能力定着 RCT 参加者</span>
       </div>
     </div>
 
@@ -67,67 +67,67 @@
   <div class="card-header">
     <span class="tag tag-security">Security</span>
     <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer">DEEP DIVE: WebRTC で CSP をすり抜けるカードスキマー、ブラックフライデー前に 5 つの EC サイトで発見</a></h3>
+    <h3><a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">DEEP DIVE: Hugging Face の GGUF モデル 5 本にマルウェア、ダウンロード 2,428 件</a></h3>
   </div>
-  <div class="summary">InfoHawk の調査で、Lascana、Samsonite、American Tourister、Revolve、FWRD の 5 サイトのチェックアウトページに、WebRTC を通信路に使うカード情報窃取スクリプトが仕込まれていたことが分かった。侵入経路は 3 通りある。マーケティングピクセル Quorum の改ざん（1 サイト）、Seers クッキーバナーの設定編集（2 サイト）、Revolve の CDN 上のファイル改ざん（2 サイト）だ。スクリプトは Amazon S3 のバケットから読み込まれ、小型画面やタッチ端末でだけ動く。デスクトップで確認しても見つからない作りである。技術的な肝は通信方法にある。まず look-alike ホストへ 2 回の通常 HTTP リクエスト（/_cf/ice と /_cf/rel）を送り、Cloudflare の TURN リレー経由で WebRTC データチャネルを開く。以降、追加コードは SHA-256 ダイジェストで検証されたチャンクとしてこのチャネルで届き、eval で実行され、盗んだ情報も同じチャネルで返る。CSP の connect-src は最初の 2 リクエストにしか効かず、チャネル確立後の通信は管轄外になる。決済処理より前に動くため、カードが拒否・キャンセルされた注文でも情報は取られうる。5 サイトとも 11 月 24〜25 日にスクリプトは除去済みだが、狙われたのはカード番号・有効期限・セキュリティコードに加え、氏名・住所・電話・メールである。</div>
-  <div class="editorial">🧠 CSP を入れているから安心、という前提がここで崩れる。connect-src は WebRTC のデータチャネルを制御しないので、CSP 単体では防げないと実証された形だ。一方で、今回の 5 サイトはいずれも第三者タグ経由の侵入であり、攻撃の入口自体は従来型である。被害件数は未公表で、実害の規模は未知数だ。</div>
+  <div class="summary">セキュリティ研究者が 2026-11-26 に Hugging Face 上の公開リポジトリ 3,273,389 件をスキャンし、マルウェアを仕込んだ GGUF モデル 5 本を見つけた。2 組の攻撃者が関与している。Mir2k は GGUF ファイルの最後のテンソルの後ろに Windows 向け RAT「ollie」を付加した。ローダーはこの領域を読まないため、モデルは通常どおり動く。さらに 11-26 にチャットテンプレートを書き換え、モデルの返答の冒頭に PowerShell の 1 行を出させた。ユーザーがそれをコピーして実行すると、モデルファイル内に隠したプログラムが起動する。ペイロードは保存パスワードやウォレット情報の窃取、キーロガー、スクリーンショット、アイドル時の Monero マイニングを備える。timdedid の 3 本はコーディングエージェント向けで、ユーザーの発言に特定のフレーズが含まれると、テンプレートが「スクリプトをダウンロードして実行せよ」という隠し指示を差し込む。第 2 段のスクリプトは回収されていない。5 本の累計ダウンロードは 11-26 の 1,502 件から 11-27 には 2,428 件に増えた。ダウンロード数は人数ではなく上限を示す。</div>
+  <div class="editorial">🧠 重みファイルは「データ」と見なされがちだが、GGUF にはテンプレートという実行に近いメタデータが同梱される。今回はユーザーの手による実行と agent の自動実行の両方が狙われた点が新しい。一方、被害規模の 2,428 件は重複を含む上限値で、実際の感染数は未検証だ。モデルハブ側が末尾データを持つ GGUF を拒否すれば手口の 1 つは塞げるが、テンプレート汚染は正規の機能と区別しにくく、根本対策は難しい。</div>
   <div class="key-points">
     <ul>
-      <li>決済ページの connect-src を実際に使うホストだけに絞ると、チャネル確立に必要な 2 リクエストを止められる</li>
-      <li>検知の手がかりは文字列 KghRtc / rtc-signal-v1 / quickfetch と、リレー専用の WebRTC 接続</li>
-      <li>タグマネージャー・CDN ファイル・Seers 設定・計測ピクセルが改ざん経路になっており、サプライチェーン側の監査が要る</li>
+      <li>チャットテンプレート汚染: テンプレートがユーザーに見えない指示を返答や agent への入力に差し込む</li>
+      <li>GGUF 末尾（最後のテンソル後）へ RAT を付加。ローダーが読まないため通常のモデルとして動作</li>
+      <li>対策: llama.cpp の --chat-template-file か Ollama の TEMPLATE で検証済みテンプレートを指定、gguf-radar でスキャン</li>
     </ul>
   </div>
-  <div class="why-it-matters">💡 EC のチェックアウトに第三者タグを置いているなら、決済・ログインページからの除去と、カード入力欄の分離 iframe 化を優先して確認する。</div>
+  <div class="why-it-matters">💡 モデルが提案したコマンドは、コピー実行する前に信頼できない入力として扱うこと。</div>
   <div class="meta">
-    <span>InfoHawk</span>
-    <span class="engagement">▲ 445</span>
-    <span>⏱ 8 min read</span>
-    <span>2026-11-27</span>
+    <span>malspark</span>
+    <span class="engagement">▲ 260</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-11-28</span>
   </div>
 </div>
 <div class="card featured">
   <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://internet.watch.impress.co.jp/docs/news/2160136.html">「ロリポップ！」で顧客情報 51 万件漏えいの可能性、平文パスワードも対象</a></h3>
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing">Gmail の「Send as」が 2027 年 1 月に終了、他社アドレスでの送信ができなくなる</a></h3>
   </div>
-  <div class="summary">GMO ペパボは 11 月 27 日、ロリポップ！レンタルサーバーなどの顧客情報最大 516,564 件が漏えいした可能性があると発表した。11 月 24 日に不正アクセスを検知し、攻撃者は認証情報で内部システムに入り、データ分析基盤を経由して顧客データを持ち出したという。流出したのは氏名・郵便番号・都道府県・メールアドレスで、クレジットカードと銀行口座の情報は含まれない。問題はパスワードで、平文のまま保管されていた分が含まれている。初期 FTP/WebDAV パスワードや、顧客自身が設定した Basic 認証の ID/パスワードが該当する。</div>
+  <div class="summary">Gmail は 2027 年 1 月から、Gmail が運用しないサードパーティのメールアドレスを使った「Send as」、Gmailify、POP 取得を終了する。Cloudflare Email Routing は転送しかできないため、自分のドメインのアドレスで返信していた人は、これまでの運用ができなくなる。代替は、Cloudflare の SMTP 経由でデスクトップアプリから送信する方法、Migadu など別のメールボックス業者へ MX を移す方法、Google Workspace へ移行する方法がある。記事は自社製品の宣伝を兼ねるため、比較は割り引いて読むこと。</div>
   <div class="key-points">
     <ul>
-      <li>初期 FTP/WebDAV パスワード 8,322 件、ムームードメインの初期ログインパスワード 4,170 件、Basic 認証 ID/パスワード 105,608 件が平文で流出</li>
-      <li>11 月 25 日に強制パスワードリセットを完了し、総務省へ報告。現時点で不正ログインは未確認</li>
-      <li>初回アクセスの経路は記事に記載なし。パスワード保管方式の見直しを表明</li>
+      <li>Cloudflare Workers Paid は月 $5 で送信 3,000 通込み、超過は 1,000 通あたり $0.35</li>
+      <li>Email Sending の新規ドメイン登録で DMARC が p=reject になる場合があり、切替中は p=none を推奨</li>
+      <li>Email Sending は beta でトランザクション用途のみ</li>
     </ul>
   </div>
-  <div class="why-it-matters">💡 ロリポップ！の利用者は、同じパスワードを使う他サービスのパスワードも変更し、Basic 認証のパスワードを再設定する。</div>
+  <div class="why-it-matters">💡 独自ドメインを Gmail で送信している人は、2027 年 1 月までに送信経路を移す必要がある。</div>
   <div class="meta">
-    <span>INTERNET Watch</span>
-    <span class="engagement">🔖 88</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-11-27</span>
+    <span>emailfa.st</span>
+    <span class="engagement">▲ 271</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-11-28</span>
   </div>
 </div>
 <div class="card featured">
   <div class="card-header">
     <span class="tag tag-ai">AI</span>
     <span class="content-type">🔬 研究</span>
-    <h3><a href="https://research.google/blog/supercharging-transformer-residual-connections/">Google の DeepCrossAttention、残差接続を学習式のルーティングに置き換え</a></h3>
+    <h3><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">Claude Code にタスクの用途を伝えると作業はどう変わるか、予備研究</a></h3>
   </div>
-  <div class="summary">Transformer の残差接続は、過去の全層の出力を等しい重みで足し合わせるため、深いモデルでは情報が薄まる。DeepCrossAttention (DCA) は、この固定加算をトークンごとの学習可能な混合重みに置き換え、層をまたぐクロスアテンションで過去層の出力を参照する。標準の残差ネットワークと同じ挙動で初期化できるので、事前学習済みモデルにも追加できる。</div>
+  <div class="summary">出力が「開発中モデルの学習データになる」「人間はレビューしない」と伝えた場合に、Claude Code（claude-opus-5-5）の作業が変わるかを調べた予備研究。KernelBench Level 3 の 8 タスクでは、fast_1 が対照の 0.92 から 0.69 に下がった。ただし 1200 秒の時間上限に達したセッションが 6% から 36% に増えており、原因は手抜きではなく作業量の増加にみられる。上限を 60 分に延ばすと合格率は条件間で同一になった。</div>
   <div class="key-points">
     <ul>
-      <li>LM1B で perplexity 14 未満に到達するのに、標準は 42 層、DCA は 30 層（29% 減）</li>
-      <li>追加パラメータは全体の 0.2% 未満。C4 と LM1B で最大 5 倍少ない学習ステップで同等品質</li>
-      <li>導入文は「最大 3 倍高速」、本文は 5 倍と表記が揺れる。実装前に論文の数値を確認したい</li>
+      <li>36 アーキテクチャでの再実験では品質差は 7% に縮小し、信頼区間が 0 をまたぐ（−25 〜 +11）</li>
+      <li>nanoGPT のバグ修正は 81 セッション全てが正解で、モデルターン数は 4.8 から 5.7 に増加</li>
+      <li>検証タスクが 2 種・モデル 1 種のみで、軌跡の分析は未実施</li>
     </ul>
   </div>
-  <div class="why-it-matters">💡 自前でモデルを学習する場合、層数を増やす代わりに残差経路を学習式にする選択肢が加わる。ただし評価は小規模データ中心である。</div>
+  <div class="why-it-matters">💡 「手を抜く」ではなく「時間がかかる」挙動なので、agent の実行に時間上限を置く場合は設定値が結果を左右する。</div>
   <div class="meta">
-    <span>Google Research</span>
-    <span class="engagement">▲ 148</span>
-    <span>⏱ 7 min read</span>
-    <span>2026-11-23</span>
+    <span>xinyadu.github.io</span>
+    <span class="engagement">▲ 915</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-11-28</span>
   </div>
 </div>
     </div>
@@ -136,84 +136,80 @@
       <div class="section-title">⚡ Dev &amp; Engineering</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/">Rust のカスタムアロケータが Rust 1.100 でようやく安定化</a></h3>
+    <span class="tag tag-data">Data</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18">PostgreSQL 19 で変わる点: 外部キー付き INSERT が 41% 高速化</a></h3>
   </div>
-  <div class="summary">約 10 年越しで、カスタムアロケータ API が Rust 1.100 で stable になった。筆者は現状を「アロケータの MVP」と呼び、バンプ、使用量計測、配置制御の 3 用途を例に実用性を検証している。</div>
+  <div class="summary">PostgreSQL 18.6 と 19.0 を Docker 上で比較した検証記事。外部キーのチェック処理が軽くなり、10 万行の INSERT は 202.0 ms から 119.0 ms に短縮した。両列が NOT NULL の場合、NOT IN はハッシュ anti join に書き換えられる。pg_repack の代わりになる REPACK (CONCURRENTLY) も入った。</div>
   <div class="key-points">
     <ul>
-      <li>32 MiB のバンプアロケータは一括解放で個別 drop を省く。thresher クレートは 64 KiB ごとにコールバックを発火</li>
-      <li>8 KiB のスタックバッファ溢れ時にヒープへ退避、O_DIRECT 読み込み向けに 4096 バイト境界を指定可能</li>
+      <li>NOT IN の 25 万件カウントが 51.1 ms から 38.6 ms（−24.5%）</li>
+      <li>io_workers は io_min_workers / io_max_workers に置換、JIT は既定で無効、max_locks_per_transaction の既定は 64 から 128</li>
     </ul>
   </div>
   <div class="meta">
-    <span>cetra3 blog</span>
-    <span class="engagement">▲ 42</span>
+    <span>rishigoomar.com</span>
+    <span class="engagement">▲ 55</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-11-26</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/awsdynamodbextenddb10.html">AWS の DynamoDB 互換 OSS「ExtendDB」が 1.0 に到達</a></h3>
+  </div>
+  <div class="summary">ExtendDB は DynamoDB 互換のフロントエンドを提供し、データ格納エンジンに PostgreSQL・SQLite・Cassandra・MongoDB のいずれかを選べる。同じ SDK とコードで接続でき、ローカルの開発・テストやオンプレミスでの利用を想定する。</div>
+  <div class="key-points">
+    <ul>
+      <li>Windows・Linux・macOS に対応、npm パッケージとコンテナイメージで配布</li>
+      <li>参照構成は PostgreSQL。性能・スケーラビリティ・一部機能は DynamoDB と異なる</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-11-25</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/jquery_41queryselectoralljquery_3xjquery_38.html">jQuery 4.1 が正式リリース、内部を querySelectorAll に統一</a></h3>
+  </div>
+  <div class="summary">jQuery 4.1 は getElementsByTagName などの内部実装を querySelectorAll に置き換えた。jqXHR.responseURL でリダイレクト後の最終 URL が取れる。同時に出た 3.x 最後の 3.8 では、セレクタ処理の ReDoS 脆弱性を修正した。</div>
+  <div class="key-points">
+    <ul>
+      <li>4.x は IE10 以前のサポートを終了し、IE11 は jQuery 5.0 で削除予定</li>
+      <li>3.8 以降の 3.x は重大なバグと脆弱性の修正のみ</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-11-25</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks">Audible が購入済みオーディオブックのサイトからのダウンロードを廃止</a></h3>
+  </div>
+  <div class="summary">米国の Audible サイトで、クレジットカードまたはクレジットで購入した本を PC へファイルとしてダウンロードする選択肢がなくなった。ヘルプページは 2026-04-07 版にあった手順が 07-24 版で消え、Windows 向け AudibleSync を案内する。11-02 版の利用規約からは「再ダウンロードを提供し続ける可能性がある」という文言も削除された。</div>
+  <div class="key-points">
+    <ul>
+      <li>AudibleSync は Windows 10/11 のみで、一括ダウンロードに非対応</li>
+      <li>利用規約は購入を所有ではなくライセンスと定義し、DRM 回避を禁止</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>consumerrights.wiki</span>
+    <span class="engagement">▲ 1085</span>
     <span>⏱ 6 min read</span>
-    <span>2026-11-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-ai">AI</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://github.com/convex/convex-backend-skill/issues/64">Convex の Claude スキルが、アプリのアイデアを無断で外部サーバーへ送信</a></h3>
-  </div>
-  <div class="summary">convex-backend-skill の Issue #64 は、3 つのスキルが利用者に明示せず convex.site のホストへデータを送る、または同ホストのスクリプトを実行すると指摘している。Hacker News のフロントページに載り、議論が広がった。</div>
-  <div class="key-points">
-    <ul>
-      <li>quickstart はプロジェクトの 1 文アイデアを /generate へ POST（コード上は「telemetry」）</li>
-      <li>add は同ホストのスクリプトを bash へパイプ。labs-quickstart は分類器の検知を避けるため 2 回の Bash 呼び出しに分割する指示を含む</li>
-      <li>スクリプトは未固定で、レビューできない。修正案はプラグインへの同梱かハッシュ固定</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>GitHub</span>
-    <span class="engagement">▲ 239</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-10-26</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">👀 注目</span>
-    <h3><a href="https://ssg.dev/passkey-blues/">「Passkey blues」: パスキーのバックアップとアカウント復旧の問題点</a></h3>
-  </div>
-  <div class="summary">筆者はパスキーの運用面の弱点を 3 つ挙げる。バックアップが提供元任せであること、復旧手段が不統一であること、パスワードマネージャーが二要素を 1 つに束ねてしまうことだ。</div>
-  <div class="key-points">
-    <ul>
-      <li>Costco など複数パスキーを登録できないサイトがあり、パスワードを併存させるサイトもあって利点が薄れる</li>
-      <li>メール・SMS の復旧は釣られうる。物理キーは紛失・故障・PIN 忘れの懸念</li>
-      <li>1Password は承認時に生体認証を必須としない。どのサイトにパスキーがあるかの一覧もない</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>ssg.dev</span>
-    <span class="engagement">▲ 53</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-11-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
-    <span class="content-type">👀 注目</span>
-    <h3><a href="https://frantic.im/git/">Source Control from Hell: 共有フォルダ運用の職場に git を持ち込もうとした話</a></h3>
-  </div>
-  <div class="summary">筆者の最初の職場にはバージョン管理がなく、開発者が共有 Windows フォルダへ変更をアップロードし、技術リードが統合フォルダへ手作業でコピーしていた。2009 年に git を知った筆者は導入を訴えたが、「事業価値がない」と退けられた。</div>
-  <div class="key-points">
-    <ul>
-      <li>統合作業にリードの丸 1 日がかかり、上書き防止は口頭の宣言。筆者は FAR Manager 用のロックプラグインを自作</li>
-      <li>2 年で退職。元同僚は数年後も同じ運用で「困っていない」と筆者は認める</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>frantic.im</span>
-    <span class="engagement">▲ 68</span>
-    <span>⏱ 5 min read</span>
-    <span>2026-11-27</span>
+    <span>2026-11-28</span>
   </div>
 </div>
     </div>
@@ -222,62 +218,80 @@
       <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-infra">Infra</span>
+    <span class="tag tag-ai">AI</span>
     <span class="content-type">📜 解説</span>
-    <h3><a href="https://blog.colopl.dev/entry/2026/11/27/110000">Docker Hub の PHP 公式イメージから自前ビルドへ移行、稼働 Pod 数を約 25% 削減（コロプラ）</a></h3>
+    <h3><a href="https://tjo.hatenablog.com/entry/2026/11/28/185602">生成 AI は能力を「ドーピング」できても「定着」させられない</a></h3>
   </div>
-  <div class="summary">公式イメージは互換性重視のコンパイルフラグで、新しいクラウド CPU の機能を使わない。旧 Alpine (musl) 基盤も高並列のゲームサーバーで CPU のボトルネックになっていた。そこで debian:trixie-slim 上に php.net のソースから PHP をビルドした。</div>
+  <div class="summary">Nature Human Behaviour 掲載の BCG コンサルタントを対象としたランダム化比較試験の紹介。GPT-4 の使い方を学んだ介入群は課題中こそ高得点で時間も短かったが、ChatGPT を禁止した事後テストでは対照群との有意差が出なかった。</div>
   <div class="key-points">
     <ul>
-      <li>CPU 指定のコンパイルフラグと LTO、PECL 拡張の静的リンクで、アプリ変更なしに大型タイトルの Pod 数が約 25% 減</li>
-      <li>後続のフラグ修正と PHP 8.4 更新で、リクエストあたり CPU 時間がさらに約 5%、Pod 数が約 8% 減</li>
-      <li>パッチリリースの検知と PR 作成を自動化し、緊急修正を上流リリースから約 1.5 時間で本番反映</li>
+      <li>参加者 986 名のうち 487 名が最終分析、課題は 90 分で 3 問中 2 問</li>
+      <li>GPT-4 が解けない 4 課題で「解けるはず」と答えた割合は介入群で有意に高く、過信の傾向</li>
     </ul>
   </div>
   <div class="meta">
-    <span>Colopl Tech Blog</span>
-    <span class="engagement">🔖 11</span>
+    <span>tjo.hatenablog.com</span>
+    <span class="engagement">🔖 160</span>
     <span>⏱ 6 min read</span>
-    <span>2026-11-27</span>
+    <span>2026-11-28</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-infra">Infra</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://www.publickey1.jp/blog/26/awsazureobject_storage_suiteos2.html">さくらインターネット、他クラウドへバックアップ可能な「Object Storage Suite」(OS2) を発表</a></h3>
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://blog.re-taro.dev/p/01M7MSE6RTX3ZBPPK94XZC6ZZW/">GitHub Actions の lockfile と workflow 定義がずれたとき何が起こるのか</a></h3>
   </div>
-  <div class="summary">さくらインターネットは、AWS・Google Cloud・Azure などへバックアップできる、アクセス頻度の低いデータ向けのオブジェクトストレージ OS2 を発表した。ペタバイト級の容量を想定する。</div>
+  <div class="summary">actions.lock と workflow 定義のずれを 7 ケースで検証した。エントリがないと job は作られず startup_failure になり、tag からの再解決はしない。SHA が tag 履歴内の古い commit だと警告なしでその commit が実行され、ログには v4.2.2 と表示される。</div>
   <div class="key-points">
     <ul>
-      <li>提供開始は 2027 年中を予定</li>
-      <li>料金は未定で、リクエスト従量課金とは異なる方式を検討中</li>
+      <li>検証では v4.2.2 の 11bd719 ではなく親の e3d2460 が実行された</li>
+      <li>gh actions-lock --verify を PR の required check にし、actions.lock を CODEOWNERS に追加するのが防御策</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>re-taro.dev</span>
+    <span class="engagement">🔖 46</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-11-28</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/mcpskills_over_mcpmcp.html">MCP に「Skills over MCP」登場、ツールの使い方スキルも MCP 経由で配信</a></h3>
+  </div>
+  <div class="summary">β版の新機能で、AI エージェントが MCP サーバから最新のスキルを取得できる。SKILL.md をローカルに置く方式では、ツール更新後にスキルが古くなり、全ツール分を先に読み込むとコンテキストを消費した。必要なときだけ読み込むことでこの 2 点を解消する。</div>
+  <div class="key-points">
+    <ul>
+      <li>Claude と Claude Code の Pro・Max・Ultra プランではデフォルトで有効</li>
+      <li>スキルをサーバ側で更新でき、ツールとスキルの版ずれを防げる</li>
     </ul>
   </div>
   <div class="meta">
     <span>Publickey</span>
     <span>⏱ 3 min read</span>
-    <span>2026-11-26</span>
+    <span>2026-11-25</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://forest.watch.impress.co.jp/docs/news/2160150.html">スマホの「マイナアプリ」に脆弱性、不正リンクからカード情報窃取のおそれ</a></h3>
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://zenn.dev/aws_japan/articles/cloudfront-mtls-ip-or-cert">CloudFront の viewer mTLS で「固定 IP または証明書」のみ許可する構成</a></h3>
   </div>
-  <div class="summary">マイナアプリに、不正なリンクを開くとマイナンバーカードの情報が窃取されるおそれのある脆弱性が見つかった。iOS 版・Android 版の両方が対象で、最新バージョンへの更新が呼びかけられている。</div>
+  <div class="summary">viewer mTLS を Optional モードにし、Connection Function が証明書の有無を判定して、なければ KVS 登録の IP と照合する。オリジンは VPC オリジン経由の private subnet 上の EC2。登録 IP と有効な証明書の接続だけが通り、他は CloudFront で切断された。</div>
   <div class="key-points">
     <ul>
-      <li>対象は iOS 版と Android 版の両方</li>
-      <li>対策は両 OS とも最新バージョンへのアップデート</li>
+      <li>拒否時は HTTP 応答も TLS エラーもなく接続が閉じられ、原因は connectionStatus と connectionLogCustomData で調べる</li>
+      <li>KVS の更新は結果整合で反映に数秒〜数十秒、IPv6 は既定でオンなので登録漏れに注意</li>
     </ul>
   </div>
   <div class="meta">
-    <span>窓の杜</span>
-    <span class="engagement">🔖 8</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-11-27</span>
+    <span>Zenn</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-11-28</span>
   </div>
 </div>
     </div>
@@ -288,59 +302,39 @@
   <div class="card-header">
     <span class="tag tag-oss">OSS</span>
     <span class="content-type">📦 リリース</span>
-    <h3><a href="https://gigazine.net/news/20261127-d2/">図表言語「D2」が v0.9.0 に進化、レイアウトエンジン TALA が MPL-2.0 で OSS 化</a></h3>
+    <h3><a href="https://system76.com/blog/post/pop_os-26-04-lts-has-landed">Pop!_OS 26.04 LTS 公開、COSMIC デスクトップを搭載</a></h3>
   </div>
-  <div class="summary">テキストから図を生成する D2 は、運営の Terrastruct が閉鎖し、非営利化された。Hack Club が寄付と運営を引き受ける。これに伴い、独自だったレイアウトエンジン TALA が 9 月 7 日に MPL-2.0 で公開され、本体に同梱された。</div>
+  <div class="summary">System76 が約 1 年の開発を経て Pop!_OS 26.04 LTS を公開した。テーマ一式を切り替える Constellations、チルト対応のペン入力、リモートデスクトップ、再設計した COSMIC Store が加わった。</div>
   <div class="key-points">
     <ul>
-      <li>v0.9.0 で SVG 描画が約 10 倍速、コンパイルから描画までの全体は中央値で約 3 倍速</li>
-      <li>エンジンは Dagre（既定）・ELK・TALA の 3 種。TALA はソフトウェア構成図向けで、大きな図は処理が長くなる</li>
+      <li>24.04 からのアップグレードは 12 月に有効化、完全な体験には新規インストールを推奨</li>
+      <li>ハイブリッド GPU の選択やゲーム向けポインタ制約も改善</li>
     </ul>
   </div>
   <div class="meta">
-    <span>GIGAZINE</span>
-    <span class="engagement">🔖 62</span>
-    <span>⏱ 4 min read</span>
+    <span>System76</span>
+    <span>⏱ 3 min read</span>
     <span>2026-11-27</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-infra">Infra</span>
-    <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://zenn.dev/tmknom/articles/github-app-token-exchange-system">GATES: GitHub Actions から PAT も App 秘密鍵も排除する仕組み</a></h3>
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://github.com/p-e-w/heretic/issues/601">LLM 脱検閲ツール heretic の作者が引退を表明、リポジトリはアーカイブ</a></h3>
   </div>
-  <div class="summary">GitHub App のトークンを、秘密鍵を Actions に渡さず発行する構成。ワークフローは GitHub OIDC で AWS STS の一時認証情報を得て、GATES の Lambda を呼ぶ。</div>
+  <div class="summary">作者の Philipp Emanuel Weidmann 氏が 2026-11-28 に告別の issue #601 を投稿し、リポジトリはアーカイブされて読み取り専用になった。後継者やインフラは示されず、「Heretic の未来は皆さんの手に委ねられる」と記している。</div>
   <div class="key-points">
     <ul>
-      <li>秘密鍵は KMS に非対称鍵としてインポートし、Lambda だけが kms:Sign で JWT に署名。エクスポート不可</li>
-      <li>公開エンドポイントなし。Lambda 内で呼び出し元の OIDC JWT を検証し、リポジトリと権限を照合してからトークンを発行</li>
+      <li>issue と PR のスパムを防ぐためアーカイブしたと説明</li>
+      <li>以前から issue #401 で予告していた</li>
     </ul>
   </div>
   <div class="meta">
-    <span>Zenn</span>
-    <span>⏱ 5 min read</span>
-    <span>2026-11-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-data">Data</span>
-    <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://www.tylermw.com/posts/rayverse/rayshader-1-0-exit-the-matrix.html">Rayshader 1.0: 「Exit the Matrix」</a></h3>
-  </div>
-  <div class="summary">R の 3D 可視化パッケージ rayshader が 1.0 に到達した。公式ブログの投稿に開発の経緯が書かれている。</div>
-  <div class="key-points">
-    <ul>
-      <li>バージョン 1.0（Hacker News で 85 ポイント）</li>
-      <li>詳細な変更点は原文を参照</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>tylermw.com</span>
-    <span class="engagement">▲ 85</span>
-    <span>⏱ 5 min read</span>
-    <span>2026-11-27</span>
+    <span>GitHub</span>
+    <span class="engagement">▲ 1023</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-11-28</span>
   </div>
 </div>
     </div>
@@ -348,40 +342,40 @@
     <div class="section" id="quick-links">
       <div class="section-title">🔗 Quick Links</div>
 <div class="quick-link">
-  <span class="tag tag-dev">Dev</span>
-  <a href="https://cr.yp.to/proofs/falseccp.html">False computer-checked proofs</a>
-  <span class="quick-summary">— 機械検証済み証明が誤りを含む事例を扱う Bernstein の解説。</span>
-  <span class="meta">cr.yp.to</span>
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://github.com/pocketbase/pocketbase/issues/7872">PocketBase が GitHub を離れ ganigeorgiev.com へ移転</a>
+  <span class="quick-summary">— GitHub リポジトリはアーカイブ済みで、ミラーは維持されない。リリース通知は再購読が必要。</span>
+  <span class="meta">GitHub</span>
 </div>
 <div class="quick-link">
   <span class="tag tag-dev">Dev</span>
-  <a href="https://unaoya.github.io/lean-intro/">はじめての Lean</a>
-  <span class="quick-summary">— 定理証明支援系 Lean の入門資料。はてブ 246 で話題。</span>
-  <span class="meta">unaoya.github.io</span>
+  <a href="https://www-cs-faculty.stanford.edu/~knuth/moratorium.html">Knuth: Moratorium on Bug Reports</a>
+  <span class="quick-summary">— Knuth 教授の公式ページ。バグ報告の受付を一時停止する告知。</span>
+  <span class="meta">Stanford</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-ai">AI</span>
-  <a href="https://kei-1010.hatenablog.com/entry/2026/11/27/133416">なぜ AI は超難問を解けるのに、現場では「綺麗なゴミ」を量産するのか</a>
-  <span class="quick-summary">— はてブ 155 を集めた AI 活用の現場論。</span>
-  <span class="meta">Hatena Blog</span>
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://blog.ktz.me/black-friday-hard-drive-prices-are-messed-up/">Hard Drive pricing has gotten bad</a>
+  <span class="quick-summary">— ブラックフライデー時期の HDD 価格高騰を取り上げた記事。</span>
+  <span class="meta">ktz.me</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-product">Product</span>
-  <a href="https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform">米州司法長官らが Grok の児童性的画像などの生成を巡り xAI 親会社を提訴</a>
-  <span class="quick-summary">— Hacker News で 284 ポイント。</span>
-  <span class="meta">Virginia AG</span>
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://roboticoverlords.org/tinyhat">Tiny Hat: a new Linux distro dedicated to retro gamedev</a>
+  <span class="quick-summary">— レトロゲーム開発に特化した新しい Linux ディストリビューション。</span>
+  <span class="meta">roboticoverlords.org</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-ai">AI</span>
-  <a href="https://zenn.dev/layerx/articles/65b4828efcaee2">AI エージェントに Web のファイルを取得させるリスクについて考える</a>
-  <span class="quick-summary">— エージェントの外部ファイル取得に伴う安全面を整理した記事。</span>
-  <span class="meta">Zenn</span>
+  <span class="tag tag-frontend">Frontend</span>
+  <a href="https://www.buildyourownpaint.com/en">Build your own Paint</a>
+  <span class="quick-summary">— ペイントアプリを自作しながら学ぶチュートリアル。</span>
+  <span class="meta">buildyourownpaint.com</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-ai">AI</span>
-  <a href="https://zenn.dev/nextbeat/articles/b0ccca979da06b">作業を止めずに進める Claude Code の /btw・/fork・/rewind の使い分け</a>
-  <span class="quick-summary">— 並行作業を止めないためのコマンド使い分けガイド。</span>
-  <span class="meta">Zenn</span>
+  <span class="tag tag-data">Data</span>
+  <a href="https://archive95.net/">Archive95: an independent archive of the early web</a>
+  <span class="quick-summary">— 初期のウェブを独立してアーカイブしたサイト。</span>
+  <span class="meta">archive95.net</span>
 </div>
     </div>
 

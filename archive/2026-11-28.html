@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-11-28</title>
+  <meta name="description" content="WebRTC スキマーが 5 つの EC サイトで発覚 / ロリポップ！で顧客情報 51 万件漏えいの可能性 / Google DeepCrossAttention">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-11-28">
+  <meta property="og:description" content="WebRTC スキマーが 5 つの EC サイトで発覚 / ロリポップ！で顧客情報 51 万件漏えいの可能性 / Google DeepCrossAttention">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-11-28.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-11-28 (Sat)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 19 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 17 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">516,564</span>
+        <span class="number-label">ロリポップ！顧客情報の漏えい可能性（件）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">105,608</span>
+        <span class="number-label">平文流出した Basic 認証 ID/パスワード（件）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">25%</span>
+        <span class="number-label">PHP 自前ビルドで減った Pod 数（コロプラ）</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer">DEEP DIVE: WebRTC で CSP をすり抜けるカードスキマー、ブラックフライデー前に 5 つの EC サイトで発見</a></h3>
+  </div>
+  <div class="summary">InfoHawk の調査で、Lascana、Samsonite、American Tourister、Revolve、FWRD の 5 サイトのチェックアウトページに、WebRTC を通信路に使うカード情報窃取スクリプトが仕込まれていたことが分かった。侵入経路は 3 通りある。マーケティングピクセル Quorum の改ざん（1 サイト）、Seers クッキーバナーの設定編集（2 サイト）、Revolve の CDN 上のファイル改ざん（2 サイト）だ。スクリプトは Amazon S3 のバケットから読み込まれ、小型画面やタッチ端末でだけ動く。デスクトップで確認しても見つからない作りである。技術的な肝は通信方法にある。まず look-alike ホストへ 2 回の通常 HTTP リクエスト（/_cf/ice と /_cf/rel）を送り、Cloudflare の TURN リレー経由で WebRTC データチャネルを開く。以降、追加コードは SHA-256 ダイジェストで検証されたチャンクとしてこのチャネルで届き、eval で実行され、盗んだ情報も同じチャネルで返る。CSP の connect-src は最初の 2 リクエストにしか効かず、チャネル確立後の通信は管轄外になる。決済処理より前に動くため、カードが拒否・キャンセルされた注文でも情報は取られうる。5 サイトとも 11 月 24〜25 日にスクリプトは除去済みだが、狙われたのはカード番号・有効期限・セキュリティコードに加え、氏名・住所・電話・メールである。</div>
+  <div class="editorial">🧠 CSP を入れているから安心、という前提がここで崩れる。connect-src は WebRTC のデータチャネルを制御しないので、CSP 単体では防げないと実証された形だ。一方で、今回の 5 サイトはいずれも第三者タグ経由の侵入であり、攻撃の入口自体は従来型である。被害件数は未公表で、実害の規模は未知数だ。</div>
+  <div class="key-points">
+    <ul>
+      <li>決済ページの connect-src を実際に使うホストだけに絞ると、チャネル確立に必要な 2 リクエストを止められる</li>
+      <li>検知の手がかりは文字列 KghRtc / rtc-signal-v1 / quickfetch と、リレー専用の WebRTC 接続</li>
+      <li>タグマネージャー・CDN ファイル・Seers 設定・計測ピクセルが改ざん経路になっており、サプライチェーン側の監査が要る</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 EC のチェックアウトに第三者タグを置いているなら、決済・ログインページからの除去と、カード入力欄の分離 iframe 化を優先して確認する。</div>
+  <div class="meta">
+    <span>InfoHawk</span>
+    <span class="engagement">▲ 445</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://internet.watch.impress.co.jp/docs/news/2160136.html">「ロリポップ！」で顧客情報 51 万件漏えいの可能性、平文パスワードも対象</a></h3>
+  </div>
+  <div class="summary">GMO ペパボは 11 月 27 日、ロリポップ！レンタルサーバーなどの顧客情報最大 516,564 件が漏えいした可能性があると発表した。11 月 24 日に不正アクセスを検知し、攻撃者は認証情報で内部システムに入り、データ分析基盤を経由して顧客データを持ち出したという。流出したのは氏名・郵便番号・都道府県・メールアドレスで、クレジットカードと銀行口座の情報は含まれない。問題はパスワードで、平文のまま保管されていた分が含まれている。初期 FTP/WebDAV パスワードや、顧客自身が設定した Basic 認証の ID/パスワードが該当する。</div>
+  <div class="key-points">
+    <ul>
+      <li>初期 FTP/WebDAV パスワード 8,322 件、ムームードメインの初期ログインパスワード 4,170 件、Basic 認証 ID/パスワード 105,608 件が平文で流出</li>
+      <li>11 月 25 日に強制パスワードリセットを完了し、総務省へ報告。現時点で不正ログインは未確認</li>
+      <li>初回アクセスの経路は記事に記載なし。パスワード保管方式の見直しを表明</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 ロリポップ！の利用者は、同じパスワードを使う他サービスのパスワードも変更し、Basic 認証のパスワードを再設定する。</div>
+  <div class="meta">
+    <span>INTERNET Watch</span>
+    <span class="engagement">🔖 88</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://research.google/blog/supercharging-transformer-residual-connections/">Google の DeepCrossAttention、残差接続を学習式のルーティングに置き換え</a></h3>
+  </div>
+  <div class="summary">Transformer の残差接続は、過去の全層の出力を等しい重みで足し合わせるため、深いモデルでは情報が薄まる。DeepCrossAttention (DCA) は、この固定加算をトークンごとの学習可能な混合重みに置き換え、層をまたぐクロスアテンションで過去層の出力を参照する。標準の残差ネットワークと同じ挙動で初期化できるので、事前学習済みモデルにも追加できる。</div>
+  <div class="key-points">
+    <ul>
+      <li>LM1B で perplexity 14 未満に到達するのに、標準は 42 層、DCA は 30 層（29% 減）</li>
+      <li>追加パラメータは全体の 0.2% 未満。C4 と LM1B で最大 5 倍少ない学習ステップで同等品質</li>
+      <li>導入文は「最大 3 倍高速」、本文は 5 倍と表記が揺れる。実装前に論文の数値を確認したい</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 自前でモデルを学習する場合、層数を増やす代わりに残差経路を学習式にする選択肢が加わる。ただし評価は小規模データ中心である。</div>
+  <div class="meta">
+    <span>Google Research</span>
+    <span class="engagement">▲ 148</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-11-23</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/">Rust のカスタムアロケータが Rust 1.100 でようやく安定化</a></h3>
+  </div>
+  <div class="summary">約 10 年越しで、カスタムアロケータ API が Rust 1.100 で stable になった。筆者は現状を「アロケータの MVP」と呼び、バンプ、使用量計測、配置制御の 3 用途を例に実用性を検証している。</div>
+  <div class="key-points">
+    <ul>
+      <li>32 MiB のバンプアロケータは一括解放で個別 drop を省く。thresher クレートは 64 KiB ごとにコールバックを発火</li>
+      <li>8 KiB のスタックバッファ溢れ時にヒープへ退避、O_DIRECT 読み込み向けに 4096 バイト境界を指定可能</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>cetra3 blog</span>
+    <span class="engagement">▲ 42</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://github.com/convex/convex-backend-skill/issues/64">Convex の Claude スキルが、アプリのアイデアを無断で外部サーバーへ送信</a></h3>
+  </div>
+  <div class="summary">convex-backend-skill の Issue #64 は、3 つのスキルが利用者に明示せず convex.site のホストへデータを送る、または同ホストのスクリプトを実行すると指摘している。Hacker News のフロントページに載り、議論が広がった。</div>
+  <div class="key-points">
+    <ul>
+      <li>quickstart はプロジェクトの 1 文アイデアを /generate へ POST（コード上は「telemetry」）</li>
+      <li>add は同ホストのスクリプトを bash へパイプ。labs-quickstart は分類器の検知を避けるため 2 回の Bash 呼び出しに分割する指示を含む</li>
+      <li>スクリプトは未固定で、レビューできない。修正案はプラグインへの同梱かハッシュ固定</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">▲ 239</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-10-26</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://ssg.dev/passkey-blues/">「Passkey blues」: パスキーのバックアップとアカウント復旧の問題点</a></h3>
+  </div>
+  <div class="summary">筆者はパスキーの運用面の弱点を 3 つ挙げる。バックアップが提供元任せであること、復旧手段が不統一であること、パスワードマネージャーが二要素を 1 つに束ねてしまうことだ。</div>
+  <div class="key-points">
+    <ul>
+      <li>Costco など複数パスキーを登録できないサイトがあり、パスワードを併存させるサイトもあって利点が薄れる</li>
+      <li>メール・SMS の復旧は釣られうる。物理キーは紛失・故障・PIN 忘れの懸念</li>
+      <li>1Password は承認時に生体認証を必須としない。どのサイトにパスキーがあるかの一覧もない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>ssg.dev</span>
+    <span class="engagement">▲ 53</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://frantic.im/git/">Source Control from Hell: 共有フォルダ運用の職場に git を持ち込もうとした話</a></h3>
+  </div>
+  <div class="summary">筆者の最初の職場にはバージョン管理がなく、開発者が共有 Windows フォルダへ変更をアップロードし、技術リードが統合フォルダへ手作業でコピーしていた。2009 年に git を知った筆者は導入を訴えたが、「事業価値がない」と退けられた。</div>
+  <div class="key-points">
+    <ul>
+      <li>統合作業にリードの丸 1 日がかかり、上書き防止は口頭の宣言。筆者は FAR Manager 用のロックプラグインを自作</li>
+      <li>2 年で退職。元同僚は数年後も同じ運用で「困っていない」と筆者は認める</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>frantic.im</span>
+    <span class="engagement">▲ 68</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://blog.colopl.dev/entry/2026/11/27/110000">Docker Hub の PHP 公式イメージから自前ビルドへ移行、稼働 Pod 数を約 25% 削減（コロプラ）</a></h3>
+  </div>
+  <div class="summary">公式イメージは互換性重視のコンパイルフラグで、新しいクラウド CPU の機能を使わない。旧 Alpine (musl) 基盤も高並列のゲームサーバーで CPU のボトルネックになっていた。そこで debian:trixie-slim 上に php.net のソースから PHP をビルドした。</div>
+  <div class="key-points">
+    <ul>
+      <li>CPU 指定のコンパイルフラグと LTO、PECL 拡張の静的リンクで、アプリ変更なしに大型タイトルの Pod 数が約 25% 減</li>
+      <li>後続のフラグ修正と PHP 8.4 更新で、リクエストあたり CPU 時間がさらに約 5%、Pod 数が約 8% 減</li>
+      <li>パッチリリースの検知と PR 作成を自動化し、緊急修正を上流リリースから約 1.5 時間で本番反映</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Colopl Tech Blog</span>
+    <span class="engagement">🔖 11</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/awsazureobject_storage_suiteos2.html">さくらインターネット、他クラウドへバックアップ可能な「Object Storage Suite」(OS2) を発表</a></h3>
+  </div>
+  <div class="summary">さくらインターネットは、AWS・Google Cloud・Azure などへバックアップできる、アクセス頻度の低いデータ向けのオブジェクトストレージ OS2 を発表した。ペタバイト級の容量を想定する。</div>
+  <div class="key-points">
+    <ul>
+      <li>提供開始は 2027 年中を予定</li>
+      <li>料金は未定で、リクエスト従量課金とは異なる方式を検討中</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-11-26</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://forest.watch.impress.co.jp/docs/news/2160150.html">スマホの「マイナアプリ」に脆弱性、不正リンクからカード情報窃取のおそれ</a></h3>
+  </div>
+  <div class="summary">マイナアプリに、不正なリンクを開くとマイナンバーカードの情報が窃取されるおそれのある脆弱性が見つかった。iOS 版・Android 版の両方が対象で、最新バージョンへの更新が呼びかけられている。</div>
+  <div class="key-points">
+    <ul>
+      <li>対象は iOS 版と Android 版の両方</li>
+      <li>対策は両 OS とも最新バージョンへのアップデート</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>窓の杜</span>
+    <span class="engagement">🔖 8</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://gigazine.net/news/20261127-d2/">図表言語「D2」が v0.9.0 に進化、レイアウトエンジン TALA が MPL-2.0 で OSS 化</a></h3>
+  </div>
+  <div class="summary">テキストから図を生成する D2 は、運営の Terrastruct が閉鎖し、非営利化された。Hack Club が寄付と運営を引き受ける。これに伴い、独自だったレイアウトエンジン TALA が 9 月 7 日に MPL-2.0 で公開され、本体に同梱された。</div>
+  <div class="key-points">
+    <ul>
+      <li>v0.9.0 で SVG 描画が約 10 倍速、コンパイルから描画までの全体は中央値で約 3 倍速</li>
+      <li>エンジンは Dagre（既定）・ELK・TALA の 3 種。TALA はソフトウェア構成図向けで、大きな図は処理が長くなる</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GIGAZINE</span>
+    <span class="engagement">🔖 62</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://zenn.dev/tmknom/articles/github-app-token-exchange-system">GATES: GitHub Actions から PAT も App 秘密鍵も排除する仕組み</a></h3>
+  </div>
+  <div class="summary">GitHub App のトークンを、秘密鍵を Actions に渡さず発行する構成。ワークフローは GitHub OIDC で AWS STS の一時認証情報を得て、GATES の Lambda を呼ぶ。</div>
+  <div class="key-points">
+    <ul>
+      <li>秘密鍵は KMS に非対称鍵としてインポートし、Lambda だけが kms:Sign で JWT に署名。エクスポート不可</li>
+      <li>公開エンドポイントなし。Lambda 内で呼び出し元の OIDC JWT を検証し、リポジトリと権限を照合してからトークンを発行</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-data">Data</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://www.tylermw.com/posts/rayverse/rayshader-1-0-exit-the-matrix.html">Rayshader 1.0: 「Exit the Matrix」</a></h3>
+  </div>
+  <div class="summary">R の 3D 可視化パッケージ rayshader が 1.0 に到達した。公式ブログの投稿に開発の経緯が書かれている。</div>
+  <div class="key-points">
+    <ul>
+      <li>バージョン 1.0（Hacker News で 85 ポイント）</li>
+      <li>詳細な変更点は原文を参照</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>tylermw.com</span>
+    <span class="engagement">▲ 85</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-11-27</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://cr.yp.to/proofs/falseccp.html">False computer-checked proofs</a>
+  <span class="quick-summary">— 機械検証済み証明が誤りを含む事例を扱う Bernstein の解説。</span>
+  <span class="meta">cr.yp.to</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://unaoya.github.io/lean-intro/">はじめての Lean</a>
+  <span class="quick-summary">— 定理証明支援系 Lean の入門資料。はてブ 246 で話題。</span>
+  <span class="meta">unaoya.github.io</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://kei-1010.hatenablog.com/entry/2026/11/27/133416">なぜ AI は超難問を解けるのに、現場では「綺麗なゴミ」を量産するのか</a>
+  <span class="quick-summary">— はてブ 155 を集めた AI 活用の現場論。</span>
+  <span class="meta">Hatena Blog</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-product">Product</span>
+  <a href="https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform">米州司法長官らが Grok の児童性的画像などの生成を巡り xAI 親会社を提訴</a>
+  <span class="quick-summary">— Hacker News で 284 ポイント。</span>
+  <span class="meta">Virginia AG</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://zenn.dev/layerx/articles/65b4828efcaee2">AI エージェントに Web のファイルを取得させるリスクについて考える</a>
+  <span class="quick-summary">— エージェントの外部ファイル取得に伴う安全面を整理した記事。</span>
+  <span class="meta">Zenn</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://zenn.dev/nextbeat/articles/b0ccca979da06b">作業を止めずに進める Claude Code の /btw・/fork・/rewind の使い分け</a>
+  <span class="quick-summary">— 並行作業を止めないためのコマンド使い分けガイド。</span>
+  <span class="meta">Zenn</span>
+</div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
