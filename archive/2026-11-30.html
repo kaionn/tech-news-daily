@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-11-30</title>
+  <meta name="description" content="約 20 億件の認証情報が公開 DB に露出 / Antigravity のカスタムエージェントが 4 倍のクォータ消費 / 形式検証済み暗号 Verified Garbage">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-11-30">
+  <meta property="og:description" content="約 20 億件の認証情報が公開 DB に露出 / Antigravity のカスタムエージェントが 4 倍のクォータ消費 / 形式検証済み暗号 Verified Garbage">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-11-30.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-11-30 (Mon)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 20 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 14 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">約 20 億件</span>
+        <span class="number-label">公開 DB に露出した認証情報</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">4x</span>
+        <span class="number-label">Antigravity カスタムエージェントのクォータ消費</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">1.54x</span>
+        <span class="number-label">Marmot の Go 比・幾何平均の実行速度</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.expressvpn.com/research/2billion-credentials-exposed">DEEP DIVE: 約 20 億件の認証情報が、パスワードなしの公開データベースに平文で残っていた</a></h3>
+  </div>
+  <div class="summary">研究者 Jeremiah Fowler が、認証なし・暗号化なしで公開されていたデータベースを見つけ、ExpressVPN が 11 月 24 日に報告を公開した。中身は約 20 億件のログイン情報で、同氏が今年報告した 1 億 4,900 万件の事例の 13 倍以上にあたる。8,471 個のフォルダにメールアドレス、ユーザー名、パスワードが平文で入っており、約 40 万件の文書は被害者ごとにフォルダを作る高度なマルウェアの出力と見られる。ブラウザ保存パスワード、Cookie、セッショントークン、自動入力データ、暗号資産ウォレット情報、数千件の Tor .onion アドレスの認証情報も含まれていた。Fowler 氏はファイルをダウンロードせず、主要ドメインと拡張子で検索して件数を見積もった。ホスティング事業者への通報から数日後にアクセスは遮断されたが、所有者は特定できていない。犯罪者の集約基盤か、正規の研究用収集かの判断は報告書でも付いていない。20 億件は被害者数ではなく、1 台の感染端末に多数のアカウントが含まれ、重複や使い回しも混じる。</div>
+  <div class="editorial">🧠 事実として確認できるのは「公開されていた」点だけで、所有者も目的も不明だ。20 億という数字は重複込みの総量で、被害者数に読み替えるべきではない。実測では、本文が示す対策は端末のクリーン化と全セッションの失効に尽きる。未検証だが、Cookie まで含む構成はパスワード管理だけでは防げない被害を示唆している。</div>
+  <div class="key-points">
+    <ul>
+      <li>約 20 億件、8,471 フォルダ。うち約 40 万文書は被害者単位に分けて保存されていた</li>
+      <li>パスワードに加え Cookie とセッショントークンも含まれ、パスワード変更だけではマルウェア稼働中の端末からの再窃取を防げない</li>
+      <li>2025 年の Synthient 事例（13 億件のユニークパスワード）と構造が異なり、情報窃取マルウェアのログ集積とみられる</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 情報窃取マルウェアの被害は端末のクリーン化が先で、その後に別の端末からパスワード変更とセッション失効を行う。MFA はセッショントークンが盗まれると回避されうるため、セキュリティキーが望ましい。</div>
+  <div class="meta">
+    <span>ExpressVPN Research</span>
+    <span class="engagement">▲ 196</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-11-24</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://github.com/google-antigravity/antigravity-cli/issues/1890">Google Antigravity CLI、カスタムエージェント利用でクォータ消費が 4 倍に</a></h3>
+  </div>
+  <div class="summary">antigravity-cli の Issue #1890 で、`agy acp --agent` を使うと v1.5.16 から v1.5.17 でトークンあたりのクォータ消費がちょうど 4.00 倍になると報告された。ツールなし・1 行プロンプトの最小エージェントで検証し、デフォルトエージェントの消費は両バージョンで同じだった。メンテナは 11 月 27 日に「意図した変更でリグレッションではない」と回答し、Issue をクローズした。</div>
+  <div class="key-points">
+    <ul>
+      <li>メンテナの回答は「カスタムエージェントは高い料率で課金される。--agent なしで rules や skills を使うこと」</li>
+      <li>メンテナのコメントには約 504 件の低評価が付き、変更の無告知が批判された</li>
+      <li>11/29 に Gemini Enterprise Plus で v1.5.20 を試した利用者は 4 倍の差を再現できなかった</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Antigravity のカスタムエージェント運用では、アップデート後にクォータ消費を自分で測り直す。プランによって挙動が違う可能性が報告されており、確認が必要だ。</div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">👍 39</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-11-26</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://verified-garbage.dev/posts/announcing-verified-garbage/">pyca/cryptography のメンテナが、形式検証済みアセンブリの暗号ライブラリ「Verified Garbage」を公開</a></h3>
+  </div>
+  <div class="summary">アセンブリで実装した暗号ライブラリで、正しさ・未定義動作の不在・定数時間性を Lean で証明する。AWS の s2n-bignum に着想を得ており、LLM が作業を現実的にしたと著者は述べる。ML-KEM、ML-DSA、X25519、ECDSA、RSA、AES-128-GCM、ChaCha20-Poly1305 などを網羅し、rustls 向けプロバイダも用意された。実験段階で、pyca/cryptography は当面 OpenSSL を使い続ける。</div>
+  <div class="key-points">
+    <ul>
+      <li>対応は x86、x86-64、ARMv7、ARM64、PPC64le、RISC-V 64。最適化は x86-64 と ARM64 に集中</li>
+      <li>信頼の基点は仕様記述で、LLM が書き人間がレビューした。証明と違い手作業での再点検が残る</li>
+      <li>性能は OpenSSL 4.1.0 と AWS-LC 5.12.0 を基準に比較（比率はグラフのみで本文に数値なし）</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Rust で rustls を使うなら、実験的なバックエンド候補として注視できる。本番利用は著者自身が時期尚早としている。</div>
+  <div class="meta">
+    <span>verified-garbage.dev</span>
+    <span class="engagement">▲ 27 (Lobsters)</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-11-28</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://bencane.com/posts/2026-11-25-failover-often/">フェイルオーバーを機能させたいなら、日常的に使うこと</a></h3>
+  </div>
+  <div class="summary">待機環境はヘルスチェックを通っても、DB 接続・ファイアウォール規則・認証情報が静かに壊れていることがある。著者は、リリースのたびにトラフィックを退避して変更を検証してから戻す運用を勧める。リリースが練習になり、手順も自動化される。</div>
+  <div class="key-points">
+    <ul>
+      <li>アイドルタイムアウトと最大接続寿命を設定し、待機側の接続が古くなるのを防ぐ</li>
+      <li>3 環境以上の active-active でも、予期せぬ障害で 1 環境だけが残る場合の容量を見積もる</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>bencane.com</span>
+    <span class="engagement">▲ 298</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-11-25</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://kolja.rs/algorithm-d/">Knuth『TAOCP』の長除算アルゴリズム D に、数十年見つからなかったバグ</a></h3>
+  </div>
+  <div class="summary">D3 の試行商 q̂ が 2 リムになりうるのに、D4 は 1 リムに収まると仮定していた。1995 年に試行商の定義を変えた際、定理 B の境界が更新されなかったのが原因。Knuth は訂正を受理し、第 53 刷に反映される。</div>
+  <div class="key-points">
+    <ul>
+      <li>発生条件は奇数の基数のみ。b=2^32 や 2^64 では起きず、実機への影響はほぼない</li>
+      <li>最小例は基数 3 の u=45, v=16（q=2 だが q̂=5）</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>kolja.rs</span>
+    <span class="engagement">🦞 17</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-11-28</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://xetera.dev/article/post-quantum-crypto-is-breaking-gov-censors">ポスト量子暗号が、トルコの検閲 DPI を壊している</a></h3>
+  </div>
+  <div class="summary">X25519MLKEM768 の鍵共有を足すと ClientHello が約 500 バイトから 1,721 バイトに増え、MTU 1,500 を超えて TCP で分割される。トルコの Superonline の DPI は分割された TLS ハンドシェイクを正しく解析できず、Discord などが断続的に開く。</div>
+  <div class="key-points">
+    <ul>
+      <li>ML-KEM-768 公開鍵は 1,184 バイトで、key_share の約 93%</li>
+      <li>Cloudflare の 1,388 バイト分割では突破確率が 11/210（約 5.24%）で、観測の 5〜6% と一致</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>xetera.dev</span>
+    <span class="engagement">🦞 68</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-11-28</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://healeycodes.com/the-math-behind-counter-strike-surfing">Counter-Strike の「サーフ」の数学</a></h3>
+  </div>
+  <div class="summary">約 45.57° より急な斜面は空中扱いになり、重力 800 u/s がエアストレイフ経由で前進速度に変わる。著者は 120 個の分身を使うビームサーチの bot を作り、surf_leet_xl_beta7z を 19.47 秒で完走した。</div>
+  <div class="key-points">
+    <ul>
+      <li>空中の加速は 1 tick あたり 30 u/s の上限で、通常上限 250 u/s を超えて加速できる</li>
+      <li>探索は約 12 万 puppet-tick/秒。世界記録より約 1.3 秒遅い</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>healeycodes.com</span>
+    <span class="engagement">▲ 296</span>
+    <span>⏱ 10 min read</span>
+    <span>2026-11-28</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/mcp39.html">MCP 仕様の更新を 3 月と 9 月の半年ごとに定期化</a></h3>
+  </div>
+  <div class="summary">Linux Foundation 傘下の AAIF が、MCP 仕様を毎年 3 月・9 月の最終火曜日に更新すると発表した。次回は 2027 年 3 月 30 日。これまでは更新時期が不定で、SDK やサーバ開発者が計画を立てにくかった。</div>
+  <div class="key-points">
+    <ul>
+      <li>リリースの 2.5 か月前にソフトフリーズ、1 か月前にハードフリーズ</li>
+      <li>SDK が遅れても仕様のリリース日は動かない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-11-29</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/javascriptwebladybirdmaclinux.html">独自エンジンのブラウザ「Ladybird」がアルファ版に到達</a></h3>
+  </div>
+  <div class="summary">レンダリングエンジン LibWeb と JavaScript エンジン LibJS をゼロから作るブラウザが、macOS と Linux 向けにアルファ版へ到達した。Chromium や WebKit のフォークではない。Windows 版は計画中。</div>
+  <div class="key-points">
+    <ul>
+      <li>多くのサイトを表示し JavaScript も動くが、表示崩れやクラッシュがある</li>
+      <li>非営利の Ladybird Browser Initiative が開発し、脆弱性検証を専門家に依頼している</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span class="engagement">🔖 20</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-11-29</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/aiai_1.html">さくらインターネット、AI を月額固定で使える「シンプル AI」を発表</a></h3>
+  </div>
+  <div class="summary">従量課金の「さくらの AI Engine」と違い、月額固定料金でシステム組み込み向けに AI を提供する。モデルを入れ替えても応答が変わらないよう長期の安定提供を目指し、ISMAP 登録を申請中。国産 LLM の提供も予定する。</div>
+  <div class="key-points">
+    <ul>
+      <li>提供開始は 2026 年 12 月 10 日</li>
+      <li>料金額とモデル名は記事に記載なし</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-11-26</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://news.web.nhk/newsweb/na/nd-20261129de83350">NHK 文化センターで個人情報漏えいの可能性、約 121 万人分</a></h3>
+  </div>
+  <div class="summary">運営会社のウェブサイトへの不正アクセスにより、講座受講者の氏名・住所・電話番号が漏えいした可能性があると 11/29 に発表された。</div>
+  <div class="key-points">
+    <ul>
+      <li>漏えいの可能性があるのは約 121 万人分</li>
+      <li>メールアドレスや決済情報への言及は確認できず（記事は一部のみ取得）</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>NHK</span>
+    <span class="engagement">🔖 27</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-11-29</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://marmot.gaurav.zip/">MLIR/LLVM ベースの実験的 Go コンパイラ「Marmot」</a></h3>
+  </div>
+  <div class="summary">Go のコードと go.mod はそのままに、コード生成を MLIR パイプラインへ差し替える。Apple M3 Pro で 45 プログラムの幾何平均が Go の 1.54 倍速く（37 本で高速、8 本で低速）、バイナリも小さい。</div>
+  <div class="key-points">
+    <ul>
+      <li>fmt.Println の hello world は 698 KB（Go は 2.43 MB）</li>
+      <li>変更なし再ビルドは 0.05 秒（Go は 0.15 秒）。作者は本番利用不可と明記</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>marmot.gaurav.zip</span>
+    <span class="engagement">▲ 97</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-11-29</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://github.com/abedegno/borland-reborn">Borland の DOS コンパイラを、バイナリから再構築して元と同一にするプロジェクト</a></h3>
+  </div>
+  <div class="summary">Borland C++ 2.0（1991）の BCC などを、関数単位で元バイナリと照合しながらソースを復元する。22 本の実行ファイルすべてがバイト単位で一致する。元のプログラムは同梱されず、利用者が別途入手する。</div>
+  <div class="key-points">
+    <ul>
+      <li>298 本のソースを DOS で再コンパイルして照合、コンパイラのコード・データアドレスの 83% をカバー</li>
+      <li>次は Turbo C 2.01 などを追加予定。スクリプトと文書は MIT</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">⭐ 356</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-11-29</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/google_workspace_mcpgoogle_workspace_cli.html">「Google Workspace MCP サーバ」と「Workspace CLI」が GA</a></h3>
+  </div>
+  <div class="summary">Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks の 8 サービスを AI エージェントから操作できる。確認、監査ログ、管理機能を備え、REST API より少ないトークンで動く設計。</div>
+  <div class="key-points">
+    <ul>
+      <li>無料枠は 1 製品あたり 1 日 5,000 リクエスト</li>
+      <li>REST API を使うエージェントは 2027 年 2 月までに MCP への移行が必要</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-11-25</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://qiita.com/k2_naka/items/7ae283ff0157c35aee60">ゆうちょ銀行の 2,574 億円の勘定系オープン化を読み解く</a>
+  <span class="quick-summary">— 脱メインフレームと COBOL、生成 AI を整理した解説。</span>
+  <span class="meta">Qiita</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://gigazine.net/news/20261130-openai-cost-control-mode/">OpenAI は AI の性能よりコスト削減を優先し始めた可能性</a>
+  <span class="quick-summary">— GIGAZINE が分析した記事。</span>
+  <span class="meta">GIGAZINE</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://zenn.dev/tmknom/articles/github-app-token-exchange-system">GitHub Actions から PAT も GitHub App Private Key も駆逐する</a>
+  <span class="quick-summary">— トークン交換の仕組みで長期シークレットを減らす設計。</span>
+  <span class="meta">Zenn</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://qiita.com/mizuki_wakabayashi/items/0521a6bcdf967e19a7da">AGENTS.md に一文足すと、AI がコードに従う割合が 4% から 91% に</a>
+  <span class="quick-summary">— 古い指示を信じる AI への対策を検証した記事。</span>
+  <span class="meta">Qiita</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://zenn.dev/aws_japan/articles/kiro-factory-manual-first-try">Kiro と Lambda MicroVMs で Software Factory を作る（実践編）</a>
+  <span class="quick-summary">— Issue から PR までをエージェントに任せる構成。</span>
+  <span class="meta">Zenn</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://www-cs-faculty.stanford.edu/~knuth/moratorium.html">Knuth: バグ報告の一時停止（Moratorium on Bug Reports）</a>
+  <span class="quick-summary">— Knuth 本人の告知ページ。</span>
+  <span class="meta">Stanford</span>
+</div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
