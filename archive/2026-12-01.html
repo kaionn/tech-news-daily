@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-01</title>
+  <meta name="description" content="Anthropic の格子暗号論文 / AWS Project C2 / Linux USB 脆弱性 usb2shell (CVE-2026-98232)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-01">
+  <meta property="og:description" content="Anthropic の格子暗号論文 / AWS Project C2 / Linux USB 脆弱性 usb2shell (CVE-2026-98232)">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-01.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-01 (Tue)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 18 articles</span>
+      <span>🏷 6 categories</span>
+      <span>📡 16 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">約 800</span>
+        <span class="number-label">Project C2 が OSS DB・ストレージ 22 本で見つけた再現可能バグ</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">118,100</span>
+        <span class="number-label">ロリポップ!から漏えいした平文パスワード数</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">73%</span>
+        <span class="number-label">Cloudflare で耐量子暗号化されている人間のトラフィック</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+
+      <div class="card featured deep-dive">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔬 研究</span>
+          <h3><a href="https://cirg.org/statements/1/">DEEP DIVE: Anthropic が格子暗号への量子準多項式アルゴリズムを発見、暗号インシデントレビューグループが評価を公表</a></h3>
+        </div>
+        <div class="summary">Anthropic は 11 月 16 日、格子暗号に関する研究結果を暗号インシデントレビューグループ（CIRG）の複数のメンバーに共有した。CIRG が 11 月 30 日に出した評価声明によると、中核は Ring-LWE / Module-LWE の一部の亜種を攻撃する量子アルゴリズムで、実行時間は階数 k を固定したとき n^(O(log n)) の準多項式になる。NIST の標準である ML-KEM と ML-DSA は、次数 n を 256 に固定し、階数 k を上げて安全性を確保する設計だ。攻撃の影響は n を増やしたときの漸近的な安全性の伸びに現れるため、現行パラメータは直接の標的にならない。CIRG は必要な計算量を「galactic（銀河規模）」と表現し、最小構成の ML-KEM-512 と ML-DSA-44 でも 2^1000 量子演算を大きく上回ると見積もっている。古典攻撃の改善や、非構造格子への量子攻撃の改善は見つかっていない。声明は、PQC への移行は続けるべきだとしたうえで、可能な限り高い安全性レベルの選択、異なる数学的基盤を組み合わせるハイブリッド構成、暗号アジリティの確保を勧告する。NIST には設計の異なる公開鍵方式の追加標準化も求めている。</div>
+        <div class="editorial">🧠 CIRG と Cloudflare の評価は一致しており、現行の ML-KEM・ML-DSA を今すぐ入れ替える理由は見当たらない。ただし、AI モデルが攻撃の最適化とコスト見積もりに使われた点は無視できない。攻撃発見のペースが上がれば、標準が持つ安全マージンが想定より早く削られる可能性は残る。未検証だが、今回の結果は構造格子への信頼を下げ、設計の多様性を求める議論を強めるだろう。</div>
+        <div class="key-points">
+          <ul>
+            <li>量子攻撃の実行時間は n^(O(log n))。k 固定の ML-KEM / ML-DSA は n=256 固定のため、現行パラメータへの直接の影響は漸近的な範囲にとどまる</li>
+            <li>最小パラメータの ML-KEM-512 / ML-DSA-44 でも、必要な量子演算は 2^1000 を大きく超える見積もり</li>
+            <li>古典攻撃と非構造格子への量子攻撃には改善なし。非構造格子暗号の理論的基盤を補強する結果も含まれる</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 PQC 移行中の組織は計画を止めず、ハイブリッド構成と暗号アジリティ（アルゴリズム差し替えの容易さ）を設計要件に入れておくとよい。</div>
+        <div class="meta">
+          <span>CIRG</span>
+          <span class="engagement">▲ 622</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-11-30</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/awsproject_c2ailean.html">AWS が re:Invent で「Project C2」を発表、AI エージェントと形式検証でまれなバグを探索</a></h3>
+        </div>
+        <div class="summary">AWS は AI エージェントと数学的な形式検証を組み合わせる「Project C2（Code Confidence）」を発表した。分散トランザクションやマルチスレッドのコードのように、実行順序の組み合わせが爆発して通常のテストでは拾えないバグが対象だ。エージェントがコードとドキュメントから意図する挙動を推定して Lean で形式化し、有界モデル検査で実コードとの挙動差を調べる。差が出たら、コードのバグか仕様のバグかを切り分けて修正し、比較を繰り返す。残ったバグは実コードに対するテストで再現を確認してから、修正を書く。</div>
+        <div class="key-points">
+          <ul>
+            <li>過去 1 か月で Amazon Aurora、DynamoDB、EC2 のバグを発見・修正した</li>
+            <li>広く使われる OSS のデータベース・ストレージ 22 本に適用し、再現可能なバグを約 800 件検出。競合状態やスレッドセーフ性の問題、分散一貫性の不整合が含まれる</li>
+            <li>現時点では一部の顧客に限定提供で、順次拡大する予定</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 検出件数は AWS 自身の報告で、第三者検証は記事に示されていない。並行処理バグに悩むチームは、一般提供時に自社コードで再現性を確かめたい。</div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://usb2shell.com/">usb2shell: USB を挿すだけで Linux の root を奪える CVE-2026-98232</a></h3>
+        </div>
+        <div class="summary">Linux の SCSI コアにスタック領域外書き込みの脆弱性が見つかった。悪意ある USB ストレージ機器が、カーネルの自動デバイススキャン中に脆弱性を突く。ログイン、マウント、ユーザー操作はいずれも不要だ。Drivesec の研究者は、KASLR 有効の標準 Debian カーネルで root コマンド実行まで連鎖させた。</div>
+        <div class="key-points">
+          <ul>
+            <li>原因は scsi_cdl_enable()。機器が返す MODE SENSE の長さ値を検証せず、64 バイトのスタックバッファに読み書きし、長さの折り返しで最大 64 バイトのスタックを送出し、任意オフセットの 1 バイトを消去できる</li>
+            <li>影響は Linux 6.5 以降。修正版は 6.6.158 / 6.12.112 / 6.18.54 / 7.2.8 / 7.3 で、修正コミットは 3d676e458fe0</li>
+            <li>パッチ適用が難しい場合は usb-storage / uas を無効化するか、USBGuard や authorized_default=0 で許可制にする。Android は情報漏えいにとどまる</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 USB ポートに物理的に触れられる環境（キオスク、展示機、共用 PC）の Linux は、ディストリビューションのバックポート状況を確認して早めに更新したい。</div>
+        <div class="meta">
+          <span>Drivesec</span>
+          <span class="engagement">▲ 259</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://rtfeldman.com/roc-0.1.0">Roc 0.1.0 公開、8 年の開発を経て初の番号付きリリース</a></h3>
+        </div>
+        <div class="summary">関数型言語 Roc が最初の番号付きリリースに到達した。単体バイナリ（ホットリロード対応）か WebAssembly を出力し、副作用のある関数は名前を「!」で終える規則を、コンパイラが推論して強制する。1.0 ではなく、安定性の約束はまだない。</div>
+        <div class="key-points">
+          <ul>
+            <li>roc-deflate は C の libdeflate に対し、144 本のベンチマークの中央値で M1 Mac が 2.6%、Ryzen 3900X が 8.9% 遅い程度</li>
+            <li>約 66,000 行の最大プロジェクトでも、roc check のコールドビルドが 874 ms。ウォームなら多くが 10 ms 以下</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Richard Feldman</span>
+          <span class="engagement">▲ 154</span>
+          <span>⏱ 15 min read</span>
+          <span>2026-11-30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://blog.cloudflare.com/open-clairic/">Cloudflare、抽出モデル Clairic と Clairic-flash をオープンウェイトで公開</a></h3>
+        </div>
+        <div class="summary">Cloudflare は構造化データ抽出モデルの 27B「Clairic」を正式版にし、9B の軽量版「Clairic-flash」を追加した。どちらも Hugging Face で重みが公開され、Workers AI からも使える。Clairic は PDF の読み取りに対応し、表・リスト・日付の扱いも改善された。</div>
+        <div class="key-points">
+          <ul>
+            <li>入力トークンのみ課金。プロモ価格は両モデルとも 100 万トークン $0.10（12 月 1 日まで）で、以降は Clairic が $0.24、Clairic-flash は $0.10 のまま</li>
+            <li>p50 レイテンシはテキスト項目で Clairic 358 ms、flash 155 ms。精度は自社評価のみで、公開ベンチマークはまだない</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Cloudflare Blog</span>
+          <span class="engagement">▲ 151</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-11-30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare「耐量子暗号は依然として安全」、Anthropic 論文への見解</a></h3>
+        </div>
+        <div class="summary">Cloudflare の Bas Westerbaan は、Anthropic が公開した格子暗号の論文 4 本と Lean 形式化について、理論上の成果で展開済みの暗号には影響しないと整理した。RSA や楕円曲線は今回の標的ではなく、むしろ先に量子計算機で破られる可能性が高いと述べている。</div>
+        <div class="key-points">
+          <ul>
+            <li>素朴に実装すると、少なくとも数十億の論理量子ビットが必要。現在の量子計算機は数千量子ビット規模で、古典暗号を破るにも 10〜100 倍の拡大が要る</li>
+            <li>ML-DSA の推定コストは 2^x で x は 1,000 超。Cloudflare の人間トラフィックの 73% はすでに耐量子暗号化済み</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Cloudflare Blog</span>
+          <span class="engagement">▲ 118</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">図解で読むエージェントハーネス: TinyAgent・pi・OpenCode・Hermes・OpenClaw を比較</a></h3>
+        </div>
+        <div class="summary">LLM は状態を持たない入出力にすぎず、プロンプト・ツール・セッション・メモリ・ガードレールを束ねるハーネスが、同じモデルから別のエージェントを作る。バージョンを固定した 5 つの実装を、図で比較している。</div>
+        <div class="key-points">
+          <ul>
+            <li>pi は 184K トークンでコンパクション（直近 20K は原文保持）し、15,000 行のログは末尾 2,000 行とファイルパスだけをプロンプトに入れる</li>
+            <li>OpenClaw は 30 分ごとの heartbeat と、ベクトル 0.7 / BM25 0.3 のハイブリッド検索でメモリを引く。TinyAgent は約 600 行の Python</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Maarten Grootendorst</span>
+          <span class="engagement">▲ 288</span>
+          <span>⏱ 15 min read</span>
+          <span>2026-11-30</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-frontend">Frontend</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://zenn.dev/cybozu_frontend/articles/web_standards_trends_202611">Web 標準動向 2026年11月版</a></h3>
+        </div>
+        <div class="summary">サイボウズフロントエンドチームによる月次の Web 標準まとめ。HTML・CSS・JavaScript・デザイントークンの動きを、ブラウザベンダーの実装状況と合わせて整理している。</div>
+        <div class="key-points">
+          <ul>
+            <li>Safari 27.3 beta の Adaptive Dark Mode は、ダーク未対応のサイトを自動でダーク化する。color-scheme: light only で適用を避けられる</li>
+            <li>ECMAScript では Immutable ArrayBuffers が Stage 3 への昇格を提案中。transferToImmutable() などで書き込み不可のバッファを作れる</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 12 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.itmedia.co.jp/news/article/2612/01/2000003585/">「ロリポップ!」漏えい、なぜパスワードを平文保存？ GMO ペパボに聞いた</a></h3>
+        </div>
+        <div class="summary">ロリポップ!レンタルサーバーなどへの不正アクセスで、約 516,564 件の利用者情報と平文のパスワードが流出した。ITmedia が平文保存の理由を GMO ペパボに尋ねたが、調査中として回答は得られていない。</div>
+        <div class="key-points">
+          <ul>
+            <li>平文パスワードは 118,100 件。内訳は Basic 認証 105,608 件、FTP/WebDAV 初期パスワード 8,322 件、ムームードメイン経由の初期ログインパスワード 4,170 件</li>
+            <li>侵入経路は社内の「データ分析基盤」。流出したパスワードは 11 月 25 日に無効化済み</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>ITmedia NEWS</span>
+          <span class="engagement">🔖 61</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-product">Product</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/awsaiofficequick_docsquick_sheetsquick_slides.html">AWS が AI ネイティブな Office 製品群「Quick Docs / Sheets / Slides」を発表</a></h3>
+        </div>
+        <div class="summary">企業向け AI エージェント「AWS Quick」に、ワープロ、表計算、プレゼンの 3 製品が加わる。AI が草稿を作り、数字とその出典を示して人間の承認を待つ流れが前提だ。</div>
+        <div class="key-points">
+          <ul>
+            <li>Quick Sheets では AI のカーソルが表示され、人間と同時編集しながら作業内容を追える。Quick Slides は Sheets のデータからスライドを作る</li>
+            <li>提供時期は Quick Docs が 2026 年 12 月、Sheets / Slides が 2027 年 1 月にプレビュー</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-11-30</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://github.com/QuixiAI/nvdriver">nvdriver: Rust 製クリーンルームの NVIDIA GPU 用 Linux カーネルドライバ</a></h3>
+        </div>
+        <div class="summary">no_std の Rust で書かれた MIT ライセンスのドライバ（nvidia_rs.ko）。NVIDIA の純正カーネルドライバの置き換えを狙い、CUDA、PyTorch、nvidia-smi を無改造のまま使える。</div>
+        <div class="key-points">
+          <ul>
+            <li>実機で検証済みなのは Volta（V100 など）のみで、8 枚の Tesla V100-SXM2-32GB で純正 580.178.04 と比較している。Maxwell から Rubin はオフライン検証までで、実機待ち</li>
+            <li>x86_64 と ARM64 に対応し、DKMS で再ビルドできる。Jetson などの Tegra は非対応</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>GitHub</span>
+          <span class="engagement">▲ 884</span>
+          <span class="engagement">⭐ 2.5k</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://devicedaw.github.io/">Device: Mac / Windows / Linux で動く無料のオープンソース DAW</a></h3>
+        </div>
+        <div class="summary">録音、打ち込み、アレンジ、ミックスまでできる AGPL-3.0 の DAW。アカウントも有料版もなく、分析や Cookie も使わない。バージョン 0.5 で、FAQ では pre-alpha とされ、プロジェクト形式は変わる可能性がある。</div>
+        <div class="key-points">
+          <ul>
+            <li>内蔵の楽器・エフェクトは 44 種。Mac は Audio Units、全 OS で VST3 と CLAP のプラグインを読み込める</li>
+            <li>WAV / MP3 のミックス、ステム、ループ、MIDI に加え、Ableton Live セットも書き出せる</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Device</span>
+          <span class="engagement">▲ 161</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/">Writing a paper is no longer a signal</a>
+        <span class="quick-summary">— AI エージェントで論文を数日おきに量産できる今、論文を書くこと自体は能力の証明にならないと Lemire が論じる。</span>
+        <span class="meta">Daniel Lemire</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash が LLM 検索のコストを精度を保ったまま 98% 削減</a>
+        <span class="quick-summary">— 同社のエンジニアリングブログによるコスト削減事例。</span>
+        <span class="meta">DoorDash Careers</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-product">Product</span>
+        <a href="https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da">Netflix が GlowNet で低品質映像を制作品質の HDR に変換</a>
+        <span class="quick-summary">— Netflix Tech Blog による HDR 変換モデルの解説。</span>
+        <span class="meta">Netflix Tech Blog</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-security">Security</span>
+        <a href="https://bel.belfortlabs.com/">準同型暗号化した Llama 3.1 8B を 1.7 tokens/秒で推論</a>
+        <span class="quick-summary">— 暗号化したまま LLM を動かすデモを Belfort Labs が公開。</span>
+        <span class="meta">Belfort Labs</span>
+        <span class="engagement">▲ 180</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-product">Product</span>
+        <a href="https://gigazine.net/news/20261201-bannedfromgoogle/">Google アカウントが凍結されたときの対処をまとめた「bannedfromgoogle」</a>
+        <span class="quick-summary">— 凍結時に取るべき行動を整理したガイド。</span>
+        <span class="meta">GIGAZINE</span>
+        <span class="engagement">🔖 260</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://qiita.com/kikuziro/items/580da6efb303b01d9ec0">「RAG は死んだ」←むしろ増えてね？ 2026 年 RAG 大全</a>
+        <span class="quick-summary">— 2026 年の RAG の使われ方を Qiita で整理した記事。</span>
+        <span class="meta">Qiita</span>
+        <span class="engagement">🔖 56</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
