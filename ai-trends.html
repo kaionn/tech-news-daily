@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="11 月 17 日、GitHub は Agent Host Protocol（AHP）の設計記事を公開した。Copilot アプリで始めたセッションをスマートフォンで承認し、VS Code でレビューして、クラウドのエージェントがマージま…">
+<meta name="description" content="re:Invent 2026 の週、AWS と Anthropic は Claude を顧客のデータセンターで動かす AWS AI Factories と、Claude Managed Agents for Amazon Bedrock …">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="エージェントのセッションは「画面の中」から「ホストの中」へ — 持ち主をクライアントから切り離す、状態はサーバーが決めて再生で追いつく、ツールと承認がどの画面に属するかを決める | AI プロダクト動向">
-<meta property="og:description" content="11 月 17 日、GitHub は Agent Host Protocol（AHP）の設計記事を公開した。Copilot アプリで始めたセッションをスマートフォンで承認し、VS Code でレビューして、クラウドのエージェントがマージま…">
+<meta property="og:title" content="AI を「自社の境界の中」で動かす設計が具体化した — 推論は自社の建物へ、エージェントの手は自社アカウントへ、監視の記録は自社バケットへ | AI プロダクト動向">
+<meta property="og:description" content="re:Invent 2026 の週、AWS と Anthropic は Claude を顧客のデータセンターで動かす AWS AI Factories と、Claude Managed Agents for Amazon Bedrock …">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-01 発行（読了 12 分）</p>
+  <p class="date">2026-12-03 発行（読了 11 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,92 +85,87 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AGENT-SESSION-PROTOCOL</span></span>
-  <h2>エージェントのセッションは「画面の中」から「ホストの中」へ — 持ち主をクライアントから切り離す、状態はサーバーが決めて再生で追いつく、ツールと承認がどの画面に属するかを決める</h2>
-  <p class="lede">11 月 17 日、GitHub は Agent Host Protocol（AHP）の設計記事を公開した。Copilot アプリで始めたセッションをスマートフォンで承認し、VS Code でレビューして、クラウドのエージェントがマージまで進める。そうした使い方を、クライアントごとの専用連携ではなく 1 つのプロトコルで支えるという内容だ。3 日後の 11 月 20 日には、Zed と JetBrains が主導する Agent Client Protocol（ACP）の v2 が Draft から Preview に進んだ。作業中でもプロンプトを断らない、再接続時の履歴再生の終わりを示す、再送を重複させない、といった規則が入っている。VS Code の Agent Host 文書も 11 月 25 日付で更新された。エージェントの作業が数十分から数時間に延び、人は机の前に居続けなくなった。そのため「セッションはどこで生きていて、どの画面が何を持つのか」が設計の対象になった。今号は、セッションの持ち主、状態の同期、クライアントに属する機能の 3 点で、各社の実装を比べる。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">DATA-BOUNDARY</span></span>
+  <h2>AI を「自社の境界の中」で動かす設計が具体化した — 推論は自社の建物へ、エージェントの手は自社アカウントへ、監視の記録は自社バケットへ</h2>
+  <p class="lede">re:Invent 2026 の週、AWS と Anthropic は Claude を顧客のデータセンターで動かす AWS AI Factories と、Claude Managed Agents for Amazon Bedrock のプレビューを発表した（12 月 2 日）。同じ時期に AWS は OpenAI の Codex ハーネスを使う Bedrock Managed Agents の手順書を公開し、エージェントがコマンドを実行する場所を顧客のアカウント内の AgentCore Runtime にした。その 1 週間前の 11 月 23 日には、Anthropic が Enterprise Frontier Safeguards（EFS）をパブリックベータにした。安全監視のための記録を、Anthropic ではなく顧客のバケットに書く仕組みだ。どれも「データを外に出せないので AI を使えない」という規制業種の事情に応えたものだが、境界の引き方は 1 か所ではない。推論、エージェントのループとツール実行、監視の記録、業務データの文脈。今号は、各社がどの層をどこに置いたかを比べる。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>セッションの持ち主をエディタのウィンドウから外し、専用のホストプロセスに移す。VS Code はセッションを Agent Host に持たせ、ウィンドウを閉じても作業が続くようにした。Claude Code の Remote Control は実行をローカルに残したまま、送信方向の HTTPS だけでスマートフォンやブラウザとつなぐ</li>
-    <li>状態の正はサーバー（ホスト）に置き、クライアントは操作を送って結果を受け取る。AHP はチャネルごとの reducer で状態を作り、切断中の操作は再接続後にサーバーが突き合わせる。ACP v2 は replay_complete と idempotencyKey で、履歴の再生が途中で切れたことと、再送による二重送信を見分けられるようにした</li>
-    <li>どの画面がつながっているかで使える機能が変わる。VS Code ではクライアントが提供したツールは、そのクライアントがつながっている間しか使えない。Codex App Server は承認をサーバーからクライアントへのリクエストとして送り、Claude Code は権限確認以外の転送ダイアログを既定 5 分で閉じる</li>
+    <li>推論そのものを顧客の建物に置く選択肢が、フロンティアモデルにも広がった。AWS AI Factories では Claude の推論が顧客のデータセンター内のアクセラレーターで処理され、AWS が施設内で設備を運用する。呼び出し方は Bedrock の API のままだ</li>
+    <li>エージェントは「ループ」と「手」で置き場所を分ける。Bedrock Managed Agents（OpenAI）はハーネスとモデル呼び出しをサービス側に残し、コマンドとファイル操作だけを顧客アカウントの AgentCore Runtime に送る。権限は実行用ロールとセッション用ロールの 2 つに分けた</li>
+    <li>監視と文脈のためのデータも、持ち出さずに済む形が出てきた。EFS は暗号化した監視記録を顧客の S3／GCS バケットに書き、Anthropic は保持しない。AWS Context は業務データをその場に置いたまま意味のグラフを作り、エージェントには利用者の IAM 権限をそのまま継がせる</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: セッションの持ち主をクライアントから切り離す</div>
+  <div class="section-title">📐 パターン 1: 推論を顧客の建物の中に置く</div>
   <div class="theme-section">
-    <p>これまでのエディタ統合では、エージェントのセッションはエディタのウィンドウの中で動いていた。VS Code の場合は拡張機能ホストの中で動いていたので、ウィンドウを閉じると作業も止まり、ウィンドウごとに同じ基盤を読み込んでいた。8 月の VS Code の記事は、セッションの状態とハーネスのアダプターを専用プロセスの Agent Host に移した、と説明している。エディタ、Agents ウィンドウ、ブラウザ版はどれも AHP でホストにつなぐクライアントになった。ホストはローカルの utility process としても、SSH・dev tunnel・WSL の先にある独立したサーバーとしても動く。Copilot、Claude、Codex のハーネスは、それぞれのイベントを共通のセッションモデルに変換するアダプターとして載っている。Claude Code の Remote Control は、同じ切り分けを別の配置で実現した。実行とファイルシステムへのアクセスは手元のマシンに残し、ローカルのプロセスは Anthropic API に登録して仕事を取りに行く。受信ポートは開けない。会話の記録はサーバーに置き、スマートフォンやブラウザからの操作はサーバーが中継する。</p><p>この分離に各社が向かったのは、作業の長さと、人がいる場所が合わなくなったからだ。数時間かかる作業を、ウィンドウを開いたまま待つことはしない。一方で、ホストを分けても「どこかでプロセスが動き続けている」という前提は残る。VS Code の文書は、再接続できても、ホストが止まっていた間に作業が進んでいたわけではないと注意している。デスクトップ版では、フォルダを閉じても作業は続くが、アプリを終了すると止まる。Remote Control も、ターミナルを閉じたり <code>claude</code> のプロセスを止めたりするとセッションはオフラインになり、SSH 先では <code>tmux</code> などで動かし続けるよう案内している。旧来の Local harness では、セッションは 1 つのウィンドウに属し、他の画面からは続けられない。VS Code はこの方式を 2027 年 2 月に削除する予定だ。</p>
+    <p>AWS AI Factories は、AWS が顧客のデータセンターに Trainium や NVIDIA GPU、高速ネットワーク、ストレージを設置し、施設内で運用する形態だ。顧客が用意するのは場所と電力で、計算資源は顧客専用か、顧客が選んだ信頼できる共同体（政府のソブリン AI 計画や規制業種の研究機関など）に限られる。12 月 2 日の発表で、ここに Claude が載った。推論は Bedrock の API で呼び出し、プロンプトと応答は顧客のセキュリティ境界の中のアクセラレーターで処理される。対象は Opus・Sonnet・Haiku・Fable で、Claude Code や Claude Cowork も Bedrock 経由でこの推論を使うよう設定できる。Nitro v7 の Zero Operator Access で、AWS の運用者もモデル提供者も推論中の内容に触れられない、と AWS は説明している。</p><p>この形が意味を持つのは、API の形を変えずに推論の場所だけを動かした点だ。これまで「データを国外やパブリッククラウドに出せない」組織は、オープンウェイトのモデルを自前で運用するか、最新モデルを諦めるかのどちらかだった。AI Factories では、アプリケーション側のコードは通常の Bedrock 利用と同じで、変わるのは推論が処理される物理的な場所になる。ただし、発表に名前が出た Akbank・Forlex・Petrobras はいずれも検討・構築中という書き方で、本番稼働を確認できる記述はまだない。価格や提供地域も示されていない。Anthropic 側の案内では、Fable を使えるかどうかは地域によって異なる。</p>
     <div class="example">
-      <div class="product">VS Code Agent Host</div>
-      <div class="approach">セッションを持つのは専用プロセスの Agent Host で、ウィンドウやブラウザはクライアントとして接続する。ホストはローカル、Dev Container、リモート（SSH・dev tunnel・WSL）、クラウド（実験的）に置ける</div>
-      <div class="detail">11 月 25 日付の文書によると、複数のクライアントが同じセッションを見て操作でき、切断しても同じセッションに再接続できる。Copilot・Claude・Codex のアダプターがホストに載るが、Copilot の企業向け管理設定が有効な場合、Claude と Codex は管理者が許可しない限り使えない。拡張機能ホストで動いていたものを独立プロセスに出す、という分け方の代表例だ。</div>
-      <a href="https://code.visualstudio.com/docs/agents/concepts/agent-host">📄 一次ソース</a>
+      <div class="product">Claude on AWS AI Factories（AWS・Anthropic）</div>
+      <div class="approach">AWS が顧客のデータセンター内に設置・運用する設備で Claude の推論を処理する。呼び出しは Bedrock の API のまま</div>
+      <div class="detail">12 月 2 日の AWS の発表によると、計算資源は顧客専用、AWS リージョンと同じ運用基準と SLA を適用し、Nitro v7 の Zero Operator Access を推論中にも適用する。顧客の内容でモデルを学習させないことも明記した。Petrobras は「実現性と経済性を評価中」としており、導入はまだ検討段階の例が多い。最新モデルを使いながら推論の場所を顧客側に移した代表例だ。</div>
+      <a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">📄 一次ソース</a>
     </div>
-    <div class="example">
-      <div class="product">Claude Code Remote Control</div>
-      <div class="approach">実行とファイルシステムは手元のマシンに残し、送信方向の HTTPS だけで Anthropic API に登録して仕事を取りに行く。会話の記録はサーバーに置き、複数の端末で同期する</div>
-      <div class="detail">公式文書によると、受信ポートは開けず、通信には用途ごとに分かれ、別々に失効する短命の資格情報を使う。会話と、サブエージェントやワークフローの進み具合は、接続中のすべての端末で同期する。対話モードでは 1 プロセスにつき 1 つのリモートセッションで、複数のセッションを並行させるにはサーバーモードを使う。サーバーモードは、ネットワークに約 10 分つながらないと終了する。手元の環境を手放さずにセッションだけ外に出す配置の例だ。</div>
-      <a href="https://code.claude.com/docs/en/remote-control">📄 一次ソース</a>
-    </div>
-    <div class="takeaway"><strong>示唆:</strong> 長く動くエージェントを製品に組み込むなら、最初から「セッションを持つプロセス」と「表示するクライアント」を分けておく。そのうえで、ホストが止まると作業も止まることと、どこで動かし続けるかを、利用者向けの文書に明記する。</div>
+    <div class="takeaway"><strong>示唆:</strong> データの所在が導入の障害になっている案件では、まず「推論の場所」と「アプリの呼び出し方」を分けて考える。API が同じなら、クラウドで検証したものをそのままオンプレミスの推論に向けられる。比較すべきはモデルの性能より、設備の調達期間と最低規模だ。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: 状態はホストが決め、クライアントは再生で追いつく</div>
+  <div class="section-title">📐 パターン 2: エージェントのループはサービス側、コマンドの実行は顧客アカウント側</div>
   <div class="theme-section">
-    <p>AHP では、状態を決めるのはサーバー（ホスト）だ。クライアントは <code>dispatchAction</code> で操作を送り、ホストが順序を確定させた <code>action</code> を受け取る。チャネルごとに順序付きの操作ログがあり、reducer がそこから次の状態を作る。必須のチャネルは root・session・chat の 3 つで、terminal・MCP・OTel は任意だ。回線が悪いときは、クライアントが溜めた操作をまとめて送り、読み込み中の表示を出して、サーバーが突き合わせて受理するまで待つ。ACP v2 は、別の角度から同じ問題に規則を足した。<code>session/prompt</code> の応答には、追加されたユーザーメッセージの <code>messageId</code> が必ず入る。<code>idempotencyKey</code> を付けた再送に対しては、エージェントがそのキーを覚えている間は元の <code>messageId</code> を返し、メッセージを二重に追加しない。<code>session/resume</code> の後の履歴再生は <code>replay_complete</code> で終わるので、その前に失敗すれば再生が途中で切れたとクライアントに分かる。メソッドごとに、再送してよいか、重複したら何が起きるかも定めた。</p><p>状態をホストに寄せ、クライアントを「操作を送って、確定した結果を描くだけ」に絞るのは、複数の画面から同時に操作されることが前提になったからだ。スマートフォンで承認した瞬間にエディタからもメッセージが届く、という状況は普通に起きる。各クライアントが自分で状態を持つと、どちらが正しいかを決める手段がない。ACP v2 は、作業中に届いたプロンプトを「忙しい」という理由で拒否することも禁じた。エージェントはすぐに追加するか保留し、保留した分は届いた順に追加する。ただし、どこまでをプロトコルで決めるかは各陣営が慎重に絞っている。AHP は「エージェントの振る舞いには立ち入らない」と書き、ACP v2 Preview も、作業中に追加したプロンプトが今の作業の向きを変えるのか次の回になるのかは、当面エージェントに任せている。リモートのトランスポートと、プロンプトの誘導・キュー操作の専用 API も、この Preview には入っていない。</p>
+    <p>AWS の Bedrock Managed Agents（OpenAI）の手順書は、役割の分け方を具体的に書いている。OpenAI の Codex ハーネスが AWS 上でモデルとツールの間のループを回し、セッションを保持し、会話が長くなればコンテキストを圧縮する。コマンドの実行やファイル操作が必要になると、その作業は「環境」に送られる。環境は手元のマシンで動かす <code>codex exec-server</code> か、顧客アカウント内の AgentCore Runtime だ。Runtime はセッションごとに microVM を割り当て、VPC につないで社内のリソースに届かせることもできる。モデル呼び出しはサービス側に残るので、コンテナが受け取るのはエージェントが送ったコマンドだけになる。接続はコンテナ内の exec-server からサービスへ向かう外向きで、サブネットには Bedrock Managed Agents のエンドポイントへの経路が要る。Claude Managed Agents for Amazon Bedrock も同じ方向で、AWS の発表によると、ハーネスは AWS が運用し、メモリとセッション履歴は Bedrock が保存し、ツールと実行するコードは顧客のアカウントに残る。</p><p>「頭と手を分ける」構成自体は 9 月の各社のマネージド化でも見られた。今回の違いは、手の側が顧客のクラウドアカウントの中にあり、その権限を顧客の IAM で区切る点だ。手順書は 2 つのロールを区別する。Runtime の実行ロールは環境の登録と接続（<code>bedrock-mantle:RegisterEnvironment</code> / <code>ConnectEnvironment</code>）だけを持つ。セッションロールはサービスが引き受け、モデルの呼び出しと Runtime の起動・停止、MCP ゲートウェイの呼び出しに使う。テンプレートが作るセッションロールはそのリージョンのすべてのゲートウェイを呼べるため、本番では Runtime 1 つとゲートウェイ 1 つに絞ったロールを渡すよう手順書は勧めている。ゲートウェイが MCP <code>2025-03-26</code> に対応していないと、エラーも出ずにツールが空になる、という注意もある。境界を顧客側に寄せるほど、権限の設計と失敗の見え方は顧客の責任になる。</p>
     <div class="example">
-      <div class="product">GitHub Agent Host Protocol（AHP）</div>
-      <div class="approach">チャネルごとに reducer で状態を作り、サーバーを唯一の決定者にする。クライアントは操作を送り、確定した操作を受け取る。仕様は VS Code の TypeScript 実装と GitHub の Rust 実装の 2 つで確かめた</div>
-      <div class="detail">11 月 17 日の GitHub の記事によると、VS Code のホストは約 36.9 万行の TypeScript、GitHub Agent Host は約 30.5 万行の Rust だ。2 つ目の実装を作る中で、PTY を使わないシェル出力を表せない、VS Code のクライアントが特定のセッション URI の形を前提にしている、といった穴が見つかった。著者は「実装が 1 つしかないプロトコルは本当の意味で移植可能ではない」と書いている。Microsoft の文書では、プロトコルはまだ安定版ではない。</div>
-      <a href="https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/">📄 一次ソース</a>
+      <div class="product">Amazon Bedrock Managed Agents（with OpenAI）on AgentCore Runtime</div>
+      <div class="approach">Codex ハーネスがループ・セッション・コンテキスト圧縮を担い、コマンドとファイル操作は顧客アカウントの AgentCore Runtime（セッションごとの microVM）で実行する</div>
+      <div class="detail">AWS の手順書によると、Runtime の既定はアイドル 30 分で停止、最長 8 時間。ホームディレクトリはアイドル停止で消えるため、残すにはセッションストレージを付けて BMA_HOME_DIR を移す。exec-server のスパンとログは顧客アカウントの X-Ray と CloudWatch に送られる。実行ロールとセッションロールを分け、PassRole で渡す相手を bedrock-mantle に限る。手の側を顧客の IAM と VPC の中に置いた例だ。</div>
+      <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Agent Client Protocol v2 Preview（Zed・JetBrains）</div>
-      <div class="approach">プロンプト応答に messageId を必須にし、idempotencyKey で再送を重複させない。replay_complete で再生の終わりを示し、作業中のプロンプトを拒否せず追加か保留にする</div>
-      <div class="detail">11 月 20 日の公式発表によると、v2 は 17 回のアルファリリースを経て、Zed と JetBrains の製品と Claude・Codex のアダプターで端から端まで動いている。状態更新には、裏で走り続けるターミナル・ツール呼び出し・サブエージェントの一覧 background が入る。クライアントはこれを見て、セッションが落ち着いているか、閉じると何が止まるかを判断できる。v1 との共存はバージョン交渉で決め、Preview の間は v2 を利用者の選択制にするよう勧めている。</div>
-      <a href="https://agentclientprotocol.com/announcements/acp-v2-preview">📄 一次ソース</a>
+      <div class="product">Claude Managed Agents for Amazon Bedrock（プレビュー）</div>
+      <div class="approach">Anthropic のハーネスを AWS が運用し、メモリとセッション履歴は Bedrock に保存、ツールと実行コードは顧客の AWS アカウントに残す</div>
+      <div class="detail">12 月 2 日の AWS の発表によると、入出力は AWS の中にとどまり、顧客データは Anthropic と共有されず、AWS の運用者もセッションデータにアクセスできない。各エージェントのアクセス範囲は IAM で決める。一方、Anthropic の EFS の文書は、Claude Managed Agents のセッションが保存するデータは EFS の対象外だと明記している。ループの運用者をモデル提供者からクラウド事業者に替えた例として読める。</div>
+      <a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 複数の画面からつながるエージェントでは、クライアントに状態を持たせず、ホストが順序を確定させた操作ログを配る形にする。再送の重複排除と「再生が最後まで届いたか」の判定は、後から足すと全クライアントの改修になるので、最初のプロトコルに入れておく。</div>
+    <div class="takeaway"><strong>示唆:</strong> エージェントを顧客の環境で動かすなら、「ループを誰が運用するか」と「コマンドをどこで実行するか」を別々に決める。実行側のロールは接続だけ、サービスが引き受けるロールは呼べる Runtime とツールを 1 つずつに絞る。テンプレートの既定のまま本番に出さない。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: ツールと承認は「どの画面に属するか」を決めておく</div>
+  <div class="section-title">📐 パターン 3: 監視の記録と業務データの文脈も、持ち出さずに使う</div>
   <div class="theme-section">
-    <p>セッションをホストに移しても、すべてがホストのものになるわけではない。VS Code の Agent Host では、ブラウザ操作のツールや拡張機能のツールのように、クライアントが提供したツールの呼び出しは提供元のクライアントに戻される。そのため、そのクライアントがつながっている間しか使えない。承認も同じ問題を抱える。Codex App Server では、承認はサーバーからクライアントへの JSON-RPC リクエストとして届く。ネットワークやファイルシステムの権限を求める <code>item/permissions/requestApproval</code>、フォーム入力や確認を求める <code>mcpServer/elicitation/request</code> がその例で、クライアントはこれらに応答しなければならない。作業中の追加入力は <code>turn/steer</code> で今のターンに足し、<code>turn/interrupt</code> で止める。最後の購読者が <code>thread/unsubscribe</code> で抜けると、サーバーは猶予期間の後にスレッドを解放する。Claude Code の Remote Control は、権限確認と <code>AskUserQuestion</code> の質問は回答があるまで開いたままにする。それ以外の転送ダイアログは既定で 5 分待ち、何もしない既定の選択肢で閉じて先に進む。</p><p>こうした規則が必要になったのは、承認を出す画面が作業を始めた画面と別になったからだ。ホストから見ると、承認待ちの相手がスマートフォンにいるのか、閉じたラップトップにいるのか分からない。待ち続けると作業が止まり、勝手に進めると承認の意味がなくなる。各社の答えはそろってはいないが、方向は共通している。権限に関わる確認は人が答えるまで待つ。手元にしかない能力（ローカルのブラウザ、拡張機能）は接続中に限る。待つ時間や切断時の扱いは設定と文書で明示する。実装は簡単ではない。codex-acp が ACP v2 対応を仕上げた PR #744 のレビューでは、キャンセルの後、誘導待ちの列に入った追加プロンプトと、その後ろの誘導が互いを待って止まる問題が指摘された。列に入れる時点でターン開始の枠を確保し、順序をそろえる修正が入った。</p>
+    <p>推論と実行を境界の中に置いても、まだ外に出るものがある。不正利用を検知するための記録と、エージェントに業務を理解させるための文脈だ。Anthropic の EFS は前者に対する答えになっている。最上位モデルの利用にはデータ保持が必要だが、EFS ではプロンプト・応答・モデルの推論過程を Anthropic 独自の形式で暗号化した Sealed Safety Data を、顧客が自分のクラウドアカウントに作った S3 または GCS のバケットに書く。顧客自身もこれを読めず、自動の安全監視だけが使う。保持期間は最長 28 日で、Anthropic はバケットへの書き込みが済めばプロンプトと応答を削除する。検知された Safety Case を確認するのは Anthropic のレビュー担当ではなく顧客の担当者で、Safety Case にはプロンプトや応答は入らない。後者の文脈については、AWS Context が 12 月 1 日に GA になった。Aurora・RDS・DynamoDB・Athena・Redshift・S3 Tables などから、業務用語、ルール、データ間の関係を表すグラフを作る。データは元の場所に置いたまま接続し、エージェントには既存の IAM 権限を継がせて、利用者が見られるデータだけを見せる。</p><p>どちらも「預けない」ことを優先した結果、運用の責任が顧客に移っている。EFS では、Anthropic がバケットに書き込めなくなると、最大 24 時間の猶予の後にリクエストを拒否されることがある。届かなかったデータは Anthropic 管理のストレージに回されず、Claude Platform では約 72 時間後に削除される。Anthropic がロールを引き受けるたびに顧客の CloudTrail に記録が残り、アクセスを取り消すこともできる。つまり、監視が使う記録の可用性は顧客のバケット運用に左右される。AWS Context は、どのソースとルールが正しい答えにつながったかを記録して組織内のエージェントで共有する、と説明している。BBVA は初期テストで正答率が 54% から 89%、修正後に 97% になったという。数値は発表時点の自己申告で、評価の条件は示されていない。</p>
     <div class="example">
-      <div class="product">Codex App Server（OpenAI）</div>
-      <div class="approach">スレッド・ターン・アイテムの 3 つの単位で、承認や入力の要求をサーバーからクライアントへの JSON-RPC リクエストとして送る。turn/steer で作業中のターンに入力を足す</div>
-      <div class="detail">公式文書によると、トランスポートは stdio（既定）、WebSocket（実験的でサポート対象外）、Unix ソケットだ。ループバック以外で待ち受ける WebSocket は展開中の既定では認証なしで接続を受けるため、先に認証を設定するよう注意している。WebSocket では上限のあるキューを使い、溢れると -32001「Server overloaded; retry later」を返す。クライアントはジッター付きの指数バックオフで再試行する。文書の最小限の Go の例は、想定外のサーバーリクエストを受けると失敗する。承認を画面の側の責任として明示した設計の例だ。</div>
-      <a href="https://learn.chatgpt.com/docs/app-server">📄 一次ソース</a>
+      <div class="product">Anthropic Enterprise Frontier Safeguards（ベータ）</div>
+      <div class="approach">暗号化した監視用の記録を顧客所有のバケットに書き、Anthropic は保持しない。Safety Case の確認は顧客の担当者が行う</div>
+      <div class="detail">公式文書によると、顧客のバケットに入るのは、顧客が読めない Sealed Safety Data、顧客が読める Transcript、Safety Case などのやり取りの 3 種類。Anthropic のレビュー用ロールは Safety Case と顧客の回答を読めるが、Transcript は読めない。バケットへの書き込みが失敗すると、最大 24 時間の猶予の後にそのワークスペースのリクエストが拒否されることがある。Code execution のコンテナ、Files API、Batch API、Managed Agents のセッションが保存するデータは対象外だ。監視を残したまま記録の置き場所を顧客側に移した例だ。</div>
+      <a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Claude Code Remote Control（転送ダイアログの期限）</div>
-      <div class="approach">権限確認と質問は回答まで待ち、それ以外の転送ダイアログは既定 5 分で、何もしない既定の選択肢で閉じる。期限は dialogExpiry 設定で変えられる</div>
-      <div class="detail">公式文書の制限事項の節によると、接続中に経路の途中から HTTP 403 が返った場合は最大 3 分再試行し、それでも続けば、拒否したのがネットワークの端か、手元のプロキシ・VPN・ファイアウォールかを示して切断する。プレゼンスのハートビートが約 30 分届かない場合も切断する。共有リンクのあるセッションで /resume などで別の会話を開くと、リンクを持つ人に別の会話が見えないよう切断する。待つもの、待たないもの、切るときの理由を細かく分けている例だ。</div>
-      <a href="https://code.claude.com/docs/en/remote-control">📄 一次ソース</a>
+      <div class="product">AWS Context（GA）</div>
+      <div class="approach">業務データを元の場所に置いたまま、用語・ルール・データ間の関係を表すグラフを作る。エージェントは利用者の IAM 権限を継ぐ</div>
+      <div class="detail">12 月 1 日の AWS の発表によると、グラフは自動で作られ、エージェントに使わせる前に人が確認できる。各回答は出典までたどれ、監査担当者はエージェントの各手順を確認できる。対応サービスではグラフの作成と保存は無料。Snowflake と Databricks のカタログはプレビュー、コードリポジトリ向けの文脈は来年初めの予定だ。文脈を作るためにデータをもう 1 か所へ集めない、という設計の例だ。</div>
+      <a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> エージェントからの確認を「権限に関わるので人の回答まで止める」ものと「期限で既定値に倒してよい」ものに分け、期限を設定で変えられるようにする。クライアントだけが持つツールは、切断されたら使えないことを前提に、ホスト側で代わりの手段か失敗の扱いを決めておく。</div>
+    <div class="takeaway"><strong>示唆:</strong> データを預けない構成を選ぶときは、バケットの障害やロールの取り消しが AI の可用性に直結することを前提に、監視とアラートを AI 基盤と同じ水準で用意する。文脈の層は、データをコピーして作るのか、権限ごと元の場所に問い合わせるのかを最初に決めておく。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    エージェントの UI の議論は、チャット欄の作りから「セッションの持ち主は誰か」に移った。AHP と ACP v2 がそろって、クライアントには状態を持たせず、順序と重複はホストが決める形に寄ったのは、LSP 以来のエディタのプロトコルがたどった道とよく似ている。ただし今回は、承認という「人が答えるまで止まる」操作がプロトコルの中心にある。どの画面が承認を受け持つかの決め方は、各社まだそろっていない。
+    「データを外に出せないから AI は無理」という答えは、今週でかなり通りにくくなった。推論、エージェントの手、監視の記録、文脈のそれぞれに「顧客側に置く」選択肢がそろったからだ。ただし、4 つの層を顧客側に置く形はまだ製品ごとにばらばらで、EFS が Managed Agents のセッションを対象外にしているように、組み合わせると境界に穴が残る。どの層を誰が持つかを一覧にして確かめる作業は、まだ利用者の側に残っている。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://code.visualstudio.com/blogs/2026/08/26/agent-host-architecture">VS Code「Introducing the Agent Host」— セッションを拡張機能ホストから独立プロセスへ（8 月 26 日）</a><span class="quick-summary">VS Code が、セッションの状態とハーネスのアダプターを専用の Agent Host に移し、ウィンドウを閉じても作業が続くようにした経緯を説明した記事。今号の 1 つ目の節で扱った「セッションの持ち主を切り離す」の出発点にあたる。</span></div>
-  <div class="quick-link"><a href="https://github.com/agentclientprotocol/codex-acp/pull/744">codex-acp PR #744：ACP v2 対応の仕上げと、誘導待ちの列で起きる停止の修正</a><span class="quick-summary">作業中のプロンプトによる誘導、子セッション、前景だけのキャンセルなどの v2 対応をまとめた PR で、11 月 23 日にマージされた。キャンセル後に誘導の列が止まる問題のやり取りは、今号の 3 つ目の節で扱った「作業中の入力をどう受けるか」の実装の難しさをよく示している。</span></div>
+  <div class="quick-link"><a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview">Anthropic「Enterprise Frontier Safeguards」概要 — 最上位モデルでの ZDR を顧客所有のバケットで実現（11 月 23 日ベータ）</a><span class="quick-summary">EFS の対象範囲、ワークスペース単位で適用されること、Enterprise Data Controls との違いをまとめた公式文書。3 つ目の節で扱った「監視の記録を顧客側に置く」構成の全体像と、対象外になるデータの一覧を確かめられる。</span></div>
+  <div class="quick-link"><a href="https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws">Claude「New ways to build with Claude on AWS」— AWS 上の提供形態を運用者とデータ処理者で整理</a><span class="quick-summary">Claude on Bedrock、Claude Platform on AWS、Managed Agents、AI Factories などを、誰が運用し誰がデータを処理するかで並べた Anthropic の解説。今号で比べた「どの層を誰が持つか」を、AWS 上の選択肢ごとに確認するのに使える。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-01</span><div class="body"><a href="ai-trends/2026-12-01.html">エージェントのセッションは「画面の中」から「ホストの中」へ — 持ち主をクライアントから切り離す、状態はサーバーが決めて再生で追いつく、ツールと承認がどの画面に属するかを決める</a><span class="sub">セッションの持ち主をエディタのウィンドウから外し、専用のホストプロセスに移す。VS Code はセッションを Agent Host に持たせ、ウィンドウを閉じても作業が続くようにした。Claude Code の Remote Control は実行をローカルに残したまま、送信方向の HTTPS だけでスマートフォンやブラウザとつなぐ</span></div></div>
   <div class="archive-item"><span class="week">2026-11-28</span><div class="body"><a href="ai-trends/2026-11-28.html">AI が書いたコードの検証は「テストを足す」から「性質を書いて反例を探させる」へ — 入力は機械に作らせる、証明は反例探しに使う、何を保証したかを先に書く</a><span class="sub">テストは例を並べるのではなく、性質を 1 文で書き、入力は機械に作らせる。ephyra ではエージェントがジェネレータを書き、カバレッジを測り、まだ届いていないコードに届くようジェネレータを書き換える。Kiro は仕様の受け入れ条件を「for any」で始まる性質に書き直し、Hypothesis のテストにする</span></div></div>
   <div class="archive-item"><span class="week">2026-11-26</span><div class="body"><a href="ai-trends/2026-11-26.html">自社プロダクトを「エージェントが使えるか」で測り始めた — 作らせて動くかで採点する、直すのはモデルではなく文書とエラー、検索と契約の入口もエージェントに開く</a><span class="sub">採点するのはエージェントの報告ではなく、作られたものが動くかどうかだ。Together はエージェントの API 呼び出しをプロキシで記録し、LLM の判定役が合格・未完了・失敗に分ける。Hookdeck は組まれたプロジェクトを自社 API で読み戻し、実際にイベントを流して確かめる。エージェントは詰まっても回避して「完了」と言うので、報告は当てにならない</span></div></div>
   <div class="archive-item"><span class="week">2026-11-24</span><div class="body"><a href="ai-trends/2026-11-24.html">ツール呼び出しは「実行する直前」に検査する — 依頼と合っているかを別の判定役に問う、業務ルールは自然言語でゲートウェイに置く、確率で済ませない線は決定論で引く</a><span class="sub">検査の対象が「文章」から「行為」に移った。Google の user intent matching と Microsoft の Task Adherence は、提案されたツール呼び出しが利用者の依頼に沿っているかを実行前に判定する。どちらも、閲覧を頼まれたのに削除や送信をしようとする呼び出しを例に挙げている。攻撃の文言を見分けるのではなく「利用者はこれを頼んだか」を問うので、未知のインジェクションの文面にも効く</span></div></div>
@@ -228,7 +223,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-01.json">data/ai-trends/2026-12-01.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-03.json">data/ai-trends/2026-12-03.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
