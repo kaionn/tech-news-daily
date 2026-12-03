@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-03</title>
+  <meta name="description" content="Amazon Ergo 公開 / ty 1.0 正式リリース / AWS が DuckDB SQL を共通クエリ言語に">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-03">
+  <meta property="og:description" content="Amazon Ergo 公開 / ty 1.0 正式リリース / AWS が DuckDB SQL を共通クエリ言語に">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-03.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-03 (Thu)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 19 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 14 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">18x</span>
+        <span class="number-label">Laravel Rust が Laravel PHP より速いとする社内ベンチ</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">24x</span>
+        <span class="number-label">OpenAI の ty 移行で得た型チェックの中央値高速化</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">2,200</span>
+        <span class="number-label">Amazon Ergo Turbo Mode の毎秒トークン数</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+
+      <div class="card featured deep-dive">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.aboutamazon.com/amazon-ergo">DEEP DIVE: AWS が自社開発のオープンウェイト推論モデル「Amazon Ergo」を公開、コーディングとエージェント向けに速度と価格を前面に</a></h3>
+        </div>
+        <div class="summary">AWS は re:Invent 2026 で、ソフトウェア開発と AI エージェント向けに最適化した推論モデル「Amazon Ergo」を公開した。重みは Hugging Face から無償でダウンロードでき、Trainium 3 と Amazon Bedrock での実行に最適化されている。出力速度は毎秒約 400 トークンで、料金は入力 100 万トークンあたり 1 ドル、出力 3 ドル。AWS の主張では、Kimi K3.1 Pro と比べて 50% 速く 10% 安く、Claude Opus 5.5 と比べると 3.5 倍速く、コストは 10 分の 1 になる。ベンチマークは Kimi K3 や GLM などのオープンウェイト勢を上回り、Opus 5.5 や GPT-6 Astra などのクローズドモデルと競り合うとされるが、記事の時点で個別のスコアは示されていない。さらに、大容量のオンチップ SRAM を持つ新チップ Trainium 3SR で動かす「Turbo Mode」は毎秒約 2,200 トークンに達し、Bedrock で限定プレビューが始まった。パラメータ数とライセンス条件は公開情報から確認できない。AWS は Trainium 上で自社モデルを回すことで、推論コストと速度の両面でモデルベンダーに依存しない選択肢を用意した形だ。Hacker News では 1,686 ポイントを集め、当日最大の話題になっている。</div>
+        <div class="editorial">🧠 速度と単価は具体的で、エージェントが数十回ツールを呼ぶ用途では、待ち時間とトークン単価がそのまま効く。AWS が自社チップと自社モデルをセットで売る構図は、推論市場でのコスト競争を一段押し下げる可能性がある。ただし性能比較は AWS 自身の主張で、第三者の検証はまだない。ライセンスと重みの規模が分かるまで、自社環境への採用判断は保留すべきだ。</div>
+        <div class="key-points">
+          <ul>
+            <li>出力約 400 トークン/秒、入力 $1・出力 $3（100 万トークンあたり）</li>
+            <li>Kimi K3.1 Pro 比で 50% 高速・10% 低価格、Opus 5.5 比で 3.5 倍速・コスト 1/10（AWS 主張）</li>
+            <li>Trainium 3SR の Turbo Mode は約 2,200 トークン/秒、Bedrock で限定プレビュー</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 Bedrock を使っているなら、コーディングエージェントの推論コストを下げる候補になる。ただし品質は自分のタスクで実測してから切り替えること。</div>
+        <div class="meta">
+          <span>Amazon</span>
+          <span class="engagement">▲ 1686</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://astral.sh/blog/ty-1.0">Astral が Python 型チェッカー「ty 1.0」を公開、本番利用を推奨</a></h3>
+        </div>
+        <div class="summary">Astral は 12 月 1 日、Rust 製の Python 型チェッカー兼言語サーバー ty の 1.0 を公開し、全ユーザーに本番利用を勧めると表明した。OpenAI では既定の型チェッカーとして数百万行規模の Python を扱っており、社内移行で中央値 24 倍の高速化とピークメモリ 73% 減を得たという。型付け適合テストでは偽陽性 14 件・偽陰性 13 件で、ベータ時の 224 件・405 件から大きく減った。</div>
+        <div class="key-points">
+          <ul>
+            <li>CLI は 18 プロジェクト中 16 で最速、幾何平均で Pyrefly の 1.46 倍・Zuban の 3.56 倍</li>
+            <li>新しいジェネリクスソルバーと双方向推論を導入し、Pydantic・Django・pytest・attrs を組み込みで扱う</li>
+            <li>PyPI ダウンロードは 2025 年 10 月の 170 万から 2026 年 10 月の 4,960 万へ増加</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 mypy や Pyright の遅さが CI や補完のボトルネックなら、`--add-ignore` と baseline 機能で段階的に移行できる。</div>
+        <div class="meta">
+          <span>Astral</span>
+        <span class="engagement">▲ 674</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-data">Data</span>
+          <span class="content-type">💰 ビジネス</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/awsduckdb_sqlawsamazon_athenaamazon_emramazon_redshift.html">AWS、DuckDB SQL を Athena・EMR・Redshift 共通のクエリ言語に採用</a></h3>
+        </div>
+        <div class="summary">AWS は 8 月に DuckDB の開発元 Duck Labs を買収しており、re:Invent の CEO 基調講演で DuckDB を次世代の分析基盤に位置づけた。Amazon Athena はすでに DuckDB を採用し、100 GB 超のワークロードで最大 2 倍高速・最大 50% 低コストとされる。EMR（Spark・Hadoop・Trino・Flink）と Redshift も順次採用する。多数の DuckDB を分散実行する「DuckDB Scales」も発表された。</div>
+        <div class="key-points">
+          <ul>
+            <li>Athena は従来比で最大 2 倍高速、100 GB 超で最大 50% コスト減（AWS 主張）</li>
+            <li>DuckDB はオープンソースのまま維持され、アムステルダムの DuckLabs チームが開発を主導</li>
+            <li>DuckDB Scales が単一マシンから大規模クラスタまでの分散処理を担う</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 Athena のクエリが DuckDB SQL 寄りに変わる可能性があるため、既存の方言依存クエリは移行時に検証しておく。</div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://laravel.com/blog/introducing-laravel-for-rust">Laravel Rust がベータ公開、Axum と Tokio 上で Laravel PHP 比 18 倍の速度</a></h3>
+        </div>
+        <div class="summary">Taylor Otwell 氏が 12 月 1 日に Laravel Rust の初回ベータを公開した。ルーティング、型付きバリデーション、モデル、キュー、メール、ブロードキャスト、Inertia を Rust らしい書き方で提供する。Axum と Tokio 上で全処理が非同期のため、Laravel Cloud 上の社内ベンチマークでは Laravel PHP の 18 倍の速度になった。</div>
+        <div class="key-points">
+          <ul>
+            <li>列名やリレーション、認可チェックをコンパイル時に検証し、認可を宣言しない入力 struct はコンパイルが通らない</li>
+            <li>Laravel Cloud のほか自前サーバーへのバイナリ配置も可能。機能は PHP 版にほぼ並び、残りの差は数週間で埋める予定</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Laravel</span>
+          <span>⏱ 14 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/">Amazon S3、進行中のマルチパートアップロードのパートを読み取り可能に</a></h3>
+        </div>
+        <div class="summary">S3 の新しい GetPart API で、マルチパートアップロードの各パートを、オブジェクト全体の完了を待たずに到着直後から読み取れる。パート全体または部分内のバイト範囲を指定でき、アップロード中でも完了後でも使える。下流処理をアップロードと並行して始められる。</div>
+        <div class="key-points">
+          <ul>
+            <li>s3:MultipartUpload:PartUploaded イベント通知でパートの読み取り準備完了を検知</li>
+            <li>汎用バケットで全リージョンに対応。最新の AWS CLI・SDK への更新が必要</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>AWS What's New</span>
+        <span class="engagement">▲ 252</span>
+          <span>⏱ 2 min read</span>
+          <span>2026-11-30</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-product">Product</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live">ATProto のプライベートデータ機構「Spaces」が公開ベータに</a></h3>
+        </div>
+        <div class="summary">atproto の Spaces は、公開ネットワーク全体ではなく選んだグループとデータを共有する仕組みだ。データは各ユーザーの PDS に置かれ、lexicon で定義される。個人の日記から数百万人規模のコミュニティまで、境界を持つ社会的文脈を 1 つの space として扱う。</div>
+        <div class="key-points">
+          <ul>
+            <li>8 月のアルファから公開ベータへ。リリース後 24 時間で 1,300 超の PDS ホストが対応</li>
+            <li>リファレンス PDS が対応済みで、TypeScript と Go の SDK を提供</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>ATProto</span>
+        <span class="engagement">▲ 383</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/aiawsazuregoogle_cloudaiaws_continuum_for_agents.html">AWS、全クラウドの AI エージェントを自動検出する「Continuum for agents」をプレビュー公開</a></h3>
+        </div>
+        <div class="summary">AWS、Azure、Google Cloud で動く AI エージェントを横断的に検出し、使用中のモデル、フレームワーク、ツール、ID を特定する。エージェントの目的を推定し、必要以上の権限を持つ場合はセキュリティ問題として報告する。</div>
+        <div class="key-points">
+          <ul>
+            <li>AWS 上のエージェントは Agent Registry へ自動登録でき、Prompt Protection とも連携</li>
+            <li>「どのエージェントがどんな権限で動いているか分からない」状態を可視化する狙い</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">🔬 研究</span>
+          <h3><a href="https://zenn.dev/koukyosyumei/articles/c12422d128b9c6">AI にバイナリを直接編集させ、-O3 より速く、正しさを Lean 4 で証明した話</a></h3>
+        </div>
+        <div class="summary">RISC-V の機械語を AI エージェントが直接書き換え、独立した検証器が元のコードとの等価性を Lean 4 で証明する「NoCompiler」の実験。Clang 15 の -O3 を基準に、Claude Sonnet 5.5 と GPT-6.2 Sol に関数ごと 30 分の制限で最適化させた。</div>
+        <div class="key-points">
+          <ul>
+            <li>推定サイクル数は U74 で最大約 62%、P670 で最大約 66% 減。ただし実機の実測ではなく llvm-mca の推定</li>
+            <li>AI 提案には (a+b)/2 と a+(b-a)/2 の 64 ビット溢れの違いのようなバグが混ざり、検証器が必要になる</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 12 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://zenn.dev/happy_elements/articles/ba33693ccc1228">Claude Code にキーワード→ファイルパスの対応表を置き、ファイル特定が約 25 秒から約 8 秒に</a></h3>
+        </div>
+        <div class="summary">設計書上の機能名とコード上の名前が違う場合に、対応表の Markdown を `.claude/rules/` に置いて起動時に読み込ませる手法を、5 回実行の中央値で検証した。</div>
+        <div class="key-points">
+          <ul>
+            <li>名前が推測しにくい機能は 7 → 2 回のツール呼び出し、25.1 秒 → 7.6 秒。マッピングが誤っていると 0/5 正解</li>
+            <li>213 行の表で入力が約 5,150 トークン増えるが、5 種の依頼 25 回の API 換算コストは $1.11 から $0.68 に低下</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-01</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-data">Data</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://zenn.dev/hacobell_dev/articles/crud-vs-event-based-modeling">状態を上書きするか、操作を記録するかで変わるデータモデリング</a></h3>
+        </div>
+        <div class="summary">荷主と運送会社の見積もりを題材に、ステータス列を更新する方式と、依頼・提示・承認を 1 件ずつ INSERT する方式を比較する。上書き方式では再提示依頼で最初の 120,000 円の提示が失われ、証跡にはログモデルの追加か行の作り直しが必要になる。</div>
+        <div class="key-points">
+          <ul>
+            <li>記録方式は再提示依頼の追加が子モデル 1 つで済み、経緯がそのまま証跡になる。最新金額の取得にはクエリが必要</li>
+            <li>現在値だけ要るデータは上書き、経緯が業務情報になるやり取りは記録、と混在させてよい</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 7 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://zenn.dev/aishift/articles/7246500ac3064f">LLM アプリケーション評価のアンチパターン 7 選</a></h3>
+        </div>
+        <div class="summary">成功の定義がない、評価の目的や読み手が不明、Langfuse や MLflow などの基盤が遅れる、ドメイン専門家が不在、といった失敗を挙げる。</div>
+        <div class="key-points">
+          <ul>
+            <li>汎用メトリクスを検証せずそのまま信頼するのが 6 つ目、集計スコアだけで LLM-as-a-Judge の出力を目視しないのが 7 つ目</li>
+            <li>CyberAgent 26 新卒アドベントカレンダー 2 日目の記事</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-frontend">Frontend</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://openmono.com/">OpenMono: OpenCode 向けに作られたオープンソース等幅フォント</a></h3>
+        </div>
+        <div class="summary">Anomaly が OpenCode 用に Iosevka をカスタム構成して作った等幅フォント。SIL OFL 1.1 で、個人・商用・OSS のいずれでも使える。</div>
+        <div class="key-points">
+          <ul>
+            <li>9 ウェイト × 5 幅 × 立体・斜体の計 90 スタイル、コードリガチャ 55 種、3,527 文字</li>
+            <li>Nerd 版は 10,876 個のアイコンを追加し全文字を 1 セル幅に統一。可変フォントではない</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>OpenMono</span>
+        <span class="engagement">▲ 302</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0">TinyGo 0.45.0 リリース、Go 1.26 以上が必須に</a></h3>
+        </div>
+        <div class="summary">TinyGo 0.45.0 は Go 1.26 以上を要求し、LLVM 20〜23 に対応する。reflect に実行時の型構築（StructOf・FuncOf・MapOf など）と Value.Call・MakeFunc が加わった。</div>
+        <div class="key-points">
+          <ul>
+            <li>ESP32-P4 の初期対応と、ESP32-P4-NANO など 6 ボードを追加</li>
+            <li>エスケープ解析の改善でスタックに置ける値が増え、コンパイルも高速化</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>GitHub</span>
+        <span class="engagement">▲ 271</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache">Claude の 5 分プロンプトキャッシュと GPT の 30 分キャッシュ、中断のコスト</a>
+        <span class="quick-summary">— 待ち時間が長いエージェントではキャッシュ TTL の差がコストに響く（HN ▲443）</span>
+        <span class="meta">Requesty</span>
+      </div>
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">CellGemma: 細胞の応答を予測してがん研究を加速</a>
+        <span class="quick-summary">— Google DeepMind が Gemma 系の細胞応答予測モデルを公開（HN ▲292）</span>
+        <span class="meta">Google</span>
+      </div>
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">コード駆動の AI イラストは画像生成モデルの出力より役に立つ</a>
+        <span class="quick-summary">— Simon Willison が図版をコードで生成させる利点を論じる（HN ▲379）</span>
+        <span class="meta">Simon Willison</span>
+      </div>
+      <div class="quick-link">
+        <span class="tag tag-security">Security</span>
+        <a href="https://xetera.dev/article/finding-your-isp-routers-credentials">ISP ルーターの認証情報を探し出す</a>
+        <span class="quick-summary">— 家庭用ルーターの資格情報の所在を調べた解説記事（HN ▲247）</span>
+        <span class="meta">xetera.dev</span>
+      </div>
+      <div class="quick-link">
+        <span class="tag tag-product">Product</span>
+        <a href="https://www.publickey1.jp/blog/26/awsopenaifdeforward_deployed_engineering.html">AWS と OpenAI が FDE（Forward Deployed Engineering）を共同展開へ</a>
+        <span class="quick-summary">— re:Invent 2026 で発表された提携</span>
+        <span class="meta">Publickey</span>
+      </div>
+      <div class="quick-link">
+        <span class="tag tag-product">Product</span>
+        <a href="https://internet.watch.impress.co.jp/docs/yajiuma/2161098.html">Kindle for web が突然サービス終了、購入済みコンテンツの扱いは</a>
+        <span class="quick-summary">— はてブ 240 件を集めた話題</span>
+        <span class="meta">INTERNET Watch</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
