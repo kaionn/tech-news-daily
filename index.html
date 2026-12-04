@@ -33,9 +33,9 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 19 articles</span>
-      <span>🏷 7 categories</span>
-      <span>📡 16 sources</span>
+      <span>📰 20 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 18 sources</span>
     </div>
 
     <nav class="toc">
@@ -192,6 +192,27 @@
 
       <div class="card">
         <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome、2027 年 3 月 15 日に ECDSA P-256 の CA 鍵を信頼対象から外す</a></h3>
+        </div>
+        <div class="summary">Google は Chrome が ECDSA P-256 を使う認証局（CA）の鍵を、2027 年 3 月 15 日以降は既定で信頼しなくなると発表した。P-256 の CA にチェーンする証明書のサイトには、全画面の警告が表示される。耐量子化に向け、サーバー側には X25519MLKEM768 のハイブリッド鍵合意への移行も勧めている。</div>
+        <div class="key-points">
+          <ul>
+            <li>置き換え先は P-256 以外の CA 鍵で、CNSA 1.0 準拠の CA が望ましい。チェーン内の証明書に P-256 の CA 鍵がないか確認が必要</li>
+            <li>PQ 認証は Merkle Tree Certificates（MTC）で行う。Chrome は対応を表明し、来年初めの提供に向け CA と調整中</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Google Security Blog</span>
+          <span class="engagement">▲ 250</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
           <span class="tag tag-dev">Dev</span>
           <span class="content-type">🛠 ツール</span>
           <h3><a href="https://github.com/welcome-to-the-sunny-side/misa77/tree/main">misa77: zstd の最大約 3 倍速で展開できる圧縮ライブラリ</a></h3>
@@ -299,22 +320,22 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-data">Data</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://zenn.dev/counterworks/articles/c4288069df0b62">UUID だけではユーザーが困るので、表示用 ID と連番 ID を併用した話</a></h3>
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.techno-edge.net/article/2026/12/04/5908.html">楽天証券の情報漏えい、原因は検証環境に置いた未加工の本番データ</a></h3>
         </div>
-        <div class="summary">主キーを UUID にしたところ、ユーザーが問い合わせや画面上で ID を伝えにくいという問題が出たため、表示用 ID と連番 ID を併用した設計の経緯を書いた Zenn 記事。内部の識別子と、人が読み書きする識別子を分ける判断がテーマ。</div>
+        <div class="summary">楽天証券は第 3 報で、検証環境に置いたマスキング前の本番データが、WAF の設定漏れを突いた SQL インジェクションで流出したと説明した。社内規則はマスク済みまたはダミーのデータを求めていたが、例外手続きの安全策を取らず通常承認だけで本番データを複製していた。</div>
         <div class="key-points">
           <ul>
-            <li>UUID は推測されにくい一方で、人が口頭や手入力で扱うには長すぎる</li>
-            <li>はてなブックマークで 96 ブックマークを集めた</li>
+            <li>流出は約 441 万件（氏名・生年月日・住所・電話番号）。別に約 1,198 万口座で支店コードとログイン ID が漏れた</li>
+            <li>検証環境は WAF のブロックルールや監視が本番より弱く、外部ベンダー提供の API の脆弱性から侵入された（10/27 に不正アクセス開始、11/16 に検知）</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Zenn</span>
-          <span class="engagement">🔖 96</span>
-          <span>⏱ 6 min read</span>
-          <span>2026-12-03</span>
+          <span>Techno-Edge</span>
+          <span class="engagement">🔖 14</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-04</span>
         </div>
       </div>
     </div>
@@ -345,22 +366,22 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-oss">OSS</span>
-          <span class="content-type">👀 注目</span>
-          <h3><a href="https://github.com/pihedy/laravel-cobol">Laravel for COBOL: COBOL で Laravel 風の Web 開発を行うリポジトリ</a></h3>
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://pc.watch.impress.co.jp/docs/news/2161928.html">Qwen4-35B-A3B が Apache 2.0 で公開、100 万トークン文脈のマルチモーダル MoE</a></h3>
         </div>
-        <div class="summary">COBOL で Laravel 風の Web 開発を試みるオープンソースのリポジトリが Hacker News で話題になり、292 ポイントを集めた。レガシー言語を現代的なフレームワークの作法で使う試みとして注目されている。実用性より、言語の可能性を試す実験としての色合いが強い。</div>
+        <div class="summary">Alibaba の Qwen チームが、Qwen4 世代で初のオープンウェイトモデルを公開した。総パラメータ 35B のうち 1 トークンあたり 3B だけが動く MoE で、テキスト・画像・動画を入力できる。Qwen の発表では 27B の dense モデルを上回り、総 125B の Qwen3.8-Flash-Next と同等の水準とされるが、一部のテストでは下回る。</div>
         <div class="key-points">
           <ul>
-            <li>リポジトリは GitHub の pihedy/laravel-cobol で公開</li>
-            <li>README の詳細は未確認のため、導入前に対応範囲を確認したい</li>
+            <li>DeepSWE v1.1 は 61.8（Qwen3.8-27B は 42.2、Flash-Next は 58.7）。一方 Terminal Bench 4.1 は 21.2 で Flash-Next の 24.2 に届かない</li>
+            <li>文脈長は拡張なしで 100 万トークン。Hugging Face と ModelScope で配布、Unsloth の GGUF（1〜8bit）あり。QwenCloud API は入力 $0.06・出力 $0.48 / 100 万トークン</li>
           </ul>
         </div>
         <div class="meta">
-          <span>GitHub</span>
-          <span class="engagement">▲ 292</span>
-          <span>⏱ 2 min read</span>
-          <span>2026-12-03</span>
+          <span>PC Watch</span>
+          <span class="engagement">▲ 711</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-04</span>
         </div>
       </div>
     </div>
