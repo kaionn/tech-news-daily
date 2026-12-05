@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-04</title>
+  <meta name="description" content="NSA が耐量子暗号への即時移行を勧告 / Cloudflare は 2027 年に全面 PQ 化 / EU 初のオープン LLM「Prelude 9B」公開">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-04">
+  <meta property="og:description" content="NSA が耐量子暗号への即時移行を勧告 / Cloudflare は 2027 年に全面 PQ 化 / EU 初のオープン LLM「Prelude 9B」公開">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-04.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-04 (Fri)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 20 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 18 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">2027</span>
+        <span class="number-label">Cloudflare が全製品の PQ 化を完了する年（従来目標は 2029）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">73%</span>
+        <span class="number-label">Cloudflare へのブラウザ接続のうち PQ 暗号化済みの割合</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">93%</span>
+        <span class="number-label">S3 Wormhole の AZ 間転送コスト削減幅（著者ベンチマーク）</span>
+      </div>
+    </div>
+
+    <div class="weekly-keywords">
+      <div class="section-title">📊 今週のキーワード</div>
+      <div class="keyword-chips">
+        <span class="keyword-chip">耐量子暗号（PQC）</span>
+        <span class="keyword-chip">AWS re:Invent</span>
+        <span class="keyword-chip">AI エージェント基盤</span>
+      </div>
+      <div class="keyword-summary">今週は NSA の耐量子暗号移行勧告を起点に、Cloudflare が全面 PQ 化の期限を 2029 年から 2027 年へ前倒しし、Tailscale は ML-KEM-768 を使ったハイブリッド鍵交換を標準搭載した。AWS re:Invent では Amazon Ergo、Project C2、Continuum for agents、Aurora PostgreSQL のブランチ機能など、AI エージェントを前提にした基盤の発表が続いた。</div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+
+      <div class="card featured deep-dive">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">DEEP DIVE: NSA が耐量子暗号への即時移行を勧告、米大手 8 社が支持を表明</a></h3>
+        </div>
+        <div class="summary">米国家安全保障局（NSA）は 12 月 2 日、国家安全保障システムの運用者とベンダーに対し、耐量子暗号（PQC）への移行を直ちに加速するよう勧告した。背景には「harvest now, decrypt later」がある。攻撃者が今のうちに RSA や楕円曲線暗号で保護された通信を記録しておけば、将来の量子計算機や暗号解析の進展で後から解読できる。長期機密を扱う組織にとって、脅威は量子計算機の完成日ではなく、データを暗号化した日に始まる。日本のメディアは、勧告の前提として AI が暗号の安全性を揺るがす可能性を米政府が認めたと報じ、Anthropic や OpenAI など米大手 8 社が勧告を強く支持したと伝えている。Tailscale は、勧告が RSA・楕円曲線暗号からの脱却の目安を 2030 年末としていると紹介した。実装側の反応も速かった。Cloudflare は全面 PQ 化の期限を 2029 年から 2027 年へ前倒しし、Tailscale は v1.106 でハイブリッド鍵交換を既定にした。Hacker News ではこの勧告が 2,600 ポイント超を集め、今週最も議論された話題になった。</div>
+        <div class="editorial">🧠 暗号の移行は、期限が決まると一斉に動く性質がある。今回は NSA の勧告から 1 日で Cloudflare と Tailscale が具体的なロードマップを出しており、事前に準備していた組織が多いことがうかがえる。ただし、通信の鍵交換を PQ 化しても、証明書・署名・社内 PKI の移行は別の工程として残る。勧告本文は未取得のため、期限や対象範囲の詳細は一次ソースで確認してほしい。</div>
+        <div class="key-points">
+          <ul>
+            <li>NSA は 2026-12-02 に国家安全保障システムの運用者・ベンダー向けに PQC 移行の加速を勧告（Tailscale の解説によれば、RSA・楕円曲線暗号からの脱却の目安は 2030 年末）</li>
+            <li>米大手 8 社（Anthropic、OpenAI など）が勧告を支持したと ITmedia が報道</li>
+            <li>Cloudflare は全面 PQ 化を 2029 年から 2027 年へ前倒し、Tailscale v1.106 は ML-KEM-768 のハイブリッド鍵交換を既定で有効化</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 長期保管が必要なデータを扱うなら、まず自社が使う TLS・VPN・SSH の鍵交換が PQ 対応かを棚卸しし、認証（証明書）側の移行計画を別枠で立てておきたい。</div>
+        <div class="meta">
+          <span>NSA</span>
+          <span class="engagement">▲ 2682</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare、2027 年末までに全製品を耐量子化すると表明</a></h3>
+        </div>
+        <div class="summary">Cloudflare は全面 PQ 化の期限を 2029 年から 2027 年へ前倒しした。理由は、AI による暗号研究の加速と、NSA・CISA・ONCD の共同声明だという。暗号化はすでに先行して PQ 化が進み、Cloudflare Radar によると Cloudflare へのブラウザ接続の 73% が PQ 暗号化済み。残る課題は証明書とトークンなどの認証で、PQ 版 Merkle Tree Certificates（MTC）で対応する。PQ 暗号は従来どおり無料で、最初の MTC も無料で提供される。</div>
+        <div class="key-points">
+          <ul>
+            <li>2026 年末に社内 CA を PQ 対応、2027 年 Q1 に PQ MTC の発行準備、Q2 に PQ JWT と PQ 版 TLS・SSH、2027 年末に全製品が PQ 化</li>
+            <li>オリジン接続は PQ 暗号化と、プライベート CA による PQ 認証に対応済み。未対応サーバーは Cloudflare Tunnel の背後に置ける</li>
+            <li>Cloudflare One は全オンランプ／オフランプ（IPsec 含む）で PQ 鍵合意に対応</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 Cloudflare 経由で配信しているサイトは、訪問者側の暗号化はすでに PQ 化されている。手を入れる必要があるのはオリジンと社内システムの側だ。</div>
+        <div class="meta">
+          <span>Cloudflare Blog</span>
+          <span class="engagement">▲ 654</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://openeurollm.eu/blog/prelude-announcement">OpenEuroLLM が初の公式モデル「Prelude 9B」を Apache 2.0 で公開</a></h3>
+        </div>
+        <div class="summary">EU 出資の OpenEuroLLM コンソーシアムが、9B パラメータの dense・テキスト専用ベースモデルを公開した。ライセンスは Apache 2.0 で、モデルだけでなく学習データ、コード、ログ、評価結果まで開示される。アーキテクチャは Qwen 3 に近く、イタリア・CINECA の Leonardo スーパーコンピュータの GPU 1,024 基で約 10 兆トークンを学習した。35 言語に対応し、欧州言語向けに自前で学習した 256k 語彙のトークナイザーを持つ。</div>
+        <div class="key-points">
+          <ul>
+            <li>コンテキストは 4K で学習したあと 256k まで拡張。データの約 80% が英語・数学・コード、約 20% が他言語</li>
+            <li>Belebele や Global MMLU などの多言語ベンチマークで、完全オープンのモデルのなかで上位と報告</li>
+            <li>指示チューニング・アライメント・安全性フィルタは未実施で、インストラクト版は開発中</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 学習データまで公開されているため、欧州言語のファインチューニングや再現研究の出発点にできる。ただしベースモデルなので、そのままチャット用途には使えない。</div>
+        <div class="meta">
+          <span>OpenEuroLLM</span>
+          <span class="engagement">▲ 452</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://tailscale.com/blog/pqc-key-exchange">Tailscale v1.106、WireGuard にハイブリッド PQ 鍵交換を追加</a></h3>
+        </div>
+        <div class="summary">Tailscale は標準の WireGuard ハンドシェイクに、一時的な ML-KEM-768 鍵合意を加えたハイブリッド方式を導入した。v1.106 以降の端末同士なら自動で使われ、片方が旧バージョンなら従来のハンドシェイクに戻る。暗号学者の Deirdre Connolly がプロトコル変更をレビューした。</div>
+        <div class="key-points">
+          <ul>
+            <li>WireGuard と ML-KEM-768 の両方を破らない限り鍵を回収できず、記録済み通信の「harvest now, decrypt later」を防ぐ</li>
+            <li>設定は不要。ただし両端が v1.106 以降である必要がある</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Tailscale</span>
+          <span class="engagement">▲ 133</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://www.daemonology.net/blog/2026-12-02-Launching-S3-Wormhole.html">S3 Wormhole: S3 経由で AZ 間転送料金を約 93% 削減する仕組み</a></h3>
+        </div>
+        <div class="summary">Colin Percival が、EC2 の AZ 間データ転送料金を回避するネットワーク技術 S3 Wormhole を発表した。送信側 AZ のエンドポイントがトラフィックを S3 に書き込み、宛先 AZ のエンドポイントが読み出して EC2 ネットワークに戻す。同一リージョン内の EC2-S3 間転送は無料のため、転送料金がかからない。非公式サービスで、現在はプライベートプレビュー。</div>
+        <div class="key-points">
+          <ul>
+            <li>10 Gbps の AZ 間転送は約 $90/時のところ、Wormhole は約 $5.92/時（c8gn.8xlarge 2 台の構成）</li>
+            <li>損益分岐は 1 オブジェクト約 270 kB。NAT ゲートウェイ経由だと $0.045/GB が加わり割高になるため、ゲートウェイ VPC エンドポイントが必須</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Daemonic Dispatches</span>
+          <span class="engagement">▲ 112</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome、2027 年 3 月 15 日に ECDSA P-256 の CA 鍵を信頼対象から外す</a></h3>
+        </div>
+        <div class="summary">Google は Chrome が ECDSA P-256 を使う認証局（CA）の鍵を、2027 年 3 月 15 日以降は既定で信頼しなくなると発表した。P-256 の CA にチェーンする証明書のサイトには、全画面の警告が表示される。耐量子化に向け、サーバー側には X25519MLKEM768 のハイブリッド鍵合意への移行も勧めている。</div>
+        <div class="key-points">
+          <ul>
+            <li>置き換え先は P-256 以外の CA 鍵で、CNSA 1.0 準拠の CA が望ましい。チェーン内の証明書に P-256 の CA 鍵がないか確認が必要</li>
+            <li>PQ 認証は Merkle Tree Certificates（MTC）で行う。Chrome は対応を表明し、来年初めの提供に向け CA と調整中</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Google Security Blog</span>
+          <span class="engagement">▲ 250</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://github.com/welcome-to-the-sunny-side/misa77/tree/main">misa77: zstd の最大約 3 倍速で展開できる圧縮ライブラリ</a></h3>
+        </div>
+        <div class="summary">misa77 は展開スループットを最優先にした LZ 系の圧縮ライブラリ。C++20 製で、x86-64 と ARM64 向けに手書きアセンブリのデコーダーを持つ。圧縮側は大幅に遅くなる設計で、一度圧縮して何度も読む用途に向く。ライセンスは MIT。</div>
+        <div class="key-points">
+          <ul>
+            <li>著者の Silesia 計測で misa77 -3 の展開は約 5,909 MB/s、zstd -1 は約 905 MB/s</li>
+            <li>エントロピー符号化版 -13 は約 2,633 MB/s で、zstd -22（約 813 MB/s）と同等の圧縮率（24.82 対 24.67）</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>GitHub</span>
+          <span class="engagement">▲ 230</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://nixos.org/blog/announcements/2026/nixos-2611/">NixOS 26.11「Zokor」リリース、GNOME 51 と GCC 16 を採用</a></h3>
+        </div>
+        <div class="summary">NixOS 26.11 は GNOME 51 と GCC 16 を取り込み、LLVM は 21 のまま。前回リリース以降、3,348 人が 73,910 コミットを寄せた。26.05 は 2026-12-31 でサポート終了となる。</div>
+        <div class="key-points">
+          <ul>
+            <li>Nixpkgs でパッケージ 8,486 件を追加、23,965 件を更新、3,098 件を削除</li>
+            <li>26.11 のセキュリティ更新は 2027-06-30 まで。26.05 利用者は年内に移行が必要</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>NixOS</span>
+          <span class="engagement">▲ 110</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-data">Data</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/awspostgresql.html">AWS、Aurora PostgreSQL のデータベースブランチ機能をプレビュー公開</a></h3>
+        </div>
+        <div class="summary">Aurora PostgreSQL に、Git のブランチのように既存データベースを分岐させる機能がプレビューで加わった。ブランチは専用エンドポイントを持つ独立したサーバーレスデータベースとして動く。多数の AI エージェントが並行して開発やテストをする場面で、本番に触れずに実データでマイグレーションを試す用途が想定されている。</div>
+        <div class="key-points">
+          <ul>
+            <li>Copy-on-Write 方式で、作成時にはコピーせず、ブランチへの書き込み時に初めてコピーが発生するため作成が速い</li>
+            <li>TTL を設定すると、期限が来たブランチは自動で削除される</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-04</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/aws_ai_factoriesclaudeopenai_chatgpt.html">「AWS AI Factories」、顧客のデータセンターで Claude と ChatGPT を提供へ</a></h3>
+        </div>
+        <div class="summary">AWS が AI Factories の新サービスとして、OpenAI と Anthropic のモデルへの対応を発表した。AI 基盤は顧客のデータセンター内に構築される。データを外部クラウドに出せない金融・官公庁などが、社内に閉じたまま主要モデルを使える選択肢になる。</div>
+        <div class="key-points">
+          <ul>
+            <li>対応モデルは OpenAI と Anthropic のもの。基盤は顧客のデータセンター内に構築</li>
+            <li>re:Invent では AWS と OpenAI による FDE（Forward Deployed Engineering）の協業も発表された</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-04</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://sakurada.github.io/lean-for-programmers/">プログラマのための Lean 4 入門</a></h3>
+        </div>
+        <div class="summary">型付きプログラミングから定理証明までを、ブラウザ上の Lean 4 Web エディタだけで学べる無料の日本語チュートリアル。インストールは不要で、全 10 章を 3 部構成で進める。TypeScript、Rust、Haskell などで再帰的なリスト処理を書いた経験があれば、論理学の予備知識なしで読める。</div>
+        <div class="key-points">
+          <ul>
+            <li>代数的データ型、カリー=ハワード対応、タクティク、依存型、構造的帰納法を順に扱う</li>
+            <li>最終章で「リストを 2 回反転すると元に戻る」ことを機械検証つきで証明する</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>sakurada.github.io</span>
+          <span class="engagement">🔖 170</span>
+          <span>⏱ 30 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.techno-edge.net/article/2026/12/04/5908.html">楽天証券の情報漏えい、原因は検証環境に置いた未加工の本番データ</a></h3>
+        </div>
+        <div class="summary">楽天証券は第 3 報で、検証環境に置いたマスキング前の本番データが、WAF の設定漏れを突いた SQL インジェクションで流出したと説明した。社内規則はマスク済みまたはダミーのデータを求めていたが、例外手続きの安全策を取らず通常承認だけで本番データを複製していた。</div>
+        <div class="key-points">
+          <ul>
+            <li>流出は約 441 万件（氏名・生年月日・住所・電話番号）。別に約 1,198 万口座で支店コードとログイン ID が漏れた</li>
+            <li>検証環境は WAF のブロックルールや監視が本番より弱く、外部ベンダー提供の API の脆弱性から侵入された（10/27 に不正アクセス開始、11/16 に検知）</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Techno-Edge</span>
+          <span class="engagement">🔖 14</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-04</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-frontend">Frontend</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://gigazine.net/news/20261203-unkernel-browser-linux-webassembly/">unkernel: Linux カーネルを WebAssembly 化し、ブラウザで Linux デスクトップを起動</a></h3>
+        </div>
+        <div class="summary">Linux カーネルを WebAssembly にコンパイルし、ブラウザ内で Linux デスクトップを動かすプロジェクト。公式サイトを開くだけで使え、GIGAZINE の検証（Windows 版 Firefox）では数秒でデスクトップが表示された。ウィンドウ管理には WebAssembly 向けに作られたコンポジター「wland」を使う。ソースは GitHub の pithings/unkernel で公開。</div>
+        <div class="key-points">
+          <ul>
+            <li>仮想環境は 2 コア CPU・2GB メモリ相当で、apt-get によるパッケージ追加や vim の起動も動作</li>
+            <li>対応は Chrome・Edge・Firefox 137〜153 以降、Safari 27 以降、iOS・iPadOS 27 以降</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>GIGAZINE</span>
+          <span class="engagement">🔖 18</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-03</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://pc.watch.impress.co.jp/docs/news/2161928.html">Qwen4-35B-A3B が Apache 2.0 で公開、100 万トークン文脈のマルチモーダル MoE</a></h3>
+        </div>
+        <div class="summary">Alibaba の Qwen チームが、Qwen4 世代で初のオープンウェイトモデルを公開した。総パラメータ 35B のうち 1 トークンあたり 3B だけが動く MoE で、テキスト・画像・動画を入力できる。Qwen の発表では 27B の dense モデルを上回り、総 125B の Qwen3.8-Flash-Next と同等の水準とされるが、一部のテストでは下回る。</div>
+        <div class="key-points">
+          <ul>
+            <li>DeepSWE v1.1 は 61.8（Qwen3.8-27B は 42.2、Flash-Next は 58.7）。一方 Terminal Bench 4.1 は 21.2 で Flash-Next の 24.2 に届かない</li>
+            <li>文脈長は拡張なしで 100 万トークン。Hugging Face と ModelScope で配布、Unsloth の GGUF（1〜8bit）あり。QwenCloud API は入力 $0.06・出力 $0.48 / 100 万トークン</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>PC Watch</span>
+          <span class="engagement">▲ 711</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-04</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">How Far Behind Are Open-Weight Models?</a>
+        <span class="quick-summary">— Sebastian Raschka が、オープンウェイトモデルとクローズドモデルの差を検証。</span>
+        <span class="meta">Sebastian Raschka</span>
+        <span class="engagement">▲ 335</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-security">Security</span>
+        <a href="https://www.itmedia.co.jp/news/article/2612/03/2000003702/">「耐量子暗号への移行を」米政府勧告、米大手 8 社が「強く支持」</a>
+        <span class="quick-summary">— Cloudflare の CEO は「軽く見ないで」と警告。</span>
+        <span class="meta">ITmedia</span>
+        <span class="engagement">🔖 171</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-security">Security</span>
+        <a href="https://eprint.iacr.org/2026/2913">A Collision for 38-Step SHA-256</a>
+        <span class="quick-summary">— SHA-256 の 38 ステップ縮約版に対する衝突の発見を報告する論文。</span>
+        <span class="meta">IACR ePrint</span>
+        <span class="engagement">▲ 14</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-product">Product</span>
+        <a href="https://www.publickey1.jp/blog/26/awsopenaifdeforward_deployed_engineering.html">AWS と OpenAI が協力して FDE を展開へ</a>
+        <span class="quick-summary">— re:Invent のキーノートで協業が発表された。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-product">Product</span>
+        <a href="https://community.adobe.com/questions-9/adobe-acrobat-pro-2020-perpetual-license-won-t-active-since-today-1658778">Adobe Acrobat Pro 2020 の永続ライセンスがサポート終了</a>
+        <span class="quick-summary">— 12 月 3 日からライセンス認証できないとの報告がコミュニティに投稿された。</span>
+        <span class="meta">Adobe Community</span>
+        <span class="engagement">▲ 222</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://willcrichton.net/notes/verus-lean-bitset/">Proof-Oriented Programming in Verus vs. Lean</a>
+        <span class="quick-summary">— 同じビットセットの証明を Verus と Lean で書き比べたノート。</span>
+        <span class="meta">willcrichton.net</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
