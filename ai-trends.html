@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="re:Invent 2026 の週、AWS と Anthropic は Claude を顧客のデータセンターで動かす AWS AI Factories と、Claude Managed Agents for Amazon Bedrock …">
+<meta name="description" content="12 月 4 日、GitHub は Copilot の利用状況メトリクス API のユーザー別レポートに PR の項目を加えた。各ユーザーが作った PR のうち Copilot cloud agent が作ったもの、マージされたもののうち…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="AI を「自社の境界の中」で動かす設計が具体化した — 推論は自社の建物へ、エージェントの手は自社アカウントへ、監視の記録は自社バケットへ | AI プロダクト動向">
-<meta property="og:description" content="re:Invent 2026 の週、AWS と Anthropic は Claude を顧客のデータセンターで動かす AWS AI Factories と、Claude Managed Agents for Amazon Bedrock …">
+<meta property="og:title" content="コーディングエージェントの効果測定は「受け入れた行数」から「マージされた成果への帰属」へ — 単位は PR にする、帰属は書いた時点で記録する、マージの後まで追う | AI プロダクト動向">
+<meta property="og:description" content="12 月 4 日、GitHub は Copilot の利用状況メトリクス API のユーザー別レポートに PR の項目を加えた。各ユーザーが作った PR のうち Copilot cloud agent が作ったもの、マージされたもののうち…">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-03 発行（読了 11 分）</p>
+  <p class="date">2026-12-05 発行（読了 10 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,86 +85,94 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">DATA-BOUNDARY</span></span>
-  <h2>AI を「自社の境界の中」で動かす設計が具体化した — 推論は自社の建物へ、エージェントの手は自社アカウントへ、監視の記録は自社バケットへ</h2>
-  <p class="lede">re:Invent 2026 の週、AWS と Anthropic は Claude を顧客のデータセンターで動かす AWS AI Factories と、Claude Managed Agents for Amazon Bedrock のプレビューを発表した（12 月 2 日）。同じ時期に AWS は OpenAI の Codex ハーネスを使う Bedrock Managed Agents の手順書を公開し、エージェントがコマンドを実行する場所を顧客のアカウント内の AgentCore Runtime にした。その 1 週間前の 11 月 23 日には、Anthropic が Enterprise Frontier Safeguards（EFS）をパブリックベータにした。安全監視のための記録を、Anthropic ではなく顧客のバケットに書く仕組みだ。どれも「データを外に出せないので AI を使えない」という規制業種の事情に応えたものだが、境界の引き方は 1 か所ではない。推論、エージェントのループとツール実行、監視の記録、業務データの文脈。今号は、各社がどの層をどこに置いたかを比べる。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AI-IMPACT-METRICS</span></span>
+  <h2>コーディングエージェントの効果測定は「受け入れた行数」から「マージされた成果への帰属」へ — 単位は PR にする、帰属は書いた時点で記録する、マージの後まで追う</h2>
+  <p class="lede">12 月 4 日、GitHub は Copilot の利用状況メトリクス API のユーザー別レポートに PR の項目を加えた。各ユーザーが作った PR のうち Copilot cloud agent が作ったもの、マージされたもののうち Copilot code review を通ったものが、1 日単位で取れるようになる。Anthropic も Claude Code の分析ダッシュボードで、マージ済み PR の差分とセッションの出力を照合して「Claude Code が書いた行」を数えている。補完の時代の指標は「提案を何回受け入れたか」だったが、エージェントが PR を丸ごと作る今は、それでは導入の効果を説明できない。一方で、マージ数を数えるだけでは手戻りが見えないことを示すデータも出てきた。今号は、何を単位に数えるか、誰が書いたかをどう決めるか、マージの後をどう追うか、の 3 点で各社と研究の扱い方を比べる。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>推論そのものを顧客の建物に置く選択肢が、フロンティアモデルにも広がった。AWS AI Factories では Claude の推論が顧客のデータセンター内のアクセラレーターで処理され、AWS が施設内で設備を運用する。呼び出し方は Bedrock の API のままだ</li>
-    <li>エージェントは「ループ」と「手」で置き場所を分ける。Bedrock Managed Agents（OpenAI）はハーネスとモデル呼び出しをサービス側に残し、コマンドとファイル操作だけを顧客アカウントの AgentCore Runtime に送る。権限は実行用ロールとセッション用ロールの 2 つに分けた</li>
-    <li>監視と文脈のためのデータも、持ち出さずに済む形が出てきた。EFS は暗号化した監視記録を顧客の S3／GCS バケットに書き、Anthropic は保持しない。AWS Context は業務データをその場に置いたまま意味のグラフを作り、エージェントには利用者の IAM 権限をそのまま継がせる</li>
+    <li>数える単位が「受け入れた提案」から「マージされた PR」に移った。GitHub は 12 月 4 日から、cloud agent が作った PR を起動したユーザーに帰属させてユーザー別に返す。Claude Code は少なくとも 1 行を Claude Code で書いたマージ済み PR を数え、全体に占める割合を出す</li>
+    <li>誰が書いたかの決め方は「後から照合して推定する」と「書いた時点でエージェントに申告させる」に分かれた。Claude Code は正規化した行の照合で推定し、意図的に少なめに数える。git-ai や Cursor が提案した Agent Trace は、エージェント自身が書いた行を記録してリポジトリに残す</li>
+    <li>マージは終点ではない。dotnet/runtime の 10 か月の集計ではマージ率だけでは価値を誤読するとされ、Deakin 大の研究ではエージェントのマージ済み PR の 4.5% に 30 日以内の修正が続き、その約 7 割は同じエージェントが出していた</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: 推論を顧客の建物の中に置く</div>
+  <div class="section-title">📐 パターン 1: 数える単位を「受け入れた提案」から「マージされた PR」へ</div>
   <div class="theme-section">
-    <p>AWS AI Factories は、AWS が顧客のデータセンターに Trainium や NVIDIA GPU、高速ネットワーク、ストレージを設置し、施設内で運用する形態だ。顧客が用意するのは場所と電力で、計算資源は顧客専用か、顧客が選んだ信頼できる共同体（政府のソブリン AI 計画や規制業種の研究機関など）に限られる。12 月 2 日の発表で、ここに Claude が載った。推論は Bedrock の API で呼び出し、プロンプトと応答は顧客のセキュリティ境界の中のアクセラレーターで処理される。対象は Opus・Sonnet・Haiku・Fable で、Claude Code や Claude Cowork も Bedrock 経由でこの推論を使うよう設定できる。Nitro v7 の Zero Operator Access で、AWS の運用者もモデル提供者も推論中の内容に触れられない、と AWS は説明している。</p><p>この形が意味を持つのは、API の形を変えずに推論の場所だけを動かした点だ。これまで「データを国外やパブリッククラウドに出せない」組織は、オープンウェイトのモデルを自前で運用するか、最新モデルを諦めるかのどちらかだった。AI Factories では、アプリケーション側のコードは通常の Bedrock 利用と同じで、変わるのは推論が処理される物理的な場所になる。ただし、発表に名前が出た Akbank・Forlex・Petrobras はいずれも検討・構築中という書き方で、本番稼働を確認できる記述はまだない。価格や提供地域も示されていない。Anthropic 側の案内では、Fable を使えるかどうかは地域によって異なる。</p>
+    <p>GitHub が 12 月 4 日に追加したのは、ユーザー別の 1 日・28 日レポートの <code>pull_requests</code> オブジェクトだ。作成した PR 数（<code>total_created</code>）とそのうち cloud agent が作った数（<code>total_created_by_copilot</code>）、マージされた数（<code>total_merged</code>）とそのうち cloud agent が作った数・Copilot code review を通った数が並ぶ。cloud agent が作った PR は、エージェントを起動したユーザーの実績として数える。Claude Code の Team / Enterprise 向けダッシュボードも同じ方向で、指標の中心は「PRs with Claude Code」（Claude Code で書いた行を 1 行以上含むマージ済み PR）の件数と、全マージ済み PR に占める割合だ。ドキュメントは、1 日のマージ済み PR 数を日次アクティブユーザー数で割った「PRs per user」の推移を、DORA 指標などと並べて見るよう勧めている。</p><p>単位が PR に移ったのは、エージェントが書いたコードの大半が、人が 1 件ずつ受け入れる提案を経由しなくなったからだ。補完の受け入れ率はエディタ内の操作を数えるので、cloud agent がブランチを切って PR を出す作業はほとんど映らない。PR はレビューとマージという既存の関門を通るので、「チームが実際に取り込んだもの」として数えやすい。ただし両社とも数字に穴があることを明記している。GitHub のユーザー別レポートは Copilot を使った日にしか行が出ず、cloud agent 以外のボットの PR は誰にも帰属しない。マージまでの所要時間の中央値もユーザー別には無く、組織・リポジトリ単位のレポートにしかない。Claude Code の貢献メトリクスは公開ベータで、Zero Data Retention を有効にした組織と GitHub Enterprise Server のリポジトリでは使えない。</p>
     <div class="example">
-      <div class="product">Claude on AWS AI Factories（AWS・Anthropic）</div>
-      <div class="approach">AWS が顧客のデータセンター内に設置・運用する設備で Claude の推論を処理する。呼び出しは Bedrock の API のまま</div>
-      <div class="detail">12 月 2 日の AWS の発表によると、計算資源は顧客専用、AWS リージョンと同じ運用基準と SLA を適用し、Nitro v7 の Zero Operator Access を推論中にも適用する。顧客の内容でモデルを学習させないことも明記した。Petrobras は「実現性と経済性を評価中」としており、導入はまだ検討段階の例が多い。最新モデルを使いながら推論の場所を顧客側に移した代表例だ。</div>
-      <a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">📄 一次ソース</a>
+      <div class="product">GitHub Copilot 利用状況メトリクス API（ユーザー別 PR 項目）</div>
+      <div class="approach">ユーザー別レポートに PR の作成・レビュー・マージ数を追加し、cloud agent が作った PR は起動したユーザーに帰属させる</div>
+      <div class="detail">12 月 4 日の changelog によると、項目名は既存の集計レポートの pull_requests と揃えてある。1 件の PR に 2 人のレビュアーがいればそれぞれに 1 件と数えるため、ユーザー別の total_reviewed を足すと集計値を超えうる。ユーザー別の合計は組織の合計より小さくなりうるとも書いている。エージェントの成果を「誰が依頼したか」で人に付け替える設計を、API の形で示した例だ。</div>
+      <a href="https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> データの所在が導入の障害になっている案件では、まず「推論の場所」と「アプリの呼び出し方」を分けて考える。API が同じなら、クラウドで検証したものをそのままオンプレミスの推論に向けられる。比較すべきはモデルの性能より、設備の調達期間と最低規模だ。</div>
+    <div class="example">
+      <div class="product">Claude Code 分析ダッシュボード（貢献メトリクス、公開ベータ）</div>
+      <div class="approach">マージ済み PR のうち Claude Code で書いた行を含む件数と割合、その行数を主指標にし、受け入れ率は利用状況の指標として別に置く</div>
+      <div class="detail">ドキュメントによると、使うには Claude の GitHub アプリをインストールし、管理画面で GitHub 分析を有効にする。データは有効化から通常 24 時間以内に出始め、毎日更新される。CSV で全ユーザーの貢献データを書き出せ、Enterprise プランでは Analytics API からも取れる。Console の API 利用者にはまだ貢献メトリクスがなく、受け入れ行数と支出だけが見える。</div>
+      <a href="https://code.claude.com/docs/en/analytics">📄 一次ソース</a>
+    </div>
+    <div class="takeaway"><strong>示唆:</strong> 導入効果の報告に受け入れ率や受け入れ行数を使っているなら、マージ済み PR に占めるエージェント関与の割合へ切り替える。そのとき、ボット経由の PR や対象外のリポジトリなど、数えられていない範囲を最初に書き出しておく。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: エージェントのループはサービス側、コマンドの実行は顧客アカウント側</div>
+  <div class="section-title">📐 パターン 2: 誰が書いたかは「後から照合する」か「書いた時点で記録する」か</div>
   <div class="theme-section">
-    <p>AWS の Bedrock Managed Agents（OpenAI）の手順書は、役割の分け方を具体的に書いている。OpenAI の Codex ハーネスが AWS 上でモデルとツールの間のループを回し、セッションを保持し、会話が長くなればコンテキストを圧縮する。コマンドの実行やファイル操作が必要になると、その作業は「環境」に送られる。環境は手元のマシンで動かす <code>codex exec-server</code> か、顧客アカウント内の AgentCore Runtime だ。Runtime はセッションごとに microVM を割り当て、VPC につないで社内のリソースに届かせることもできる。モデル呼び出しはサービス側に残るので、コンテナが受け取るのはエージェントが送ったコマンドだけになる。接続はコンテナ内の exec-server からサービスへ向かう外向きで、サブネットには Bedrock Managed Agents のエンドポイントへの経路が要る。Claude Managed Agents for Amazon Bedrock も同じ方向で、AWS の発表によると、ハーネスは AWS が運用し、メモリとセッション履歴は Bedrock が保存し、ツールと実行するコードは顧客のアカウントに残る。</p><p>「頭と手を分ける」構成自体は 9 月の各社のマネージド化でも見られた。今回の違いは、手の側が顧客のクラウドアカウントの中にあり、その権限を顧客の IAM で区切る点だ。手順書は 2 つのロールを区別する。Runtime の実行ロールは環境の登録と接続（<code>bedrock-mantle:RegisterEnvironment</code> / <code>ConnectEnvironment</code>）だけを持つ。セッションロールはサービスが引き受け、モデルの呼び出しと Runtime の起動・停止、MCP ゲートウェイの呼び出しに使う。テンプレートが作るセッションロールはそのリージョンのすべてのゲートウェイを呼べるため、本番では Runtime 1 つとゲートウェイ 1 つに絞ったロールを渡すよう手順書は勧めている。ゲートウェイが MCP <code>2025-03-26</code> に対応していないと、エラーも出ずにツールが空になる、という注意もある。境界を顧客側に寄せるほど、権限の設計と失敗の見え方は顧客の責任になる。</p>
+    <p>Claude Code の帰属は後から推定する方式だ。PR がマージされると、差分から追加行を取り出し、マージ日の 21 日前から 2 日後までの間に同じファイルを編集したセッションを探して、行を複数の方法で照合する。照合の前に、前後の空白を削り、連続する空白をまとめ、引用符を揃え、小文字にする。ロックファイル、生成コード、<code>dist/</code> などのビルド成果物、スナップショットやモックのデータ、1,000 文字を超える行は対象外だ。開発者が 20% を超えて書き直した行は Claude Code の行と見なさない。ドキュメントは、この数字は意図的に保守的で、実際の影響を少なめに見積もると明記している。もう一方の git-ai は、エージェントが書いた時点で記録する。エージェントはコードを書くたびに <code>git-ai checkpoint</code> を呼び、コミット時に行単位の帰属が Git Notes に保存される。リベースやスカッシュ、cherry-pick の後は、最終的なコードの状態を見て帰属を新しいコミットに移す。</p><p>2 つの方式は、何を信頼するかが違う。照合方式は導入が軽く、エージェント側に手を入れずに済むが、時間窓の外のセッションや大きく書き直した行は落ちる。どの数字も推定値で、ベンダーのサービス内にしか残らない。記録方式はエージェントが申告した行をそのまま使うので推定は要らないが、全エージェントにフックを入れる必要があり、git-ai の README によると GitHub の Squash and Merge で帰属を残すには有料版か CI 用の Action が要る。リネームはまだ追えない。ここに共通の記録形式を与えようとしているのが Cursor の Agent Trace（v0.1.0、RFC）だ。行範囲と会話、ツール、任意のモデル ID を JSON で結び、保存先は実装に任せる。ただ、マージやリベースをまたぐ帰属の扱いは未解決として残している。どちらの方式も「後で数字を説明できるか」を優先していて、正確さより一貫性を取った設計と言える。</p>
     <div class="example">
-      <div class="product">Amazon Bedrock Managed Agents（with OpenAI）on AgentCore Runtime</div>
-      <div class="approach">Codex ハーネスがループ・セッション・コンテキスト圧縮を担い、コマンドとファイル操作は顧客アカウントの AgentCore Runtime（セッションごとの microVM）で実行する</div>
-      <div class="detail">AWS の手順書によると、Runtime の既定はアイドル 30 分で停止、最長 8 時間。ホームディレクトリはアイドル停止で消えるため、残すにはセッションストレージを付けて BMA_HOME_DIR を移す。exec-server のスパンとログは顧客アカウントの X-Ray と CloudWatch に送られる。実行ロールとセッションロールを分け、PassRole で渡す相手を bedrock-mantle に限る。手の側を顧客の IAM と VPC の中に置いた例だ。</div>
-      <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-bma.html">📄 一次ソース</a>
+      <div class="product">Claude Code（PR 帰属）</div>
+      <div class="approach">マージ時に差分の追加行と、前後の時間窓内のセッション出力を、正規化した上で照合する</div>
+      <div class="detail">ドキュメントは、帰属の判定で PR のソースブランチとマージ先ブランチを考慮しないこと、3 文字以下の行は「有効な行」として数えないことも書いている。Edit / Write の受け入れ行数は、後でその行が削除されても減らない。推定方式の弱点を、数え方の条件として先に公開している点が代表例として参考になる。</div>
+      <a href="https://code.claude.com/docs/en/analytics">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Claude Managed Agents for Amazon Bedrock（プレビュー）</div>
-      <div class="approach">Anthropic のハーネスを AWS が運用し、メモリとセッション履歴は Bedrock に保存、ツールと実行コードは顧客の AWS アカウントに残す</div>
-      <div class="detail">12 月 2 日の AWS の発表によると、入出力は AWS の中にとどまり、顧客データは Anthropic と共有されず、AWS の運用者もセッションデータにアクセスできない。各エージェントのアクセス範囲は IAM で決める。一方、Anthropic の EFS の文書は、Claude Managed Agents のセッションが保存するデータは EFS の対象外だと明記している。ループの運用者をモデル提供者からクラウド事業者に替えた例として読める。</div>
-      <a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">📄 一次ソース</a>
+      <div class="product">git-ai（オープンソースの Git 拡張）</div>
+      <div class="approach">エージェントが書いた行を自分で申告し、行単位の帰属をエージェント・モデル・セッション付きで Git Notes に保存する</div>
+      <div class="detail">README によると、検出はヒューリスティックではなく「エージェントが自分の書いた行を報告する」方式で、Git フックも Git の置き換えも使わない。対応先として Claude Code、Codex、Cursor、GitHub Copilot などを挙げ、エージェントのフックは毎日確認・更新する。git ai stats でツール・モデル別の AI 行の割合や受け入れ率を出せる。帰属データをベンダーではなくリポジトリに置く例だ。</div>
+      <a href="https://github.com/git-ai-project/git-ai">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> エージェントを顧客の環境で動かすなら、「ループを誰が運用するか」と「コマンドをどこで実行するか」を別々に決める。実行側のロールは接続だけ、サービスが引き受けるロールは呼べる Runtime とツールを 1 つずつに絞る。テンプレートの既定のまま本番に出さない。</div>
+    <div class="takeaway"><strong>示唆:</strong> 複数のエージェントを併用しているなら、ベンダーごとのダッシュボードを足し合わせても全体像にはならない。照合方式の数字は「下限」として扱い、比較が必要なら記録方式でリポジトリ側に帰属を残すことを検討する。その場合はマージ方式（スカッシュかどうか）との相性を最初に確かめる。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: 監視の記録と業務データの文脈も、持ち出さずに使う</div>
+  <div class="section-title">📐 パターン 3: マージで数え終えず、手戻りと修正の担い手まで追う</div>
   <div class="theme-section">
-    <p>推論と実行を境界の中に置いても、まだ外に出るものがある。不正利用を検知するための記録と、エージェントに業務を理解させるための文脈だ。Anthropic の EFS は前者に対する答えになっている。最上位モデルの利用にはデータ保持が必要だが、EFS ではプロンプト・応答・モデルの推論過程を Anthropic 独自の形式で暗号化した Sealed Safety Data を、顧客が自分のクラウドアカウントに作った S3 または GCS のバケットに書く。顧客自身もこれを読めず、自動の安全監視だけが使う。保持期間は最長 28 日で、Anthropic はバケットへの書き込みが済めばプロンプトと応答を削除する。検知された Safety Case を確認するのは Anthropic のレビュー担当ではなく顧客の担当者で、Safety Case にはプロンプトや応答は入らない。後者の文脈については、AWS Context が 12 月 1 日に GA になった。Aurora・RDS・DynamoDB・Athena・Redshift・S3 Tables などから、業務用語、ルール、データ間の関係を表すグラフを作る。データは元の場所に置いたまま接続し、エージェントには既存の IAM 権限を継がせて、利用者が見られるデータだけを見せる。</p><p>どちらも「預けない」ことを優先した結果、運用の責任が顧客に移っている。EFS では、Anthropic がバケットに書き込めなくなると、最大 24 時間の猶予の後にリクエストを拒否されることがある。届かなかったデータは Anthropic 管理のストレージに回されず、Claude Platform では約 72 時間後に削除される。Anthropic がロールを引き受けるたびに顧客の CloudTrail に記録が残り、アクセスを取り消すこともできる。つまり、監視が使う記録の可用性は顧客のバケット運用に左右される。AWS Context は、どのソースとルールが正しい答えにつながったかを記録して組織内のエージェントで共有する、と説明している。BBVA は初期テストで正答率が 54% から 89%、修正後に 97% になったという。数値は発表時点の自己申告で、評価の条件は示されていない。</p>
+    <p>Microsoft の Stephen Toub は、dotnet/runtime で Copilot coding agent（CCA）が出した PR を 10 か月分集計した（2025 年 5 月 19 日〜2026 年 3 月 22 日）。878 件のうちマージ 535 件、クローズ 253 件で、マージ率は 67.9%。Microsoft 社員の PR は 87.1%、コミュニティの PR は 79.7% だった。ただし著者はこの比較をそのまま読まないよう書いている。クローズされた CCA の PR の 44% は誰もレビューしないうちに自動で閉じたドラフトで、方針そのものが誤っていたのは 16% だった。マージ済み PR のリバートは CCA が 3/535（0.6%）、それ以外が 33/4,251（0.8%）で、差に統計的な意味はないとしている。マージされた CCA の PR は平均 16.5 件のコメントが付き、人の PR の 12.4 件より多かった。</p><p>Deakin 大の研究（Empirical Software Engineering に投稿中）は、マージの後を追った。スター 500 以上のリポジトリで、5 種のエージェントのマージ済み PR 6,774 件を見ると、30 日以内に同じファイルを触る修正 PR の候補が続いたのは 22.9%、人またはモデルの判定で「元の PR が入れた欠陥の直接の修正」と確認されたのは 4.5% だった。同じリポジトリ内で比べると、エージェントの PR は人の PR より確認済みの修正が続くオッズが 1.62 倍高い。確認済みの修正の 69.6% は元と同じエージェントが出していた。論文は、マージ時点のメタデータでは後で修正が要る PR をほとんど見分けられないとし、マージ後も監視を続けるよう勧めている。「直すのもエージェント」が普通になると、元のモデルが退役した後に誰が保守するのかも問題になる、とも指摘している。マージ数を増やす効果は、ここで見える手戻りと並べて初めて評価できる。</p>
     <div class="example">
-      <div class="product">Anthropic Enterprise Frontier Safeguards（ベータ）</div>
-      <div class="approach">暗号化した監視用の記録を顧客所有のバケットに書き、Anthropic は保持しない。Safety Case の確認は顧客の担当者が行う</div>
-      <div class="detail">公式文書によると、顧客のバケットに入るのは、顧客が読めない Sealed Safety Data、顧客が読める Transcript、Safety Case などのやり取りの 3 種類。Anthropic のレビュー用ロールは Safety Case と顧客の回答を読めるが、Transcript は読めない。バケットへの書き込みが失敗すると、最大 24 時間の猶予の後にそのワークスペースのリクエストが拒否されることがある。Code execution のコンテナ、Files API、Batch API、Managed Agents のセッションが保存するデータは対象外だ。監視を残したまま記録の置き場所を顧客側に移した例だ。</div>
-      <a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage">📄 一次ソース</a>
+      <div class="product">dotnet/runtime の Copilot coding agent 運用（Microsoft .NET Blog）</div>
+      <div class="approach">マージ率を出したうえで、クローズ理由・リバート率・レビューのコメント数に分解して読む</div>
+      <div class="detail">人がコミットを追加した CCA の PR の成功率は 86.2%、追加しなかった PR は 55.1% だった。著者はこれを、見込みのない PR に人が手を入れないという選別の結果でもあると読み、CCA の PR と人の PR は「選ばれ方の違う別の母集団」だと述べる。計算コストと CI の消費は集計に含めていない。単一リポジトリのデータを、指標の読み方の注意書きごと公開した例だ。</div>
+      <a href="https://devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime/">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">AWS Context（GA）</div>
-      <div class="approach">業務データを元の場所に置いたまま、用語・ルール・データ間の関係を表すグラフを作る。エージェントは利用者の IAM 権限を継ぐ</div>
-      <div class="detail">12 月 1 日の AWS の発表によると、グラフは自動で作られ、エージェントに使わせる前に人が確認できる。各回答は出典までたどれ、監査担当者はエージェントの各手順を確認できる。対応サービスではグラフの作成と保存は無料。Snowflake と Databricks のカタログはプレビュー、コードリポジトリ向けの文脈は来年初めの予定だ。文脈を作るためにデータをもう 1 か所へ集めない、という設計の例だ。</div>
-      <a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">📄 一次ソース</a>
+      <div class="product">Deakin 大「Who Finishes the Job?」（エージェント PR の事後修正の研究）</div>
+      <div class="approach">マージ後 30 日の修正 PR を「候補」と「確認済み」に分け、誰が修正を出したかまで帰属させる</div>
+      <div class="detail">対象は OpenAI Codex 2,834 件、Devin 1,813 件、GitHub Copilot 1,428 件、Cursor 569 件、Claude Code 130 件。人の PR への確認済み修正は 89.1% を人が出していた。コミット数が 10 倍の PR は確認済み修正のオッズが 6.1 倍になる。帰属はログイン名とコミットメッセージの印に頼るため、エージェントの割合は下限とされる。</div>
+      <a href="https://arxiv.org/html/2609.26847v2">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> データを預けない構成を選ぶときは、バケットの障害やロールの取り消しが AI の可用性に直結することを前提に、監視とアラートを AI 基盤と同じ水準で用意する。文脈の層は、データをコピーして作るのか、権限ごと元の場所に問い合わせるのかを最初に決めておく。</div>
+    <div class="takeaway"><strong>示唆:</strong> エージェントの PR を数えるなら、同じ期間のリバートと、30 日以内に同じファイルへ入った修正 PR を一緒に集計する。マージ数だけが伸びて修正 PR も伸びているなら、増えたのは成果ではなく作業量かもしれない。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    「データを外に出せないから AI は無理」という答えは、今週でかなり通りにくくなった。推論、エージェントの手、監視の記録、文脈のそれぞれに「顧客側に置く」選択肢がそろったからだ。ただし、4 つの層を顧客側に置く形はまだ製品ごとにばらばらで、EFS が Managed Agents のセッションを対象外にしているように、組み合わせると境界に穴が残る。どの層を誰が持つかを一覧にして確かめる作業は、まだ利用者の側に残っている。
+    ダッシュボードの数字は、何を数えないかを決めた結果でもある。GitHub は依頼した人に成果を付け、Claude Code は自信のある行だけを数え、dotnet/runtime の集計はマージ率の分母を分解して読み直した。導入効果を問われたときに必要なのは大きな数字ではなく、どこを数えていないかを説明できる数字だ。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview">Anthropic「Enterprise Frontier Safeguards」概要 — 最上位モデルでの ZDR を顧客所有のバケットで実現（11 月 23 日ベータ）</a><span class="quick-summary">EFS の対象範囲、ワークスペース単位で適用されること、Enterprise Data Controls との違いをまとめた公式文書。3 つ目の節で扱った「監視の記録を顧客側に置く」構成の全体像と、対象外になるデータの一覧を確かめられる。</span></div>
-  <div class="quick-link"><a href="https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws">Claude「New ways to build with Claude on AWS」— AWS 上の提供形態を運用者とデータ処理者で整理</a><span class="quick-summary">Claude on Bedrock、Claude Platform on AWS、Managed Agents、AI Factories などを、誰が運用し誰がデータを処理するかで並べた Anthropic の解説。今号で比べた「どの層を誰が持つか」を、AWS 上の選択肢ごとに確認するのに使える。</span></div>
+  <div class="quick-link"><a href="https://agent-trace.dev/">Agent Trace 仕様（v0.1.0、RFC）— AI が書いたコードの帰属を記録する共通形式</a><span class="quick-summary">トレース記録は version・id・timestamp・files を必須とし、VCS の種類とリビジョン、生成したツール、行範囲と会話を JSON で結ぶ。帰属を書いた時点で記録する方式の共通形式で、Amp・Cline・Cloudflare・Cognition・git-ai・Vercel などが策定に協力する組織として並んでいる。</span></div>
+  <div class="quick-link"><a href="https://www.infoq.com/news/2026/02/agent-trace-cursor">InfoQ「Cursor が Agent Trace を提案」— 保存先は実装任せ、リベースの扱いは未解決</a><span class="quick-summary">Cursor は Agent Trace を完成した解ではなく「出発点」と位置づけ、ファイルや git notes、データベースなど保存先を問わない形にした。帰属を記録してもマージやリベースで崩れうる点は今号の第 2 節の課題そのもので、仕様側もまだ答えを出していない。</span></div>
+  <div class="quick-link"><a href="https://www.thoughtworks.com/radar/platforms/agent-trace">Thoughtworks Technology Radar、Agent Trace を「Assess」に掲載（2026 年 4 月）</a><span class="quick-summary">git blame では人と AI のどちらが書いたかを区別できないことを理由に、コーディングエージェントを使うチームに対応ツールの評価を勧めた。採用判断はまだ「試す」前の段階だが、帰属の記録を開発基盤の課題として扱い始めたことを示している。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-03</span><div class="body"><a href="ai-trends/2026-12-03.html">AI を「自社の境界の中」で動かす設計が具体化した — 推論は自社の建物へ、エージェントの手は自社アカウントへ、監視の記録は自社バケットへ</a><span class="sub">推論そのものを顧客の建物に置く選択肢が、フロンティアモデルにも広がった。AWS AI Factories では Claude の推論が顧客のデータセンター内のアクセラレーターで処理され、AWS が施設内で設備を運用する。呼び出し方は Bedrock の API のままだ</span></div></div>
   <div class="archive-item"><span class="week">2026-12-01</span><div class="body"><a href="ai-trends/2026-12-01.html">エージェントのセッションは「画面の中」から「ホストの中」へ — 持ち主をクライアントから切り離す、状態はサーバーが決めて再生で追いつく、ツールと承認がどの画面に属するかを決める</a><span class="sub">セッションの持ち主をエディタのウィンドウから外し、専用のホストプロセスに移す。VS Code はセッションを Agent Host に持たせ、ウィンドウを閉じても作業が続くようにした。Claude Code の Remote Control は実行をローカルに残したまま、送信方向の HTTPS だけでスマートフォンやブラウザとつなぐ</span></div></div>
   <div class="archive-item"><span class="week">2026-11-28</span><div class="body"><a href="ai-trends/2026-11-28.html">AI が書いたコードの検証は「テストを足す」から「性質を書いて反例を探させる」へ — 入力は機械に作らせる、証明は反例探しに使う、何を保証したかを先に書く</a><span class="sub">テストは例を並べるのではなく、性質を 1 文で書き、入力は機械に作らせる。ephyra ではエージェントがジェネレータを書き、カバレッジを測り、まだ届いていないコードに届くようジェネレータを書き換える。Kiro は仕様の受け入れ条件を「for any」で始まる性質に書き直し、Hypothesis のテストにする</span></div></div>
   <div class="archive-item"><span class="week">2026-11-26</span><div class="body"><a href="ai-trends/2026-11-26.html">自社プロダクトを「エージェントが使えるか」で測り始めた — 作らせて動くかで採点する、直すのはモデルではなく文書とエラー、検索と契約の入口もエージェントに開く</a><span class="sub">採点するのはエージェントの報告ではなく、作られたものが動くかどうかだ。Together はエージェントの API 呼び出しをプロキシで記録し、LLM の判定役が合格・未完了・失敗に分ける。Hookdeck は組まれたプロジェクトを自社 API で読み戻し、実際にイベントを流して確かめる。エージェントは詰まっても回避して「完了」と言うので、報告は当てにならない</span></div></div>
@@ -223,7 +231,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-03.json">data/ai-trends/2026-12-03.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-05.json">data/ai-trends/2026-12-05.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
