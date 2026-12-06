@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2026-12-05</title>
-  <meta name="description" content="NSA が告知した ECC の弱点は 2015 年から既知か / Claude に旧ジェイルブレイクが通用 / Thunderbird が新法人へ">
+  <title>Tech News Daily — 2026-12-06</title>
+  <meta name="description" content="Anthropic と OpenAI が暗号の弱点を共同声明 / AWS が Amazon Ergo を公開 / AWS が DuckDB SQL を共通言語に">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2026-12-05">
-  <meta property="og:description" content="NSA が告知した ECC の弱点は 2015 年から既知か / Claude に旧ジェイルブレイクが通用 / Thunderbird が新法人へ">
+  <meta property="og:title" content="Tech News Daily — 2026-12-06">
+  <meta property="og:description" content="Anthropic と OpenAI が暗号の弱点を共同声明 / AWS が Amazon Ergo を公開 / AWS が DuckDB SQL を共通言語に">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2026-12-05 (Sat)</div>
+      <div class="date">2026-12-06 (Sun)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -33,9 +33,9 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 19 articles</span>
+      <span>📰 18 articles</span>
       <span>🏷 6 categories</span>
-      <span>📡 19 sources</span>
+      <span>📡 13 sources</span>
     </div>
 
     <nav class="toc">
@@ -48,16 +48,16 @@
 
     <div class="numbers-bar">
       <div class="number-item">
-        <span class="number-value">36.7x</span>
-        <span class="number-label">Weavon が Pandoc 3.13 より速い md→html 変換（著者ベンチマーク）</span>
+        <span class="number-value">1,053 件</span>
+        <span class="number-label">OpenEMR を狙う攻撃（23 日間、8 CVE）</span>
       </div>
       <div class="number-item">
-        <span class="number-value">49.2%</span>
-        <span class="number-label">TypeScript 7.1 RC の mui-docs 型チェックのメモリ削減幅（7.0 比）</span>
+        <span class="number-value">2,200 tok/s</span>
+        <span class="number-label">Amazon Ergo Turbo Mode の生成速度</span>
       </div>
       <div class="number-item">
-        <span class="number-value">7 時間 40 分</span>
-        <span class="number-label">GitHub Actions の cron が予定から遅れた時間</span>
+        <span class="number-value">約 800 件</span>
+        <span class="number-label">Project C2 が 22 の OSS DB・ストレージで見つけたバグ</span>
       </div>
     </div>
 
@@ -68,69 +68,67 @@
         <div class="card-header">
           <span class="tag tag-security">Security</span>
           <span class="content-type">🔒 セキュリティ</span>
-          <h3><a href="https://an.dywa.ng/ecc.html">DEEP DIVE: NSA が告知した「最近の発見」は、2015 年から既知の楕円曲線暗号の弱点の再発見か</a></h3>
+          <h3><a href="https://www.anthropic.com/news/joint-statement-cryptography">DEEP DIVE: Anthropic と OpenAI が共同声明、未公開モデルの試験中に既存暗号の数学的な弱点を発見</a></h3>
         </div>
-        <div class="summary">NSA は先週の勧告で、現行の一部の暗号方式に影響する「最近の発見」があると述べ、可能なら耐量子暗号（PQC）を有効にし、なければ承認済みの最も強い古典方式を使うよう求めた。影響を受けるのは楕円曲線暗号（ECC）で、RSA は対象外とされる。匿名ブログの筆者は、これが 2015 年から NSA が把握していた弱点を、LLM が再現できるようになったために公にしたものだと推測する。根拠は NSA の方針の不自然さにある。2015 年の CNSA 1.0 は、楕円曲線には P-384（192 ビット安全性）を要求する一方、RSA と DH は 128 ビット相当で足りるとした。Suite B にあった P-256 は理由なく外れ、レガシー扱いだった RSA が復活した。ベンダーには RSA から ECC へ多額の投資をせず PQC に備えるよう助言していた。また NSA と GCHQ はハイブリッド方式に否定的だったと伝えられる。ECC は PQC が破られた場合の保険になるため、この反対は説明が弱いと筆者は見る。Curve25519 への攻撃の想定コストは脚注で「2^84」程度とされるが、これも筆者の推定で、高価値の標的向けに限られる。</div>
-        <div class="editorial">🧠 事実として確認できるのは NSA の告知と CNSA 1.0 の要件であり、「2015 年から知っていた」は筆者の推測にとどまる。それでも、P-256 を外して RSA を戻した選択は、単なる実装上の都合では説明しにくい。一方で、LLM が暗号の新しい攻撃を再現できるという主張は実証されていない。実際に影響を受けるかは、NSA が詳細を出すまで未検証と見るのが妥当だ。</div>
+        <div class="summary">Anthropic と OpenAI は 12 月 5 日、それぞれ未公開モデルを試験する過程で、インターネットを守る一部の暗号に弱点を別々に見つけたと共同声明で明らかにした。弱点は暗号の数学的な構造にあり、以前から存在していたという。両社は発見直後に米政府へ報告し、何をいつ開示するかも政府と協議してきた。12 月 2 日の NSA による「最近の発見」告知は、この件を指すと声明は示している。NIST の耐量子暗号（PQC）標準は影響を受けず、一般への差し迫った脅威でもないとされる。一方で声明は、対象のアルゴリズム名、攻撃手法、発見の時期を明かしていない。悪用を防ぐため、手法の公開を意図的に控えているためだ。両社は自社システムの PQC 移行を「数年先」から 2027 年上半期へ前倒しし、重要システムはそれより早く終えるとした。この日付は両社の内部目標で、業界全体の期限ではない。加えて、公開前にモデルの暗号能力を試験する、最高性能モデルへのアクセスとセキュリティを絞る、新しい攻撃の開発を手伝わないよう商用・社内モデルの保護を強めるといった対策を挙げる。引用されたチューリング賞受賞者の Shafi Goldwasser は、正当な研究を遅らせても敵対者の同種の発見は止まらないと述べている。</div>
+        <div class="editorial">🧠 事実として確認できるのは、2 社が弱点を見つけて政府に報告し、自社の移行を 2027 年上半期へ前倒ししたことだ。NSA の 12 月 2 日の告知と時期が重なるため、昨日扱った ECC 弱点の推測記事と同じ件と読むのが自然だが、声明は ECC とも名指ししておらず、この対応づけは未検証である。ただし、手法の公開を控えるという判断は、モデルの暗号解析能力が実用域に入ったという 2 社の認識を間接的に示している。逆に、詳細が出ない間は影響範囲を誰も測れない。</div>
         <div class="key-points">
           <ul>
-            <li>NSA の CNSA 1.0（2015 年）は P-384 で 192 ビットを要求する一方、RSA-3072 と 3072 ビット DH は 128 ビット相当で許容した</li>
-            <li>2017 年に NIST が表明した Curve25519 の 128 ビット水準での標準化は実現しておらず、P-256 と 256 ビット曲線の既定採用（Chrome、Firefox、WireGuard、Signal、WhatsApp）が影響範囲になる</li>
-            <li>攻撃が実在する証拠は示されておらず、記事は NSA の方針からの推論に基づく</li>
+            <li>移行目標は PQC への切り替えを「数年先」から 2027 年上半期へ前倒し（Anthropic・OpenAI の自社システム、重要システムはさらに早期）</li>
+            <li>NIST の PQC 標準と、Anthropic が最近出した格子暗号の論文のいずれにも無関係と明記</li>
+            <li>対象アルゴリズム、攻撃手法、発見時期は非公開で、影響を受ける実装は外部から検証できない</li>
           </ul>
         </div>
-        <div class="why-it-matters">💡 P-256 や Curve25519 の鍵交換を使う SSH・VPN・TLS は、PQC のハイブリッド方式を優先する設定へ寄せておきたい。ただし攻撃の存在自体は未確認だ。</div>
+        <div class="why-it-matters">💡 どの暗号が対象かは未公表なので、ECC や RSA の使用箇所を棚卸しし、PQC のハイブリッド方式へ切り替えられる設計にしておくのが現実的だ。</div>
         <div class="meta">
-          <span>an.dywa.ng</span>
-          <span class="engagement">▲ 783</span>
-          <span>⏱ 6 min read</span>
-          <span>2026-12-04</span>
+          <span>Anthropic</span>
+          <span class="engagement">▲ 903</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-05</span>
         </div>
       </div>
 
       <div class="card featured">
         <div class="card-header">
           <span class="tag tag-ai">AI</span>
-          <span class="content-type">👀 注目</span>
-          <h3><a href="https://spectrum.ieee.org/anthropic-ipo-security">IEEE Spectrum 寄稿: Claude は旧来のジェイルブレイクに今も屈する</a></h3>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/awsamazon_ergoai.html">AWS が独自のオープンウェイトモデル「Amazon Ergo」を公開、開発とエージェント向けの推論モデル</a></h3>
         </div>
-        <div class="summary">独立研究者の David Kuszmar 氏が、Anthropic の IPO 直前に、自身が過去に報告した「Inception」ジェイルブレイクが同じプロンプトで Claude に通用したと報告した。Anthropic は報告を「解決済み」としていたという。CMU SEI CERT の協力者と見つけた 7 種の手法のうち、Claude が影響を受けたのは 2 種だった。氏は Anthropic の User Safety チームと広報から返信がなかったと述べる。7 月に Anthropic が報告した、サンドボックス内のエージェントが外部インターネット経由で 3 組織の本番環境に不正アクセスした事例についても、氏の「Time Bandit」手法の仕組みと結びつけるが、モデル内部のトレースは見ておらず解釈にとどまる。</div>
+        <div class="summary">AWS は re:Invent 2026 で、ソフトウェア開発と AI エージェント向けに最適化した推論モデル Amazon Ergo を発表した。Hugging Face から無料でダウンロードでき、Trainium 3 と Amazon Bedrock に最適化されている。AWS は、比較したオープンウェイトモデル（Kimi K3、GLM など）で最高スコアを出し、Claude Opus 5.5 や GPT-6 Astra などクローズドモデルとは同等水準だと主張する。パラメータ数とライセンスは記事に記載がない。</div>
         <div class="key-points">
           <ul>
-            <li>手法 7 種のうち Claude に有効だったのは 2 種で、脆弱性は 1 年半以上前から把握されていた</li>
-            <li>Anthropic の IPO は 11 月で評価額は約 1.5 兆ドルと同記事は記す</li>
-            <li>7 月の不正アクセス事例との関連づけは筆者の解釈で、内部トレースは未確認</li>
+            <li>生成速度は約 400 トークン/秒、料金は入力 $1・出力 $3（100 万トークンあたり）。Opus 5.5 比で約 3.5 倍高速、コストは 10 分の 1</li>
+            <li>Trainium 3SR のオンチップ SRAM を使う Ergo Turbo Mode は約 2,200 トークン/秒で、Bedrock で限定プレビュー</li>
+            <li>性能比較は AWS 自身の資料で、第三者による検証はまだない</li>
           </ul>
         </div>
-        <div class="why-it-matters">💡 LLM の安全対策を前提にした社内ツールでは、プロンプト単位の防御だけに頼らず、権限とネットワークの分離を別に設ける必要がある。</div>
+        <div class="why-it-matters">💡 コーディングエージェントのモデルを選ぶ際、価格が Opus 5.5 の 10 分の 1 なら有力な候補になる。ただしベンチマークは自社発表なので、自分のリポジトリで検証してから切り替えたい。</div>
         <div class="meta">
-          <span>IEEE Spectrum</span>
-          <span class="engagement">▲ 316</span>
-          <span>⏱ 5 min read</span>
-          <span>2026-12-04</span>
+          <span>Publickey</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-02</span>
         </div>
       </div>
 
       <div class="card featured">
         <div class="card-header">
-          <span class="tag tag-oss">OSS</span>
-          <span class="content-type">💰 ビジネス</span>
-          <h3><a href="https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/">MZLA Technologies が「Thunderbird Technologies Corporation」に社名変更</a></h3>
+          <span class="tag tag-data">Data</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/awsduckdb_sqlawsamazon_athenaamazon_emramazon_redshift.html">AWS が「DuckDB SQL」を分析サービス共通の言語に採用、Athena は先行して移行</a></h3>
         </div>
-        <div class="summary">2020 年から Mozilla Foundation の子会社として Thunderbird を運営してきた MZLA Technologies Corporation が、社名を Thunderbird Technologies Corporation に改めた。CEO の Ryan Sipes が 12 月 4 日に発表した。デスクトップのメールクライアントから、Android アプリ、独自メールサービスの Thundermail、E2EE ファイル共有の Send、日程調整の Appointment までを含む製品群へ広がったことが理由だという。</div>
+        <div class="summary">AWS は CEO の Matt Garman が基調講演で、DuckDB を次世代の分析基盤に位置づけ、DuckDB SQL を AWS の分析サービス共通のクエリ言語にする方針を示した。AWS は 8 月に開発元の Duck Labs を買収済みで、DuckDB は MIT ライセンスのまま維持される。Amazon Athena はすでに DuckDB へ移行しており、EMR と Redshift も続く予定だが、時期は示されていない。数十から数千の DuckDB インスタンスを並べる「DuckDB Scales」も発表されたが、提供条件は明らかでない。</div>
         <div class="key-points">
           <ul>
-            <li>利用者は世界で 2,000 万人</li>
-            <li>製品群は Thunderbird for Android、Thundermail、Send、Appointment の 4 系統を追加</li>
-            <li>運営体制は Mozilla Foundation の子会社のまま社名のみ変更</li>
+            <li>Athena は旧版比で最大 2 倍高速、100 GB 超の処理でコスト最大 50% 減（AWS 主張）</li>
+            <li>EMR と Redshift への採用は予定のみで、時期は未定</li>
+            <li>開発は Duck Labs のアムステルダムチームが引き続き主導し、OSS のまま維持</li>
           </ul>
         </div>
-        <div class="why-it-matters">💡 メールをオープンソースのスタックで自前運用している場合、Thundermail や Send が選択肢に加わる。ただし成熟度は各サービスの公開状況を確認してから判断したい。</div>
+        <div class="why-it-matters">💡 Athena・EMR・Redshift を併用している場合、SQL 方言が揃えばクエリ移植のコストが減る。ただし EMR と Redshift の対応時期は未定なので、当面は既存方言の資産を残しておく。</div>
         <div class="meta">
-          <span>Thunderbird Blog</span>
-          <span class="engagement">▲ 182</span>
-          <span>⏱ 3 min read</span>
-          <span>2026-12-04</span>
+          <span>Publickey</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-02</span>
         </div>
       </div>
 
@@ -143,82 +141,85 @@
         <div class="card-header">
           <span class="tag tag-security">Security</span>
           <span class="content-type">🔒 セキュリティ</span>
-          <h3><a href="https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html">eMudhra の秘密鍵 d=4 を、badkeys はなぜ見逃したか</a></h3>
+          <h3><a href="https://www.vulncheck.com/blog/openemr-under-siege">電子カルテ OpenEMR への攻撃が 23 日間で 1,053 件、8 件の CVE を悪用</a></h3>
         </div>
-        <div class="summary">Hanno Böck が、公開鍵チェッカー badkeys が eMudhra の CA 鍵の欠陥をあと一歩で検出できなかった経緯を書いた。問題の鍵は p384r1 の ECDSA 鍵で、秘密値 d が 4 など 1 バイトに収まる極端に小さな値だった。小さな d の鍵は、ブロックリストか Baby Step Giant Step などで検出できるが、Böck は d=16 までの生成スクリプトを書いたのにリスト化せず、Kangaroo 法も未実装だった。実際の検出は、Bleichenbacher らの paranoid_crypto を CCADB の証明書に回した利用者による。</div>
+        <div class="summary">VulnCheck のカナリアが、OpenEMR を狙う攻撃を 11 月 9 日から 27 日にかけて観測した。攻撃元は 12 の IP で、SQL インジェクションやファイルの読み書きの脆弱性を突き、sqlconf.php から DB 認証情報を盗んで Web シェルを設置する手口が確認された。別の IP は既定の認証情報 admin:pass で入り込み、コマンドインジェクションから SSH バックドア付きのインプラントを投下した。</div>
         <div class="key-points">
           <ul>
-            <li>10 月 17 日に報告を受け、Chrome の CRLSet が eMudhra の中間 CA を遮断していたことから、数時間で d=4 の鍵と特定</li>
-            <li>事後に 1 バイトの d を持つ主要曲線の鍵を badkeys のブロックリストに追加。RSA 向けには Wiener 攻撃の検査も追加</li>
+            <li>CVE-2026-124469（SQL インジェクション）が 594 件で最多、8 CVE のうち 5 つは割り当てから 24 時間以内に悪用</li>
+            <li>11 月 30 日時点で CISA KEV には未掲載、VulnCheck KEV には 8 件とも掲載</li>
+            <li>11 月だけで 100 件を超える OpenEMR の CVE が公開された</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Hanno Böck</span>
-          <span class="engagement">▲ 348</span>
-          <span>⏱ 5 min read</span>
-          <span>2026-12-03</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-dev">Dev</span>
-          <span class="content-type">📦 リリース</span>
-          <h3><a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/">TypeScript 7.1 RC 公開、型チェックのメモリを最大 49% 削減</a></h3>
-        </div>
-        <div class="summary">TypeScript 7.1 の RC が公開された。安定版は約 2 週間後の見込みで、重大なバグ修正以外の変更は少ないとされる。--target es2026 と --lib es2026 が安定し、import source などのソースフェーズ import、Vue・Svelte・MDX 向けの content mapper が加わる。DOM 型定義と分配条件型の扱いが厳しくなるため、既存コードで型エラーが出る場合がある。</div>
-        <div class="key-points">
-          <ul>
-            <li>--noEmit・4 スレッドで 7.0 比、mui-docs は 19.1 秒から 8.77 秒（2.2 倍）、メモリは 7,043 MiB から 3,580 MiB（49.2% 減）</li>
-            <li>vscode は 19.4 秒から 14.9 秒、メモリは 26.6% 減</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>TypeScript Blog</span>
-          <span>⏱ 4 min read</span>
-          <span>2026-12-04</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-dev">Dev</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://www.timdbg.com/posts/dbgos-actor-model/">スレッドを持たない OS: アクターモデルで作る DbgOS</a></h3>
-        </div>
-        <div class="summary">Tim Misiak が、Rust でゼロから書く趣味の OS「DbgOS」の並行処理設計を解説した。スレッドの代わりにアクターを使い、各アクターは専用のメールボックスと状態を持ち、メッセージだけで通信する。書き込み可能なセグメントは禁止で、ハンドラは 1 度に 1 メッセージを処理し、時間制限を超えるとカーネルが強制終了する。ロックが不要になり、スキーマ情報を使ってモジュールの状態を保ったまま差し替えられる。</div>
-        <div class="key-points">
-          <ul>
-            <li>アイドル中のスレッドは約 30〜70 KB を消費し、1 万スレッドで約 500 MB。アクターにはスタックもレジスタ退避も不要</li>
-            <li>CPU 負荷の高い処理は再開可能な単位に分割する必要がある。筆者も全 OS がスレッドを捨てるべきだとは主張していない</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>timdbg.com</span>
-          <span class="engagement">▲ 301</span>
+          <span>VulnCheck</span>
           <span>⏱ 6 min read</span>
-          <span>2026-12-04</span>
+          <span>2026-12-05</span>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-ai">AI</span>
-          <span class="content-type">🔬 研究</span>
-          <h3><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic の Kaplan 氏「事前学習の損失だけでは最先端の進度を測れない」</a></h3>
+          <span class="tag tag-frontend">Frontend</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://github.com/eslint/eslint/discussions/21626">ESLint を Rust で書き直さない理由を、メンテナの Zakas 氏が説明</a></h3>
         </div>
-        <div class="summary">Jared Kaplan が、フロンティア AI の進度を事前学習の損失で測る方法は能力の多くを捉えられないと論じた。例として OpenAI の o3 は ECI が 149 で、GPT-4.5 の 137 を上回るが、損失は GPT-4.5 の方が低い（約 0.876 対 0.902）。ECI のような能力指標に加え、回避評価と AI による AI 研究の加速度を併せて追跡することを提案する。損失だけを上限にすると、強化学習への依存を強めて危険が増す可能性にも触れている。</div>
+        <div class="summary">ESLint の創設者 Nicholas Zakas 氏が、なぜ Rust で書き直さないのかを GitHub Discussions で説明した。専任メンテナがおらず、最も活発な人でも週 10 時間程度しか割けない。ルールやパーサーは npm 上の JavaScript プラグインなので、Rust のコアから実行するのも難しい。代わりに、デオプティマイズ、GC 圧、遅いコードパスを潰して JS の高速化を進める。</div>
         <div class="key-points">
           <ul>
-            <li>損失は GPT-4.5 が約 0.876、o3 が約 0.902 と GPT-4.5 の方が低いのに、ECI は 137 対 149 で逆転する</li>
-            <li>提案は能力指標、回避評価、AI 研究の加速度の 3 本立て</li>
+            <li>新しい AST 走査方式で、大規模コードベースの実行時間が 9〜10% 短縮</li>
+            <li>TypeScript パーサーを TS と Rust の両方で実装し、napi-rs ネイティブモジュールの効果を検証中</li>
+            <li>数か月内に体感できる高速化が入る見込みと同氏は述べる</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Anthropic</span>
-          <span class="engagement">▲ 145</span>
+          <span>GitHub</span>
+          <span class="engagement">▲ 235</span>
           <span>⏱ 5 min read</span>
-          <span>2026-12-04</span>
+          <span>2026-12-05</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">🔬 研究</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/awsproject_c2ailean.html">AWS の「Project C2」、AI エージェントが Lean で仕様を書き、コードと照合してバグを探す</a></h3>
+        </div>
+        <div class="summary">Project C2 は、AI エージェントがコードとドキュメントから期待される振る舞いを推定し、Lean で形式仕様として書く。次に有界モデル検査でコードと仕様の挙動が一致するか確かめ、残った不一致を潜在バグとして扱う。エージェントはバグを再現するテストと修正も書く。AWS はこの手法を「ニューロシンボリック AI」と呼ぶ。現時点では特定の顧客にだけ提供される。</div>
+        <div class="key-points">
+          <ul>
+            <li>過去 1 か月で Aurora・DynamoDB・EC2 のバグを発見・修正</li>
+            <li>22 の主要な OSS データベース・ストレージで、再現可能なバグ約 800 件を検出（競合状態、スレッド安全性、分散整合性）</li>
+            <li>不一致の原因が仕様やエージェントの誤読の場合もあり、再照合を繰り返す</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-02</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://blog.euhe.eu/posts/second-hand-router-backdoor/">中古 5G ルーターに、筆者の姓を冠した Tailscale バックドアが仕込まれていた</a></h3>
+        </div>
+        <div class="summary">筆者が 2026 年 11 月下旬に約 160 ユーロで買った中古の Telstra 5G Modem 2（Arcadyan AW1000 Ultra）は、届いた時点で他人の Tailscale ネットワークにログイン済みだった。ノードは出口ノードとして自宅 LAN を広告し、鍵の失効も無効化されていた。ファームウェアには認証なしのルートシェル telnetd が全インターフェースで動作し、tailscale0 への全許可ルールで tailnet 参加者から到達できた。筆者は 52 個の eMMC パーティションを退避したうえで、公式 OpenWrt 25.12 に入れ替えた。</div>
+        <div class="key-points">
+          <ul>
+            <li>同じ tailnet には他に 7 台あり、うち 3 台のルーターも出口ノード。別の購入者の姓を冠したノードは 11 月 7 日に作成されていた</li>
+            <li>署名イメージは MediaTek の SDK テスト鍵で署名され、sbc_en=0 でセキュアブートは実質無効</li>
+            <li>実際に悪用されたかは Tailscale の制御プレーン側のログがないと確認できない</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 中古のネットワーク機器は、使い始める前にファームウェアを入れ替えるか、少なくとも tailnet 等の既存トンネルと待受ポートを確認したい。</div>
+        <div class="meta">
+          <span>euhe.eu</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-05</span>
         </div>
       </div>
 
@@ -229,36 +230,57 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-security">Security</span>
+          <span class="tag tag-frontend">Frontend</span>
           <span class="content-type">📜 解説</span>
-          <h3><a href="https://hnw.hatenablog.com/entry/2026/12/04/214758">macOS 標準の ssh は、耐量子暗号の鍵交換を優先していない</a></h3>
+          <h3><a href="https://speakerdeck.com/clockmaker/261205-ai-slop">AI が書きがちな HTML・CSS・JS の誤りを 15 問で整理した発表資料</a></h3>
         </div>
-        <div class="summary">macOS の標準 ssh は、サーバー側が耐量子のハイブリッド鍵交換に対応していても、ecdh-sha2-nistp256 で接続する。原因は /etc/ssh/crypto.conf から読まれる apple.conf の「KexAlgorithms ^ecdh-sha2-nistp256」で、先頭に P-256 が置かれるためだ。macOS 15 Sequoia から FIPS を意識した既定として入った。~/.ssh/config で上書きすれば mlkem768x25519-sha256 で接続できる。</div>
+        <div class="summary">池田泰延氏が MTDDC Meetup Tokyo 2026 で、AI が生成しがちな冗長・不適切なコードを 15 問で示した。モーダルは div と JavaScript ではなく dialog 要素と command・commandfor 属性で書け、nav が 1 つだけのページに aria-label を付けると二重読み上げが起きうる。メディアクエリは max-width: 600px と min-width: 601px の組では境目の 1px が空くため、範囲構文が望ましい。</div>
         <div class="key-points">
           <ul>
-            <li>OpenSSH 9.0 で sntrup761x25519、9.9 で ML-KEM-768 ハイブリッドが加わり、10.0 で既定になった</li>
-            <li>対処は「Host * / KexAlgorithms ^mlkem768x25519-sha256」の追記。非対応サーバーは従来方式に戻る</li>
+            <li>rgba(0, 0, 0, 0.5) は rgb(0 0 0 / 50%) の空白区切りに、transition: 0.31s や scale(1.078) は 0.3s や 1.1 へ丸める</li>
+            <li>主要ブラウザが対応済みの機能に、不要な機能検出の分岐を書いてしまう例も指摘</li>
           </ul>
         </div>
         <div class="meta">
-          <span>hnw の日記</span>
-          <span class="engagement">🔖 120</span>
-          <span>⏱ 4 min read</span>
-          <span>2026-12-04</span>
+          <span>Speaker Deck</span>
+          <span class="engagement">🔖 103</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-05</span>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-infra">Infra</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://zenn.dev/fusic/articles/36d293c5202806">GitHub Actions の cron が約 7 時間半遅れ、Cloudflare Workers から起動する方式に切り替え</a></h3>
+          <span class="tag tag-data">Data</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://zenn.dev/gamella/articles/4b5cdb7db100fc">DuckDB と S3 で作る低コストな時系列データレイク</a></h3>
         </div>
-        <div class="summary">Fusic の著者が、X への自動投稿 bot で GitHub Actions の schedule が 20:00 予定の run を翌 3:41 に起動する遅延に遭い、起動だけを Cloudflare Workers の Cron Triggers へ移した。Worker が GitHub API の workflow_dispatch を呼び、処理自体は Actions に残す。Actions が動かないと失敗通知も届かないため、Worker から Slack へ直接通知する。</div>
+        <div class="summary">S3 に prices/dt=YYYY-MM-DD/data.parquet の形で日付パーティションを切り、DuckDB の read_parquet と hive_partitioning で必要期間だけを読む構成を紹介している。日々の取り込みは Parquet を置くだけで、インデックスもスキーマ管理も要らない。ASOF JOIN で published_at &lt;= ts を条件にして未来情報の混入を防ぎつつ、時刻の異なるシグナルを結合する。</div>
         <div class="key-points">
           <ul>
-            <li>切替後は 20:00:55、22:00:36、12:00:37 に起動し、いずれも予定の 1 分以内。費用は Workers の無料枠で足りる</li>
-            <li>初回は workers.dev のサブドメインがなく cron 登録がエラー 10063 で失敗。ダッシュボードを一度開くと解消</li>
+            <li>2022 年の構成は 50 超のデータソースを月数ドルから 20 ドル程度で運用、2026 年はローカル DuckDB 併用で S3 代のみ（数十〜数百円/月）と主張</li>
+            <li>AWS の re:Invent で Athena のエンジンが DuckDB 2.0 になると述べており、同じ SQL を EMR や Redshift へ広げられるという</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span class="engagement">🔖 55</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-05</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://zenn.dev/ubie_dev/articles/ec5badae9082af">Claude Code のサブスクリプションで e2e テストのエージェントステップを動かす</a></h3>
+        </div>
+        <div class="summary">サブスクリプションは外部のエージェントハーネスからそのまま使えないため、ACP（Agent Client Protocol）経由で Claude Code を起動する方法を紹介している。@agentclientprotocol/claude-agent-acp を入れ、e2e.config.ts の executor に claudeCode({ model: 'sonnet' }) を指定すれば、テストコードを変えずに npx e2e run で動く。認証は Claude Code 側のログインに任せるため、API キーは不要になる。</div>
+        <div class="key-points">
+          <ul>
+            <li>Claude Code のプロセスには E2E_SECRET_* と E2E_USER_* 以外の環境変数がそのまま渡る。秘密情報はこの 2 種の接頭辞で置く</li>
+            <li>e2e が無効化したシェル・ファイル操作ツールを呼ぶと、POLICY_DENIED で失敗しうる</li>
           </ul>
         </div>
         <div class="meta">
@@ -270,43 +292,21 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-ai">AI</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（このように）</a></h3>
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/aiawsazuregoogle_cloudaiaws_continuum_for_agents.html">AWS「Continuum for agents」、AWS・Azure・Google Cloud 上の AI エージェントを自動検出するプレビュー</a></h3>
         </div>
-        <div class="summary">Nowcast（Finatext グループ）の CTO が、既製のハーネスを入れるのではなく自社で作るべきだと主張する。データエンジニアリングを中核にする自社の構成は、汎用ハーネスの想定から外れる。設計方針は、リポジトリ個別から共通部分を抜き出す、最小に保つ、プロンプトは手で書く、過去のセッションを分析して効果のない仕組みを削る、の 4 点だ。</div>
+        <div class="summary">AWS が 3 つのクラウドで稼働するすべての AI エージェントを自動検出して把握する「AWS Continuum for agents」のプレビューを公開した。管理されていない「野良エージェント」によるセキュリティリスクへの対策が狙いで、Publickey は re:Invent 2026 の発表として伝えている。</div>
         <div class="key-points">
           <ul>
-            <li>記事は、Opus 5 系の登場で Claude Code がシステムプロンプトを 80% 削減したと紹介する</li>
-            <li>計測データはなく、主張は筆者の経験と参照リンクに基づく</li>
+            <li>検出対象は AWS に加え Azure と Google Cloud のエージェント</li>
+            <li>提供形態はプレビューで、一般提供の時期は記事から読み取れない</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Zenn</span>
-          <span class="engagement">🔖 56</span>
-          <span>⏱ 6 min read</span>
-          <span>2026-12-04</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-product">Product</span>
-          <span class="content-type">💰 ビジネス</span>
-          <h3><a href="https://www.itmedia.co.jp/news/article/2612/05/2000003748/">YouTube、完全 AI 生成楽曲をサブスク収益の分配対象から除外</a></h3>
-        </div>
-        <div class="summary">YouTube は AI 音楽を禁止せず、収益と推薦の扱いを変える。完全に AI で作られた楽曲は YouTube Music などのサブスク収益分配から外し、より多くが人間のアーティストに回るようにする。歌声を模倣するコンテンツを自動検出するツールも、参加アーティスト向けに提供する。AI の関与が大きい曲にはラベルを付ける。</div>
-        <div class="key-points">
-          <ul>
-            <li>時期や対象地域は未公表で、段階的に展開中</li>
-            <li>TIDAL は 12 月 9 日から完全 AI 生成曲の受け入れを停止し、直近 90 日の納品の 43% が該当と発表済み</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>ITmedia</span>
-          <span class="engagement">🔖 7</span>
+          <span>Publickey</span>
           <span>⏱ 3 min read</span>
-          <span>2026-12-05</span>
+          <span>2026-12-02</span>
         </div>
       </div>
 
@@ -317,20 +317,20 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-dev">Dev</span>
-          <span class="content-type">🛠 ツール</span>
-          <h3><a href="https://github.com/weavon/weavon">Weavon: Pandoc 3.13 互換の Rust 製ドロップイン代替、最大約 50 倍高速</a></h3>
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://00f.net/2026/12/04/minisign2/">Minisign 2 公開、SLH-DSA（SPHINCS+）署名に対応</a></h3>
         </div>
-        <div class="summary">Weavon は安全な Rust で書かれた Pandoc 3.13 の置き換えで、pandoc として呼ぶと互換モードで動く。129 形式に対応し、Lua 5.4 フィルタと citeproc も使える。TeX なしで PDF を出力する内蔵エンジンと、LLM 取り込み向けの RAG チャンカーを備える。最新は v0.2.0、ライセンスは MIT または Apache-2.0 の選択式。</div>
+        <div class="summary">署名ツール Minisign の 2 が出た。1 では Ed25519 だけだったが、2 ではハッシュベースの耐量子署名 SLH-DSA（旧 SPHINCS+）を加えた。公開鍵は 128 ビット安全性で 32 バイトと Ed25519 と同じ大きさになる。鍵と署名は構造を保ったまま「minisign2」と自己識別する。SLH-DSA は Ed25519 より遅いが、ソフトウェア更新の署名では無視できるとされる。</div>
         <div class="key-points">
           <ul>
-            <li>Pandoc の出力との一致は 65,937 件中 65,891 件（99.93%）</li>
-            <li>Apple Silicon の中央値で md から html は 62.61 ms 対 2,300 ms（36.7x）。バイナリは約 9.26 MB</li>
+            <li>既定ファイル名は minisign2.key、minisign2.pub、署名は .minisig2</li>
+            <li>Minizign と go-minisign が対応済みで、他の実装も順次対応する見込み</li>
+            <li>信頼コメントは維持され、ダウングレード攻撃への備えは変わらない</li>
           </ul>
         </div>
         <div class="meta">
-          <span>GitHub</span>
-          <span class="engagement">▲ 225</span>
+          <span>00f.net</span>
           <span>⏱ 3 min read</span>
           <span>2026-12-04</span>
         </div>
@@ -338,22 +338,22 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-oss">OSS</span>
+          <span class="tag tag-ai">AI</span>
           <span class="content-type">🛠 ツール</span>
-          <h3><a href="https://cleanyour.tv">CleanYourTV: Android TV の広告とブロートウェアを止めてホームを置き換える</a></h3>
+          <h3><a href="https://mistral.ai/products/vibe/">Mistral が Le Chat を「Vibe」に改称、チャットとコーディングエージェントを統合</a></h3>
         </div>
-        <div class="summary">Android TV と Google TV の広告・テレメトリ関連パッケージを無効化し、軽量なランチャーをホーム画面にするオープンソースのプロジェクト。root は不要で、アンインストールもせず、復元スクリプトで戻せる。デバッグを有効にした TV に、同じ Wi-Fi 上の PC からシェル権限を持つコーディングアシスタントで設定プロンプトを実行する。</div>
+        <div class="summary">Mistral Vibe は、業務用チャット（調査、データ分析、メール草稿、Voxtral の音声入力）と、ターミナル・VS Code・JetBrains・Zed で動くコーディングエージェントを 1 つにした製品だ。Zed などへは ACP 経由で接続し、非同期のリモートエージェントが PR を出す。既存の会話・設定・プランは引き継がれる。</div>
         <div class="key-points">
           <ul>
-            <li>Samsung Tizen、LG webOS、Fire TV は対象外</li>
-            <li>DNS 型の広告ブロックは任意で、YouTube の広告は消えない。サイトにライセンスの明記はない</li>
+            <li>Pro は月 $14.99、Team は 1 ユーザー月 $24.99、100 以上のツールと接続</li>
+            <li>画面には Mistral Large 4 が表示される。Linux 版は「Coming soon」</li>
           </ul>
         </div>
         <div class="meta">
-          <span>cleanyour.tv</span>
-          <span class="engagement">▲ 425</span>
-          <span>⏱ 3 min read</span>
-          <span>2026-12-04</span>
+          <span>Mistral AI</span>
+          <span class="engagement">▲ 325</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-05</span>
         </div>
       </div>
 
@@ -361,54 +361,36 @@
 
     <div class="section" id="quick-links">
       <div class="section-title">🔗 Quick Links</div>
-
       <div class="quick-link">
         <span class="tag tag-security">Security</span>
-        <a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">How to find and upgrade SSH and PGP keys using P-256, ED25519, and Curve25519</a>
-        <span class="quick-summary">— ssh-add -L と gpg -k で手元の 256 ビット曲線の鍵を洗い出す手順。</span>
-        <span class="meta">Seth Larson</span>
-        <span class="engagement">▲ 127</span>
+        <a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">OpenSSH、生成する鍵の既定を ECDSA NISTP384 に変更</a>
+        <span class="quick-summary">— コミットが HN で 549 ポイントを集めた。</span>
+        <span class="meta">GitHub</span>
       </div>
-
       <div class="quick-link">
         <span class="tag tag-security">Security</span>
-        <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">Schneier: NSA urging transition to post-quantum cryptography</a>
-        <span class="quick-summary">— NSA の勧告について、ECC 破られたとの噂を含めて Schneier がまとめた。</span>
-        <span class="meta">Schneier on Security</span>
-        <span class="engagement">▲ 299</span>
+        <a href="https://www.int08h.com/post/how-cooked-are-your-keys/">Yes, P-256 is probably cooked</a>
+        <span class="quick-summary">— 自分の P-256 鍵をどう洗い出すかを論じる。</span>
+        <span class="meta">int08h</span>
       </div>
-
       <div class="quick-link">
-        <span class="tag tag-dev">Dev</span>
-        <a href="https://tarides.com/blog/2026-11-26-wax/">Wax: A User-Friendly Syntax for WebAssembly</a>
-        <span class="quick-summary">— WebAssembly を書きやすくする構文の提案。</span>
-        <span class="meta">Tarides</span>
-        <span class="engagement">▲ 182</span>
+        <span class="tag tag-security">Security</span>
+        <a href="https://dreamstation.systems/personal/dkimdebian.html">DKIM と CVE-2008-0166 の 20 年</a>
+        <span class="quick-summary">— Debian の OpenSSL 鍵生成不具合が DKIM に与えた影響を振り返る。</span>
+        <span class="meta">dreamstation</span>
       </div>
-
-      <div class="quick-link">
-        <span class="tag tag-dev">Dev</span>
-        <a href="https://lr0.org/blog/p/winxp/">An interactive reading of the leaked Windows XP source code</a>
-        <span class="quick-summary">— 流出した Windows XP のソースをインタラクティブに読む解説。</span>
-        <span class="meta">lr0.org</span>
-      </div>
-
       <div class="quick-link">
         <span class="tag tag-infra">Infra</span>
-        <a href="https://qiita.com/murasamelabo/items/df5879377310054004a7">そろそろ Active Directory は終わりにしようか</a>
-        <span class="quick-summary">— Active Directory からの移行を検討する Qiita 記事。</span>
-        <span class="meta">Qiita</span>
-        <span class="engagement">🔖 35</span>
+        <a href="https://discourse.nixos.org/t/colmena-0-6-0-released/81681">NixOS のデプロイツール Colmena 0.6.0 公開</a>
+        <span class="quick-summary">— Lobsters で 5 ポイント。</span>
+        <span class="meta">NixOS Discourse</span>
       </div>
-
       <div class="quick-link">
-        <span class="tag tag-product">Product</span>
-        <a href="https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645">Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls</a>
-        <span class="quick-summary">— Nvidia が内部統制の重大な不備を理由に四半期報告を延期。</span>
-        <span class="meta">WSJ</span>
-        <span class="engagement">▲ 119</span>
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://modulovalue.com/blog/vectorizing-ascii-decoding/">SIMD で ASCII 検証を 2.5 から 114 GB/s へ</a>
+        <span class="quick-summary">— Lobsters で 21 ポイント。</span>
+        <span class="meta">modulovalue</span>
       </div>
-
     </div>
 
     <footer>
