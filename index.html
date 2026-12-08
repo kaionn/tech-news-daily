@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2026-12-07</title>
-  <meta name="description" content="Chrome が 2027 年 3 月に P-256 CA を不信任 / Next.js 16.5 で Go 対応 / Aurora PostgreSQL にブランチ機能">
+  <title>Tech News Daily — 2026-12-08</title>
+  <meta name="description" content="HashiCorp の GitHub リポジトリ群にサプライチェーン攻撃 / Linux カーネルの TCP ポート乗っ取り / TeamViewer が CVSS 10.0">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2026-12-07">
-  <meta property="og:description" content="Chrome が 2027 年 3 月に P-256 CA を不信任 / Next.js 16.5 で Go 対応 / Aurora PostgreSQL にブランチ機能">
+  <meta property="og:title" content="Tech News Daily — 2026-12-08">
+  <meta property="og:description" content="HashiCorp の GitHub リポジトリ群にサプライチェーン攻撃 / Linux カーネルの TCP ポート乗っ取り / TeamViewer が CVSS 10.0">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2026-12-07 (Mon)</div>
+      <div class="date">2026-12-08 (Tue)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -33,9 +33,9 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 17 articles</span>
-      <span>🏷 6 categories</span>
-      <span>📡 11 sources</span>
+      <span>📰 18 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 16 sources</span>
     </div>
 
     <nav class="toc">
@@ -48,271 +48,315 @@
 
     <div class="numbers-bar">
       <div class="number-item">
-        <span class="number-value">76%</span>
-        <span class="number-label">Next.js 16.5 の Turbopack コールドコンパイル高速化</span>
+        <span class="number-value">10.0</span>
+        <span class="number-label">TeamViewer 脆弱性の CVSS</span>
       </div>
       <div class="number-item">
-        <span class="number-value">2027/3/15</span>
-        <span class="number-label">Chrome が P-256 CA の証明書を不信任にする日</span>
+        <span class="number-value">13</span>
+        <span class="number-label">HashiCorp 攻撃の対象公開リポジトリ</span>
       </div>
       <div class="number-item">
-        <span class="number-value">480 回</span>
-        <span class="number-label">Findy の Claude Code トークン節約 A/B 計測</span>
+        <span class="number-value">21年</span>
+        <span class="number-label">IPv6 conntrack 欠陥の潜伏期間</span>
       </div>
     </div>
 
     <div class="section" id="top-stories">
-    <div class="section-title">🔥 Top Stories</div>
-    <div class="card featured deep-dive">
-      <div class="card-header">
-        <span class="tag tag-security">Security</span>
-        <span class="content-type">🔒 セキュリティ</span>
-        <h3><a href="https://dev.classmethod.jp/articles/acm-chrome-p256-ca-chain/">DEEP DIVE: Chrome が 2027 年 3 月 15 日に P-256 CA の TLS 証明書を不信任へ、ACM と ALB の確認点</a></h3>
-      </div>
-      <div class="summary">2026 年 12 月 3 日、Google は ECDSA P-256 鍵の CA 証明書にチェーンする TLS サーバー証明書を、2027 年 3 月 15 日から Chrome が信頼しなくなると発表した。クラスメソッドの記事は、AWS Certificate Manager（ACM）で発行した証明書のチェーンを OpenSSL で実際に確認し、影響範囲を切り分けている。ACM が新規発行できる鍵は RSA 2048、P-256、P-384 の 3 種類で、P-256 の証明書は P-256 の CA にチェーンするため、今回の不信任の対象になる可能性がある。一方、P-384 の証明書は P-384 の CA にチェーンしており、引き続き利用できる。つまり影響の有無は、サーバー証明書自体の鍵種別ではなく、それを発行した CA の鍵種別で決まる。ロードバランサーの ALB では SNI を使えば、同一リスナーで P-384 と RSA 2048 の証明書を併用でき、クライアントごとに適したものを返せる。さらに ALB の既定のセキュリティポリシーは TLS 1.3 が成立しないため、ポスト量子暗号（PQ）対応のポリシーへの変更も推奨されている。期限まで約 3 か月あり、対象の洗い出しと鍵の切り替えを前倒しで進める必要がある。</div>
-  <div class="editorial">🧠 期限が明示されたぶん、今回は準備の時間がある。ただし影響が証明書の鍵種別ではなく CA のチェーンで決まる点は見落としやすく、自社環境で OpenSSL によるチェーン確認を済ませるまでは影響なしと断言できない。AWS 側が P-256 の CA をどう扱うかは、この記事の範囲では未確認だ。</div>
-      <div class="key-points">
-        <ul><li>2027 年 3 月 15 日から、P-256 の CA にチェーンする証明書を Chrome が信頼しない（2026-12-03 発表）</li><li>ACM の新規発行鍵は RSA 2048 / P-256 / P-384 の 3 種。P-256 証明書は P-256 CA にチェーンし、P-384 証明書は P-384 CA にチェーンして継続利用できる</li><li>ALB は SNI により P-384 と RSA 2048 を併用可能。既定ポリシーは TLS 1.3 が成立せず、PQ 対応ポリシーへの変更が推奨される</li></ul>
-      </div>
-      <div class="why-it-matters">💡 ACM で P-256 証明書を使っているなら、2027 年 3 月 15 日までに P-384 または RSA 2048 への切り替え計画を立てる。</div>
-      <div class="meta">
-        <span>クラスメソッド</span>
-        <span class="engagement">🔖 39</span>
-        <span>⏱ 5 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
-    <div class="card featured">
-      <div class="card-header">
-        <span class="tag tag-frontend">Frontend</span>
-        <span class="content-type">📦 リリース</span>
-        <h3><a href="https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html">Next.js 16.5 公開、実験的に route.go で Go 言語の API エンドポイントを実装可能に</a></h3>
-      </div>
-      <div class="summary">Vercel が Next.js 16.5 を公開した。コンパイル言語として初めて、App Router の API エンドポイントを route.ts の代わりに route.go で書ける実験的サポートが入った。Go は高速なコンパイル、単一バイナリ、少ないメモリ消費、安定した標準 HTTP 機能が本番運用に向くとして選ばれた。Turbopack はコールドコンパイルが 76% 高速化し、メモリ使用量も 38% 減った。デプロイ間のキャッシュも改善され、依存コードや環境変数に変更がなければ前回のキャッシュを再利用する。</div>
-      <div class="key-points">
-        <ul><li>Turbopack のコールドコンパイルが 76% 高速化、メモリ使用量は 38% 削減</li><li>Go 実装の 200 リクエスト分の CPU 時間は TypeScript 実装の約 5 分の 1</li><li>next start なども Go で実装し、Node.js を経由しない処理を計画</li></ul>
-      </div>
-      <div class="why-it-matters">💡 API ルートが CPU 律速なら route.go で試す価値がある。実験的機能なので本番投入は挙動が固まってからにする。</div>
-      <div class="meta">
-        <span>Publickey</span>
-        <span>⏱ 2 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
-    <div class="card featured">
-      <div class="card-header">
-        <span class="tag tag-infra">Infra</span>
-        <span class="content-type">📦 リリース</span>
-        <h3><a href="https://www.publickey1.jp/blog/26/awspostgresql.html">AWS、Aurora PostgreSQL のデータベースブランチ機能をプレビュー公開</a></h3>
-      </div>
-      <div class="summary">AWS は Amazon Aurora PostgreSQL で、既存 DB と同じデータを持つブランチ DB を作れる機能をプレビュー公開した。Copy-on-Write 方式で、作成時にはデータを複製せず、ブランチへの書き込みが発生した時点で複製する。そのため作成が速く、変更は元の DB に影響しない。各ブランチは専用エンドポイントを持つ独立したサーバーレス DB で、TTL を設定すると期限切れのブランチが自動削除される。</div>
-      <div class="key-points">
-        <ul><li>Copy-on-Write のため作成時のデータ複製がなく、書き込み時にだけ複製</li><li>各ブランチは独立したサーバーレス DB で専用エンドポイントを持つ</li><li>TTL 指定で期限切れブランチを自動削除</li></ul>
-      </div>
-      <div class="why-it-matters">💡 AI エージェントが並列でテストする構成では、本番相当データのブランチを使い捨てできる。プレビュー段階なので対応リージョンと料金は公式で確認する。</div>
-      <div class="meta">
-        <span>Publickey</span>
-        <span>⏱ 2 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
+      <div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://blog.flatt.tech/entry/hashicorp_repo_compromise">DEEP DIVE: HashiCorp の GitHub リポジトリ群にサプライチェーン攻撃、署名鍵を含む秘密情報が流出か</a></h3>
+  </div>
+  <div class="summary">2026-12-05（UTC）に、HashiCorp の自動化ボット用アカウント 3 つが乗っ取られた。Vault 本体の公開リポジトリへ同期する bot、ドキュメントサイト同期の bot、リリース自動化の bot である。攻撃者はこれらの権限で公開リポジトリに悪意あるブランチを push した。GitHub Actions はブランチを問わずリポジトリの Secrets をワークフローへ渡すため、ブランチを作れる者は Secrets を読める。攻撃者は既存の Go テストの init() にシークレット送出コードを埋め込み、外部サーバー送信、公開ログへの出力、アーティファクト保存の 3 経路で持ち出した。GitHub が全シークレットを一括ダンプするワークフローを自動保留すると、攻撃者は名前を個別に指定して保存する方式に切り替えて保留を回避した。GMO Flatt Security の分析では、リリース署名鍵 HC_RELEASES_KEY_PROD / STAGING や Terraform Registry の同期トークンが流出した可能性が高い。社内 CI の Vault と非公開リポジトリへの侵入は失敗した。HashiCorp は 12 月 7 日に勧告 HCSEC-2026-64 を出し、侵害された公開リリースの証拠はないとしている。</div>
+  <div class="editorial">🧠 署名鍵が出ていれば、攻撃者は正規の署名が付いた偽リリースを作れる。今のところ侵害された公開リリースは確認されていないので、脅威はこれから先の配布物にある。一方、この攻撃は特殊な 0-day を使っていない。bot トークン 1 つで多数のリポジトリに届く権限設計と、全ブランチに Secrets が渡る Actions の既定動作を突いた。トークンの最初の漏洩元は未特定で、内部事情を知っていた形跡も推測にとどまる。自社の CI に同じ構造がないか確認する材料として読むとよい。</div>
+  <div class="key-points">
+    <ul>
+      <li>被害は bot アカウント 3 つ、公開リポジトリ 13 個、約 6 時間（13:59〜19:54 UTC）の攻撃で、署名・公開用シークレットは少なくとも 4 件が対象</li>
+      <li>一括ダンプは GitHub の自動保留で止まったが、シークレットを 1 件ずつ列挙してアーティファクト化する方式で回避された</li>
+      <li>公開ログのマスクは完全一致のみのため、hex エンコードした値は AWS 認証情報がそのまま公開ログに残った</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 hashicorp/* の依存を Dependabot や Renovate で自動更新しているなら、鍵のローテーション完了まで止める。Terraform プロバイダーは .terraform.lock.hcl で固定し、Actions は 40 文字の commit SHA で固定する。</div>
+  <div class="meta">
+    <span>GMO Flatt Security</span>
+    <span class="engagement">🔖 173</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.openwall.com/lists/oss-security/2026/12/07/3">Linux カーネルの TCP ポート乗っ取り（CVE-2026-143532）、一般ユーザーが他ユーザーのサービスの通信を奪取</a></h3>
+  </div>
+  <div class="summary">v4.11（2017-04-30）で入った最適化の不備で、権限のないローカルユーザーが他ユーザーのサービスが使う TCP ポートを乗っ取り、そのサービス宛ての新規接続を受け取れる。カーネルは bind 時の衝突検査を速めるため、検査を通過した SO_REUSEPORT ソケットを 1 つキャッシュし、似たソケットの検査を省く。この近道が SO_BINDTODEVICE と IPV6_V6ONLY の違いを無視する。攻撃者は無害な IPv6 専用ソケットでキャッシュを仕込み、衝突するソケットを検査なしで bind する。サンドボックス内のアプリでも成立する。</div>
+  <div class="key-points">
+    <ul>
+      <li>CVSS 7.8（High）。影響範囲は v4.11 から 7.4-rc3、修正は v7.4-rc4（2026-11-22）</li>
+      <li>安定版の修正は 2026-12-06 公開の 6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 マルチユーザーのサーバーや共有ホストでは、0.0.0.0 で待ち受けるサービスを奪われうる。副作用のない回避策はなく、カーネル更新が基本になる。</div>
+  <div class="meta">
+    <span>oss-security</span>
+    <span class="engagement">▲ 546</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/">TeamViewer クライアントに脆弱性チェーン、CVSS 10.0 でネットワーク越しにコード実行</a></h3>
+  </div>
+  <div class="summary">TeamViewer は Remote・Tensor・ONE の各クライアントにネットワーク経由でコードを実行できる脆弱性チェーン（CVE-2026-125690）を公表した。認証もユーザー操作も要らない。悪用の兆候は報告されておらず、技術詳細は更新が行き渡るまで伏せられている。暫定措置として、影響バージョンの端末は接続実績のある相手からの接続だけを受け付ける。これはパッチの代替にならない。</div>
+  <div class="key-points">
+    <ul>
+      <li>CVSS 3.1 は 10.0（AV:N/AC:L/PR:N/UI:N/S:C）。DEX・Frontline・Engage は対象外</li>
+      <li>修正版はデスクトップ全 OS で 15.84.7。旧系統は 15.64.12 / 14.7.48883 / 13.2 系が対応</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 自動更新を無効にしている管理端末が最優先。即時更新できない端末は、TeamViewer のアプリとサービスを停止する。</div>
+  <div class="meta">
+    <span>TeamViewer</span>
+    <span class="engagement">▲ 545</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
     </div>
 
     <div class="section" id="dev-engineering">
-    <div class="section-title">⚡ Dev &amp; Engineering</div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-security">Security</span>
-        <span class="content-type">🔬 研究</span>
-        <h3><a href="https://ecdlp.live/">ecdlp.live: 楕円曲線の解読速度を毎日計測するスピードランとカナリア</a></h3>
-      </div>
-      <div class="summary">楕円曲線がどれだけ速く破れるかを毎日計測するリーダーボード兼カナリアサイト。素数曲線 12 本とペアリング曲線 6 本の計 18 本を対象にし、難易度を Pollard's rho などで見積もる。cryptography.consulting が運営し、Rust 製 CLI を公開している。</div>
-      <div class="key-points">
-        <ul><li>素数曲線は ECDLP-36（2^18 回）のブラウザ向けウォームアップから P-384（2^192）まで</li><li>本番カナリアは Ed25519 が 2^126、secp256k1 と P-256 が 2^128、P-384 が 2^192</li></ul>
-      </div>
-      <div class="meta">
-        <span>ecdlp.live</span>
-        <span class="engagement">▲ 226</span>
-        <span>⏱ 3 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-ai">AI</span>
-        <span class="content-type">🔬 研究</span>
-        <h3><a href="https://tech.findy.co.jp/entry/2026/12/07/070000">480 回計測して分かった、Claude Code のトークン節約</a></h3>
-      </div>
-      <div class="summary">Findy が 8 条件×12 タスク×5 回、総費用 109.89 ドルで A/B 計測した。コード検索系ツールを足しても 10% を超える節約は確認できず、Semble や CodeGraph の強制利用ではむしろ費用が増えた。</div>
-      <div class="key-points">
-        <ul><li>RTK は +3.3%、CodeGraph は +3.5% で誤差の範囲。Semble は +8.8%、「必ず使う」指示の CodeGraph は +23.9%</li><li>キャッシュ書込（1 時間）はトークン数の 2.6% だが費用の 35.9% を占める。ツール追加でターン数が 13.5〜30.5% 増えた</li></ul>
-      </div>
-      <div class="meta">
-        <span>Findy Tech Blog</span>
-        <span class="engagement">🔖 11</span>
-        <span>⏱ 6 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-ai">AI</span>
-        <span class="content-type">📜 解説</span>
-        <h3><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">The bitter lesson for agent memory</a></h3>
-      </div>
-      <div class="summary">エージェントの記憶は、符号化時に圧縮せず不変のイベントログを保持し、クエリ時に SQL と FTS5 で検索させるべきだと主張する。圧縮は将来のクエリに必要な詳細を捨てるためだ。</div>
-      <div class="key-points">
-        <ul><li>DolphinBench で生ログは 85.7%（$4.73）、Mem0 は 70.7%（$96.21）</li><li>Continual Learning Bench で Opus 5.5 の平均報酬が生ログで 0.422 から 0.768 に上昇</li></ul>
-      </div>
-      <div class="meta">
-        <span>hatchery.build</span>
-        <span class="engagement">▲ 568</span>
-        <span>⏱ 8 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-dev">Dev</span>
-        <span class="content-type">📜 解説</span>
-        <h3><a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb">LLM UI smells and how to avoid them</a></h3>
-      </div>
-      <div class="summary">LLM が生成しがちな UI の視覚・コピー上のパターンを 8 つ挙げ、回避策と監査チェックリストをまとめた gist。コメント欄では、こうした出力を最初のドラフトとして許容できるかが議論されている。</div>
-      <div class="key-points">
-        <ul><li>例: 装飾的な等幅フォントのアイブロウラベル、既定の紫グラデーション、入れ子の枠線カード</li><li>例: 「🚀 Fast Performance」のような絵文字付き見出し、開発環境が漏れた「Built with Hugo」の文言</li></ul>
-      </div>
-      <div class="meta">
-        <span>GitHub Gist</span>
-        <span class="engagement">▲ 743</span>
-        <span>⏱ 4 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/">21 年前からの Linux カーネル欠陥、細工した IPv6 パケットでステートフル FW を回避（CVE-2026-139281）</a></h3>
+  </div>
+  <div class="summary">IPv6 フラグメント再構成コード（nf_conntrack_reasm.c）が Next Header のバイトオフセットを 8 ビット変数に格納しており、拡張ヘッダーの連鎖でオフセットが 255 を超えると 0 に戻る。conntrack の記録とカーネルが配送する転送先がずれ、UDP 53 の通信として記録されたパケットが UDP 9999 に届く。レース条件がなく、攻撃者がヘッダー配置を決めれば確定的に成立する。</div>
+  <div class="key-points">
+    <ul>
+      <li>CVSS 9.1。2.6.15（2006 年 1 月）から 7.3.x までが対象で、修正は 5.10.275 / 6.1.193 / 6.12.119 / 7.3.6 など 8 系統</li>
+      <li>Debian 12/13 と Ubuntu は未修正。回避策は IPv6 無効化か、境界での IPv6 フラグメント破棄</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Orca Security</span>
+    <span class="engagement">▲ 232</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://mrbruh.com/zoom/">Zoom 独自ビデオコーデックのバッファオーバーフロー、ローカルでコード実行を実証</a></h3>
+  </div>
+  <div class="summary">研究者が Zoom の H.264 風デコーダー（zlt.dll / libzlt.so）の脆弱性を報告した。SPS フレーム用に固定 5120 バイトを確保する一方、SPS が 5120 バイトを超えるとあふれる。仮想関数テーブル内のパーサー関数ポインタを書き換え、Linux でローカルコード実行に成功した。リモート悪用には SVC の有効化が必要で、研究者は有効化できていない。Zoom は報告を「Informative」として閉じ、著者は全 OS の最新版に残っていると主張している。</div>
+  <div class="key-points">
+    <ul>
+      <li>研究は 60〜70 時間。Zoom のバイナリは 300 MB 超で、IDA に約 3 時間かけて 511,697 関数を読み込んだ</li>
+      <li>報告は 8 月、Zoom の返答は約 2 か月後。パッチと報奨金の記載はない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>mrbruh.com</span>
+    <span class="engagement">▲ 140</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://hex.pm/blog/security-incident-follow-up">Hex.pm が侵入インシデントの経緯を公表、研究者の AI エージェントが本番サイトにエクスプロイトを実行</a></h3>
+  </div>
+  <div class="summary">2026-11-23、セキュリティ研究者の AI エージェントが、本来はローカルのコピーに向けるはずのエクスプロイトを本番の hex.pm に実行した。設定情報と一部のシークレットが出力され、静的ファイル領域にテストページが数分間公開された。Hex はサーバーを入れ替え、レジストリの署名鍵も交換した。DB の全件スキャンの痕跡はなく、バックアップとの差分も説明がつく。ただし手動シェルの 76 秒間は操作記録がなく、一部レコードの読み取りは否定できない。</div>
+  <div class="key-points">
+    <ul>
+      <li>エクスプロイト要求は 69 回で、すべて研究者側のログと一致。信頼できる記録の範囲では DB の一括読み出しはなし</li>
+      <li>Hex 2.8.0 と rebar3 3.28.1 に更新し、パスワードと 2FA シークレットを再設定する。信頼できないデータを binary_to_term で復号しない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Hex.pm</span>
+    <span class="engagement">▲ 26</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/kuberneteskubevirtcncfgpu.html">Kubernetes 上で VM を扱う KubeVirt が CNCF の卒業プロジェクトに</a></h3>
+  </div>
+  <div class="summary">KubeVirt は Kubernetes 上でコンテナと並べて仮想マシンを動かす。CNCF は約 10 年の開発を経て、卒業が妥当な成熟度に達したと判断した。今後も GPU 対応と機密コンピューティングの強化を続ける。VM 基盤の移行先に Kubernetes を検討する組織にとって、運用実績の裏づけになる。</div>
+  <div class="key-points">
+    <ul>
+      <li>現行は KubeVirt 1.9。Kubernetes の Dynamic Resource Allocation による GPU 割り当ては Beta</li>
+      <li>機密 VM は AMD SEV が Beta、Intel TDX が Alpha、Arm CCA は開発中</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
     </div>
 
     <div class="section" id="jp-community">
-    <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-security">Security</span>
-        <span class="content-type">🔒 セキュリティ</span>
-        <h3><a href="https://www.itmedia.co.jp/news/article/2612/07/2000003751/">SaaS 統合管理「ジョーシス」に不正アクセス、アクセスキー窃取の可能性</a></h3>
-      </div>
-      <div class="summary">SaaS 統合管理サービス Josys を運営するジョーシスは、11 月 30 日未明に不正アクセスがあったと 12 月 4 日に発表した。利用企業が外部連携用に登録したアクセスキーが窃取された可能性があり、影響範囲は調査中。</div>
-      <div class="key-points">
-        <ul><li>12 月 2 日 14 時に確認、3 日 11 時に遮断。発生から発覚まで約 2 日半</li><li>Google Workspace や Microsoft 365 との OAuth 連携は現時点で影響なし。2026 年 6 月時点で 1000 以上の組織が利用</li></ul>
-      </div>
-      <div class="meta">
-        <span>ITmedia</span>
-        <span class="engagement">🔖 47</span>
-        <span>⏱ 3 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-ai">AI</span>
-        <span class="content-type">🔬 研究</span>
-        <h3><a href="https://zenn.dev/azookey/articles/1f566c7167b6e4">履歴学習を実現するニューラルかな漢字変換モデル「nagamochi-v1」</a></h3>
-      </div>
-      <div class="summary">履歴学習に対応したニューラルかな漢字変換モデル nagamochi-v1 を紹介する Zenn の記事。ユーザーの過去の入力を変換に反映させる仕組みを扱う。</div>
-      <div class="key-points">
-        <ul><li>モデル名は nagamochi-v1（azookey チームの記事）</li><li>テーマはニューラルかな漢字変換への履歴学習の導入</li></ul>
-      </div>
-      <div class="meta">
-        <span>Zenn</span>
-        <span>⏱ 5 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-security">Security</span>
-        <span class="content-type">📜 解説</span>
-        <h3><a href="https://zenn.dev/nttdata_tech/articles/4df5c4e7577f64">「パッチが出てから守る」では遅い。フロンティア AI 時代のセキュリティ設計を考える</a></h3>
-      </div>
-      <div class="summary">NTT データの Zenn 記事。パッチ公開を待って守る従来の運用では間に合わないという前提で、フロンティア AI 時代のセキュリティ設計を論じる。</div>
-      <div class="key-points">
-        <ul><li>前提は、脆弱性発見が AI で加速しパッチ公開後の対応では遅れるという問題意識</li><li>はてブ 20 件の新着ホットエントリ</li></ul>
-      </div>
-      <div class="meta">
-        <span>Zenn</span>
-        <span class="engagement">🔖 20</span>
-        <span>⏱ 6 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://zenn.dev/dalab/articles/574b7fd4c42313">ミドルレンジ GPU で動くローカル LLM は、1 年でどこまで賢くなったか</a></h3>
+  </div>
+  <div class="summary">RTX 3060（12GB）と RAM 32GB の PC で、2025 年 12 月時点と 2026 年 9 月時点のローカル LLM 14 モデルを日本語の指示追従ベンチ（neoAI-InstructBench）で比較した。最高スコアは gpt-oss-20b の 71.6% から Gyro-M の 93.1% に上がった。</div>
+  <div class="key-points">
+    <ul>
+      <li>Gemma 3 12B の 35.6% が Gemma 4 12B で 75.5%。5〜7GB の新モデルが 30GB の旧モデルと同等の精度に</li>
+      <li>llama.cpp の更新で出力速度は 5〜12% 向上（Qwen3-Next-80B-A3B は 26.8 から 49.0 tokens/s）。ただし推論出力が増えて応答時間は長くなったモデルが多い</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span class="engagement">🔖 63</span>
+    <span>⏱ 10 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://qiita.com/rana_kualu/items/4720e785840df6958d6b">PHP の PEAR 終了と PECL の廃止方針、代替は Composer と PIE</a></h3>
+  </div>
+  <div class="summary">PHP プロジェクトが PEAR のインフラにアクセスできず、パッケージの大半が保守されていないことから、PEAR を終了する RFC が出た。パッケージは静的アーカイブとして残る。PECL は PIE の推奨と非推奨化の RFC が出ており、廃止の RFC は未承認である。</div>
+  <div class="key-points">
+    <ul>
+      <li>PECL の暫定案は 2027 年に読み取り専用、2028 年末に閉鎖。日程は変わりうる</li>
+      <li>PEAR は Composer、PECL は C 拡張を Composer 方式で入れる公式ツール PIE に移行する</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Qiita</span>
+    <span class="engagement">🔖 54</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">💰 ビジネス</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/openai_dotssalesforcechatgptforce.html">Salesforce と OpenAI が「ChatGPTforce」を発表、ChatGPT から営業対応を実行</a></h3>
+  </div>
+  <div class="summary">Salesforce と OpenAI の提携拡大で、ヘッドレス化した Salesforce を ChatGPT に組み込む。AI エージェントが顧客データにアクセスし、状況把握や見積もり作成などの営業対応を実行できる。</div>
+  <div class="key-points">
+    <ul>
+      <li>OpenAI の dots と会話して Salesforce の操作を実行できる</li>
+      <li>Salesforce 側を UI 抜きの API として公開する構成で、エージェント連携を前提にしている</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
     </div>
 
     <div class="section" id="code-tools">
-    <div class="section-title">🛠 Code &amp; Tools</div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-dev">Dev</span>
-        <span class="content-type">🛠 ツール</span>
-        <h3><a href="https://www.publickey1.jp/blog/26/rexmacwindows.html">ミッチェル・ハシモト氏率いる Superlogical のターミナルマルチプレクサ「Rex」Mac 版が正式リリース</a></h3>
-      </div>
-      <div class="summary">HashiCorp 共同創業者ミッチェル・ハシモト氏が CEO の Superlogical の初製品 Rex の Mac 版が正式公開された。iOS 版も提供開始、Windows 版と Linux 版はアーリーアクセス。Ghostty のコアを汎用化した Libghostty が基盤。</div>
-      <div class="key-points">
-        <ul><li>Rex サーバがセッションを維持し、別マシンから再接続してもタブ・ペイン・履歴を復元</li><li>OSC 7501 プロトコルで AI エージェントの状態を表示。CLI と Lua で自動化でき、サーバ版は Linux / FreeBSD / Windows Server 対応</li></ul>
-      </div>
-      <div class="meta">
-        <span>Publickey</span>
-        <span>⏱ 3 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header">
-        <span class="tag tag-oss">OSS</span>
-        <span class="content-type">📦 リリース</span>
-        <h3><a href="https://github.com/matu6968/open-mt7601u-fw">open-mt7601u-fw: MediaTek MT7601U USB Wi-Fi カード向けオープンソースファームウェア</a></h3>
-      </div>
-      <div class="summary">MediaTek MT7601U 搭載 USB Wi-Fi カード向けのオープンソースファームウェアが GitHub で公開され、Hacker News で話題になった。</div>
-      <div class="key-points">
-        <ul><li>対象チップは MediaTek MT7601U</li><li>Hacker News で 96 ポイント</li></ul>
-      </div>
-      <div class="meta">
-        <span>GitHub</span>
-        <span class="engagement">▲ 96</span>
-        <span>⏱ 3 min read</span>
-        <span>2026-12-07</span>
-      </div>
-    </div>
+      <div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://cohere.com/blog/transcribe-2">Cohere が音声認識モデル Transcribe 2 を Apache 2.0 で公開</a></h3>
+  </div>
+  <div class="summary">Cohere は 2B パラメータの Transcribe 2 と 450M の Nano を公開した。14 言語（日本語を含む）に対応し、言語の自動検出と、言い淀みを残す verbatim とそれを整えた clean の 2 モードを持つ。重みは Hugging Face で入手できる。</div>
+  <div class="key-points">
+    <ul>
+      <li>Open ASR Leaderboard の英語 7 データセット平均 WER は 4.39%（Nano は 5.22%）、FLEURS の 14 言語平均は 2.99%</li>
+      <li>H200 のバッチ処理で実時間の 8,700 倍超、Nano は 20,000 倍超。vLLM の H100 オンライン配信では 4,310 倍</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Cohere</span>
+    <span class="engagement">▲ 333</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://zenn.dev/dress_code/articles/113cf87a4b76e6">TanStack Oracles を導入し、仕様を法則で守るテストを始めた</a></h3>
+  </div>
+  <div class="summary">@tanstack/oracles（MIT、v0.0.1）は、プロパティベース、モデルベース、ミューテーションの 3 種のテストを組み合わせる。筆者は設備ライフサイクルの権限ロジックに適用し、変異させたコードがどの法則にも引っかからない「ギャップ」を oracle-gaps CLI で検出した。</div>
+  <div class="key-points">
+    <ul>
+      <li>法則 11 個、Oracle テスト 49 件。変異 347 個のうち 241 個を検出、ギャップ 0、CI で約 10 秒</li>
+      <li>ギャップ検査で到達不能な分岐と、権限表の未検証行が見つかった。oracle-gaps は残っても終了コード 0 を返すため、CI では最終行を読んで失敗させる</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
     </div>
 
     <div class="section" id="quick-links">
-    <div class="section-title">🔗 Quick Links</div>
-    <div class="quick-link">
-      <span class="tag tag-ai">AI</span>
-      <a href="https://www.potluria.com/blog/local-models-are-good-enough-now">Local models are good enough now</a>
-      <span class="quick-summary">— ローカルモデルで足りる場面が増えたという主張。HN で 526 ポイント。</span>
-      <span class="meta">potluria.com</span>
-    </div>
-    <div class="quick-link">
-      <span class="tag tag-security">Security</span>
-      <a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/">NSA、AI を使った暗号研究への制限を検討</a>
-      <span class="quick-summary">— Reuters 報道。HN で 129 ポイント。</span>
-      <span class="meta">Reuters</span>
-    </div>
-    <div class="quick-link">
-      <span class="tag tag-security">Security</span>
-      <a href="https://www.itmedia.co.jp/news/article/2612/07/2000003753/">109 シネマズ、パスワード含む会員情報約 170 万件漏えいか</a>
-      <span class="quick-summary">— ITmedia の報道。</span>
-      <span class="meta">ITmedia</span>
-    </div>
-    <div class="quick-link">
-      <span class="tag tag-security">Security</span>
-      <a href="https://www.itmedia.co.jp/news/article/2612/07/2000003752/">ダイソー、26 万件超の顧客情報漏えい</a>
-      <span class="quick-summary">— ITmedia の報道。</span>
-      <span class="meta">ITmedia</span>
-    </div>
-    <div class="quick-link">
-      <span class="tag tag-infra">Infra</span>
-      <a href="https://www.publickey1.jp/blog/26/aws_ai_factoriesclaudeopenai_chatgpt.html">「AWS AI Factories」、顧客のデータセンターで Claude や ChatGPT を提供へ</a>
-      <span class="quick-summary">— AWS が顧客データセンター内で主要モデルを提供する構想。</span>
-      <span class="meta">Publickey</span>
-    </div>
+      <div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-product">Product</span>
+  <a href="https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2">Tesla と SpaceX が合併協議を終了</a>
+  <span class="quick-summary">— FT 報道、HN で 341 ポイント。</span>
+  <span class="meta">Financial Times</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives">GitHub needs collective moderation primitives</a>
+  <span class="quick-summary">— OSS メンテナーが共同でスパムや迷惑行為に対処するための GitHub のモデレーション機能を提案。</span>
+  <span class="meta">yossarian.net</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://simonkoeck.com/writeups/google-formbox-django-template-rce">How I Found an RCE on www.google.com</a>
+  <span class="quick-summary">— Django テンプレートを経由して www.google.com で RCE に至った調査記録。</span>
+  <span class="meta">simonkoeck.com</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/">Lawmakers Probe Data Security at ID Verification Firms</a>
+  <span class="quick-summary">— 議員が本人確認サービス各社のデータ保護体制を調査。</span>
+  <span class="meta">Krebs on Security</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-product">Product</span>
+  <a href="https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/">Allstate CEO、広範なシステム停止は「必要で意図的」だったと説明</a>
+  <span class="quick-summary">— TechCrunch が報じた。</span>
+  <span class="meta">TechCrunch</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-data">Data</span>
+  <a href="https://zhoujingyu.com/nedo/">Neural Deformable Optimizer: 布シミュレーション向けの学習型反復ソルバー</a>
+  <span class="quick-summary">— 学習した反復ソルバーで布の変形を解く研究。</span>
+  <span class="meta">zhoujingyu.com</span>
+</div>
     </div>
 
     <footer>
