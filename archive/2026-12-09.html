@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-09</title>
+  <meta name="description" content="Copilot Fusion が全プランで一般提供 / Nano Banana 3 は編集特化 / Claude が暗号解読研究を利用規約で禁止">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-09">
+  <meta property="og:description" content="Copilot Fusion が全プランで一般提供 / Nano Banana 3 は編集特化 / Claude が暗号解読研究を利用規約で禁止">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-09.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-09 (Wed)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 19 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 18 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">$4.13</span>
+        <span class="number-label">Copilot Fusion Max の 1 タスク単価（Claude Code Opus 5.5 max は $12.61）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">3.13 quadrillion</span>
+        <span class="number-label">OpenRouter の年間トークン量（25 倍増）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">13.4 bytes</span>
+        <span class="number-label">10 億同時接続を 1 台のノート PC で保持した際の 1 接続あたりメモリ</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">DEEP DIVE: GitHub Copilot Fusion が全プランで一般提供、複数モデルを使い分けてコーディングエージェント首位を 3 分の 1 のコストで</a></h3>
+  </div>
+  <div class="summary">GitHub は 2026-12-07、複数モデルを 1 つのエージェントとして束ねる Copilot Fusion を全 Copilot プランで一般提供した。従来のエージェントはモデルを 1 つ選んで会話全体を任せる。Fusion はターンごとにワークフロー、役割ごとのモデル、推論の強さを選ぶ。大半のターンは単一モデルで処理する。Cascade では効率の良いモデルが先に試み、判定役のスコアが低いときだけ強いモデルへ引き継ぐ。Critique では 1 つのモデルが草稿を書き、別のモデルがレビューする。モデルを切り替えるとプロンプトキャッシュが失効して書き込みコストが発生するため、会話を持つルートモデルを 1 つ固定し、タスクの性質が大きく変わったときだけ切り替える設計にした。強さは Standard / High / Max の 3 段階で、大規模リファクタリングや移行は Max を想定する。Artificial Analysis の Coding Agent Index（12 月 4 日時点）では Fusion Max が 17 エージェント中 1 位でスコア 60、1 タスクの費用は $4.13 で、Claude Code（Opus 5.5 max）の $12.61 の約 3 分の 1 だった。Terminal-Bench 4.1 でも解決率 71.2% と、Opus 5.5 と Fable 5.2 を 5.4 ポイント上回る。</div>
+  <div class="editorial">🧠 モデルを混ぜると安くなる、という主張自体は筋が通る。難しいターンだけ高価なモデルを使えばよく、キャッシュ設計まで詰めている点は実運用を知っている作りだ。ただし 2 つの数字は GitHub 自身のブログに載ったもので、第三者の指数でも Anthropic 側のエージェント設定が最適かは分からない。自分のリポジトリで Cascade の引き継ぎ判定がどれだけ外れるかは未検証で、そこが実コストを左右する。</div>
+  <div class="key-points">
+    <ul>
+      <li>Artificial Analysis Coding Agent Index で Fusion Max が 17 中 1 位（スコア 60）。1 タスク $4.13 に対し Claude Code（Opus 5.5 max）は $12.61</li>
+      <li>Terminal-Bench 4.1 の解決率 71.2%。評価の総費用は Fable 5.2 より約 88%、Opus 5.5 より約 57% 低い</li>
+      <li>料金は各モデルの通常単価。2026-12-31 まで有料プランは 30% 割引。管理者は使用モデルを制限できる</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Copilot の有料プランなら、12 月中は割引価格で Max の費用対効果を自分のタスクで測れる。管理者はモデル許可リストを先に確認したい。</div>
+  <div class="meta">
+    <span>GitHub Blog</span>
+    <span class="engagement">▲ 178</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google が画像モデル「Nano Banana 3」を発表、生成より編集の精度に重点</a></h3>
+  </div>
+  <div class="summary">Google は 2026-12-08、画像モデル Nano Banana 3 を発表した。特徴は生成より編集の制御で、タップ・落書き・テキスト指示で選んだ物体だけを、周囲を変えずに編集できる。フラットな画像を背景・物体・文字のレイヤーに分解し、隠れていた部分も補完する。色は 16 進コード、文字は書体名で指定できる。API と Google Flow では、文字が編集可能なまま残る SVG も出力できる。ネイティブ出力は 1K と 2K で、4K と 8K へアップスケールする。</div>
+  <div class="key-points">
+    <ul>
+      <li>透過背景の出力に対応し、ステッカー・アイコン・ロゴ作成や被写体の切り出しに使える</li>
+      <li>Gemini アプリ・検索・Gemini API（有料枠）・AI Studio・Flow・Antigravity で 12 月 8 日から順次提供。ベンチマークの数値は公開されていない</li>
+      <li>複数の参照画像でブランドスタイルを指定でき、複数ターンでの被写体の一貫性も改善</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 UI 素材やロゴ周りの自動化を組むなら、SVG 出力が API で使えるかを先に試す価値がある。品質は公開ベンチがないため自前で検証する。</div>
+  <div class="meta">
+    <span>Google</span>
+    <span class="engagement">▲ 932</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic が利用規約を改定、Claude による暗号解読手法の開発を禁止</a></h3>
+  </div>
+  <div class="summary">Anthropic は 2026-12-08、広く使われる暗号を破る新規・改良手法の開発に Claude を使うことを利用規約で禁じ、同日にサイバー防御策を拡張した。対象は Claude Opus 5.5、Fable 5.2、Mythos 5.2 で、標準アルゴリズムへの攻撃、ポスト量子暗号、通信プロトコル設計の攻撃研究が含まれる。Cyber Verification Program の参加者にも適用される。アプリへの暗号追加、暗号コードのバグ探し、古い暗号スイートや弱い乱数シードの修正は制限しない。</div>
+  <div class="key-points">
+    <ul>
+      <li>Opus のセッションの 0.006% 未満に影響する見込み。該当リクエストは「cryptanalysis」カテゴリで表示される</li>
+      <li>新しい暗号の設計や、数論・計算複雑性の研究が誤検知で止まる可能性を Anthropic 自身が認めている。誤検知は Claude Code の /feedback で報告する</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 暗号研究や CTF で Claude を使う人は誤検知で止まりうる。実装の脆弱性診断や設定修正は対象外とされている。</div>
+  <div class="meta">
+    <span>Anthropic</span>
+    <span class="engagement">▲ 135</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/">Tokio を使うなら標準アロケータを替えよ、クロススレッド free が glibc で競合する</a></h3>
+  </div>
+  <div class="summary">Amazon Ion を読む Rust サービスが、本番でローカルベンチの数倍遅かった。プロファイルの大半はパーサーではなく malloc / free で、Tokio のワークスティーリングによりタスクが生成と別スレッドで drop され、glibc のスレッドキャッシュ（サイズクラスごとに 7 エントリ）があふれて同じアリーナのロックを奪い合う。jemalloc に替えるだけで改善した。</div>
+  <div class="key-points">
+    <ul>
+      <li>jemalloc への切替で p50 が約 20 ms → 9 ms、p99 が約 49 ms → 28 ms</li>
+      <li>別スレッドで free する合成ベンチで glibc は jemalloc / mimalloc の約 2.5 分の 1。同一スレッド内なら 3 者はほぼ同等</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>dial9</span>
+    <span class="engagement">▲ 22</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-07</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://kyle.cascade.family/posts/solving-the-1-billion-concurrent-connections-c1b-problem-on-my-laptop/">ノート PC 1 台で 10 億同時接続（C1B）を達成、1 接続 13.4 バイト</a></h3>
+  </div>
+  <div class="summary">カーネルの TCP スタックを迂回し、TUN デバイス上のユーザー空間実装でシングルスレッドのサーバーを動かした。SYN クッキーでハンドシェイク状態を持たず、接続は cuckoo ハッシュで 23 ビットだけ記録する。TLS は使わず、メッセージは 536 バイトの 1 パケットに収める。</div>
+  <div class="key-points">
+    <ul>
+      <li>カーネルの待機接続は約 4,000 バイト。10 億なら約 4 TB のところ、12.5 GiB（16 GB の PC に収まる）</li>
+      <li>実ギガビット回線で 1,018,637,006 接続を 3 時間 5 分で確立。クライアントは IP を偽装しており、実際のカーネル TCP は通らない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>kyle.cascade.family</span>
+    <span class="engagement">▲ 128</span>
+    <span>⏱ 12 min read</span>
+    <span>2026-12-03</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-data">Data</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://openrouter.ai/state-of-ai/2026">OpenRouter「State of AI 2026」、エージェントが全トークンの 79% を消費</a></h3>
+  </div>
+  <div class="summary">OpenRouter の利用データ報告。2025 年 12 月から 2026 年 11 月にかけて総トークンは 127 兆から 3.13 京へ 25 倍に増えた。伸びの主因はエージェントで、エージェント用 API キーの比率は 19% から 79% になった。トークン単価は 84% 下がったが、週次の支出は 10 月上旬から横ばいだ。</div>
+  <div class="key-points">
+    <ul>
+      <li>ブレンド単価は $0.88 → $0.14 / 100 万トークン。下落の最大要因はプロンプトキャッシュ（33 ポイント）、次がオープンウェイトへの移行（28 ポイント）</li>
+      <li>オープンウェイトは 11 月下旬に 78% のトークンを処理した一方、支出の約 4 分の 3 はクローズドモデル</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>OpenRouter</span>
+    <span class="engagement">▲ 374</span>
+    <span>⏱ 15 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://www.nianticspatial.com/blog/vega">Niantic Spatial が物理 AI 向け基盤モデル「Vega」を公開、3D 再構成が最大 15 倍高速</a></h3>
+  </div>
+  <div class="summary">Vega は実在の場所をメートル単位の精度で再構成し、機械の位置を特定する基盤モデルだ。360° 動画は 1 分の映像を約 1 分で処理し、25 エーカーのドローン測量は 2 分未満で終わる。サンフランシスコ全域の 150 億ガウシアンのスプラットを週末で構築した。</div>
+  <div class="key-points">
+    <ul>
+      <li>マップ不要の再位置推定リーダーボードで 1 位、単一画像で誤差 0.29 m</li>
+      <li>現在はカスタム統合のみで、一般提供は 2027 年 1 月の予定。ウェイトリストで早期アクセスを受け付ける</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Niantic Spatial</span>
+    <span class="engagement">▲ 342</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://zenn.dev/timetree/articles/892c21792a1467">Playwright CLI は本当に MCP より軽いのか、ブラウザ操作 5 ツールを実測</a></h3>
+  </div>
+  <div class="summary">TimeTree のエンジニアが、カレンダーアプリを使って 5 つのブラウザ自動化ツールを各 30 回ずつ検証した。バグありとなしの両版で、全ツールが仕込んだバグを全件検出し、誤検知もなかった。差が出たのは効率だけだ。</div>
+  <div class="key-points">
+    <ul>
+      <li>中央値はトークン数で Playwright CLI 196k が最少、MCP 221k、Chrome DevTools MCP 390k が最多。MCP は時間 31.7 秒と操作回数 13.5 で最良</li>
+      <li>ToolSearch 有効時の待機コストは MCP 約 991 トークン、CLI 約 32。無効時の MCP は約 6,995。条件あたり 3 回と標本は小さく、差の多くは誤差の範囲</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn（TimeTree）</span>
+    <span>⏱ 10 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/flinters_blog/articles/cfd7b08c2a43c1">Claude Code のキャッシュ書き込みを半減、アイドル時の自動 compact を自作</a></h3>
+  </div>
+  <div class="summary">Flinters の著者は、社内で最も多かった自分の Claude Code メインセッションのキャッシュ書き込みを調べた。書き込みの約 20% は、1 時間超の離席後の最初のメッセージで起きていた。キャッシュが切れ、会話履歴全体を書き直すためだ。最終ターンから 30〜50 分後に文脈が 80k トークン以上なら /compact を走らせる自作 mod で対処した。</div>
+  <div class="key-points">
+    <ul>
+      <li>離席 1 回あたりのキャッシュ書き込み中央値が 142k → 73k。compact を経た離席は 15% → 70%</li>
+      <li>公式の idle compaction（約 54 分後に発火）をまず試すよう著者は勧めている</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn（Flinters）</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.itmedia.co.jp/news/article/2612/09/2000003852/">モンベルの顧客情報がのべ約 439 万件漏えい</a></h3>
+  </div>
+  <div class="summary">モンベルは 2026-12-08、公式サイト montbell.jp への不正アクセスで、のべ約 439 万件の顧客情報が漏えいしたと発表した。12 月 7 日に判明し、12 月 3 日に第三者による取得が確認された。侵入経路と過去の取得の有無は調査中だ。</div>
+  <div class="key-points">
+    <ul>
+      <li>対象は 2015-10-01〜2026-12-02 の会員と手続き利用者。氏名・住所・生年月日・メール・暗号化済みパスワード・ポイント数などが含まれる</li>
+      <li>カード番号は上 2 桁と下 3〜4 桁のみで、全桁とセキュリティコードは保持していない。iCloud 容量不足を装う不審メールの申告がある</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>ITmedia</span>
+    <span class="engagement">🔖 60</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-09</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/postgresqlpg_proxydatadog.html">Datadog が PostgreSQL プロキシ「PG Proxy」を OSS 公開</a></h3>
+  </div>
+  <div class="summary">Datadog は、これまで PgBouncer（接続プール）、HAProxy（負荷分散）、Envoy（ヘルスチェック）に分けていた機能を、Go 製の 1 つのプロキシに統合して公開した。単体アプリとしても、拡張可能な Go ライブラリとしても使える。</div>
+  <div class="key-points">
+    <ul>
+      <li>書き込みはプライマリ、読み取りはレプリカへ振り分け、レプリカ不在時はプライマリへ戻す。認証フックで自社の ID 基盤に接続できる</li>
+      <li>Datadog の本番で月約 4 兆クエリ、CPU コア 1 つあたり毎秒 1,000 超を処理</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://qiita.com/shahin0809/items/e55faa315d644e9f0491">VS Code 1.149 の実験的設定、GPU 描画と WebAssembly ハイライトの実測</a></h3>
+  </div>
+  <div class="summary">VS Code 1.149（2026-12-02 公開）は、editor.experimentalGpuAcceleration と editor.textMateWebAssembly の 2 つを実験的に追加した。前者は描画を GPU に回し、後者は TextMate 文法の処理を WebAssembly で動かす。</div>
+  <div class="key-points">
+    <ul>
+      <li>WASM ハイライトは 201,040 行の typescript.js で 26.1 秒 → 14.5 秒、ハイライト状態のメモリは約 130 MB → 70 MB（Apple M5 Pro）</li>
+      <li>GPU 描画はスクロールバー操作が 68 → 115 fps。CJK と ASCII 混在行のずれ等の不具合は Insiders で修正済みで、Stable 1.149.0 には未反映</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Qiita</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/">Cloudflare CLI「cf」1.0 と Vite プラグイン 2.0 が一般提供</a></h3>
+  </div>
+  <div class="summary">Cloudflare は cf 1.0 を一般提供し、新規・既存の Cloudflare プロジェクトの推奨 CLI にした。Cloudflare Vite プラグイン 2.0 も同時に GA となり、cf と連携する。新しい API ドキュメントも公開された。</div>
+  <div class="key-points">
+    <ul>
+      <li>cf 1.0 が推奨 CLI に。Vite プラグイン 2.0 は cf と統合</li>
+      <li>Workers 向けの既存デプロイ手順で wrangler を使っている場合は、移行方針を公式 changelog で確認する</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Cloudflare</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-08</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://www.mtsoukalos.eu/2026/12/zig-c-rust-and-go-which-one-for-which-job/">Zig, C, Rust and Go: Which One for Which Job</a>
+  <span class="quick-summary">— 4 言語を用途別にどう選ぶかを整理した比較記事。</span>
+  <span class="meta">mtsoukalos.eu</span>
+  <span class="engagement">▲ 31</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://www.lexifi.com/blog/ocaml/ocaml-bootstrap-check/">Who compiled the compiler? Verifying the OCaml bootstrap</a>
+  <span class="quick-summary">— OCaml コンパイラのブートストラップが信頼できるかを検証した記事。</span>
+  <span class="meta">LexiFi</span>
+  <span class="engagement">▲ 22</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/">Local LLM development is here?</a>
+  <span class="quick-summary">— ローカル LLM を開発に使う現状を検討したブログ。</span>
+  <span class="meta">klabbet</span>
+  <span class="engagement">▲ 301</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://internet.watch.impress.co.jp/docs/news/2162927.html">北朝鮮系攻撃グループが日本の組織を狙い、PDF を装ったファイルを送りつける手口</a>
+  <span class="quick-summary">— PDF に偽装したファイルを使う標的型攻撃への注意喚起。</span>
+  <span class="meta">INTERNET Watch</span>
+  <span class="engagement">🔖 26</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-data">Data</span>
+  <a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html">What AI math is like: a look into the sub-n-log-n multiplication algorithm</a>
+  <span class="quick-summary">— Vitalik Buterin が AI 支援の数学研究を、n log n 未満の乗算アルゴリズムを例に紹介。</span>
+  <span class="meta">vitalik.eth.limo</span>
+  <span class="engagement">▲ 17</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end">On Donald Knuth's lecture "Claude and The Art of Computer Programming"</a>
+  <span class="quick-summary">— Knuth の講義「Claude and The Art of Computer Programming」についての考察。</span>
+  <span class="meta">LessWrong</span>
+  <span class="engagement">▲ 762</span>
+</div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
