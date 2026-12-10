@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="12 月 2 日、LangChain は自社ドキュメント QA「Chat LangChain」の本番トレースでオープンモデル GLM 5.3 Flash を後学習し、それまでの Gemini 3.5 Flash Lite に替えて主モデル…">
+<meta name="description" content="12 月 8 日、Cloudflare は 2,900 超のコマンドを API スキーマから生成した新 CLI「cf」1.0 を一般提供した。全 API コマンドが JSON を標準出力に書き、--dry-run とコマンド検索を備え、コ…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="自社エージェントのトレースで小型オープンモデルを鍛える — 学習させるのは手順ではなく最終出力、採点器は人と突き合わせてから使う、観測基盤をそのまま学習パイプラインにする | AI プロダクト動向">
-<meta property="og:description" content="12 月 2 日、LangChain は自社ドキュメント QA「Chat LangChain」の本番トレースでオープンモデル GLM 5.3 Flash を後学習し、それまでの Gemini 3.5 Flash Lite に替えて主モデル…">
+<meta property="og:title" content="エージェントのツール面は「MCP か CLI か」から「置き場所で使い分ける」へ — CLI はエージェントが読む前提で出力を変える、クラウドは MCP・手元は CLI、どちらが軽いかは測ってから決める | AI プロダクト動向">
+<meta property="og:description" content="12 月 8 日、Cloudflare は 2,900 超のコマンドを API スキーマから生成した新 CLI「cf」1.0 を一般提供した。全 API コマンドが JSON を標準出力に書き、--dry-run とコマンド検索を備え、コ…">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-08 発行（読了 9 分）</p>
+  <p class="date">2026-12-10 発行（読了 10 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,93 +85,87 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">TRACE-POST-TRAINING</span></span>
-  <h2>自社エージェントのトレースで小型オープンモデルを鍛える — 学習させるのは手順ではなく最終出力、採点器は人と突き合わせてから使う、観測基盤をそのまま学習パイプラインにする</h2>
-  <p class="lede">12 月 2 日、LangChain は自社ドキュメント QA「Chat LangChain」の本番トレースでオープンモデル GLM 5.3 Flash を後学習し、それまでの Gemini 3.5 Flash Lite に替えて主モデルにしたと公開した。12 月初めには Arize も、社内エージェント Alyx の 30 日分のトレースから約 1,800 件の学習データを作り、Qwen3.5-9B を LoRA で調整した結果、狭いタスクに限って Sonnet 5 とほぼ同じ正答率を 15 分の 1 のコストで出せたと書いている。10 月 27 日号では Cursor や Cognition のようなエージェント製品ベンダーが主力モデルを内製する流れを扱った。今号の対象は、観測ツールに溜まったトレースを使って、一般のプロダクトチームが特定のタスクだけを小型モデルに置き換える流れだ。両社の報告を、何を学習させたか、何で採点したか、どの道具で回したか、の 3 点で比べる。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AGENT-TOOL-INTERFACE</span></span>
+  <h2>エージェントのツール面は「MCP か CLI か」から「置き場所で使い分ける」へ — CLI はエージェントが読む前提で出力を変える、クラウドは MCP・手元は CLI、どちらが軽いかは測ってから決める</h2>
+  <p class="lede">12 月 8 日、Cloudflare は 2,900 超のコマンドを API スキーマから生成した新 CLI「cf」1.0 を一般提供した。全 API コマンドが JSON を標準出力に書き、--dry-run とコマンド検索を備え、コーディングエージェントからの実行も検出する。11 月 24 日には Google が Workspace の MCP サーバーと Workspace CLI を一般提供し、2027 年 2 月 1 日以降、AI エージェントが Workspace のデータに触れる経路をこの 2 つに限ると告知した。12 月上旬には OpenAI が、MCP サーバーをファイルシステムとしてマウントし、ツールをシェルコマンドとして実行させるデモ mcpfs を公開している。この 1 年ほど「MCP は重い、CLI で十分」という議論が続いてきたが、ここ数週間の動きはどちらか一方を選ぶ方向ではない。8 月 20 日号ではツール定義が増えるほど遅くなる問題を扱った。今号は、ツールの出力と置き場所をエージェントに合わせて作り直す流れを、出力形式、配置、計測の 3 点で比べる。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>学習させる対象は「エージェントが辿った手順」より「最終出力」の方が効いた。LangChain では教師モデルの軌跡で SFT するとツール呼び出しが 1 問あたり 5 回から 14.5 回に増え、最終回答だけを比べる DPO を本番に採用した。Arize も途中の検証・修正ステップを教師データから外し、1 回で答えさせる形にした</li>
-    <li>採点器は学習前に人のラベルと突き合わせている。Arize は判定モデルと人の一致率 88〜90% を確認してから報酬と評価に使い、LangChain は自信を持って誤答した場合に −0.5 点を付け、検証器の誤りが出なくなるまで直してからベンチマークにした</li>
-    <li>トレースの書き出し、データセット作成、学習、デプロイ、評価が観測ツールのコマンドとして並び始めた。Arize は ax post-train、LangSmith は smithtune と Baseten Loops を提供している。ただし両社とも、小型モデルが勝つのは狭い反復タスクに限ると明記している</li>
+    <li>既存の CLI が「エージェントが読む」前提の出力モードを持ち始めた。DuckDB はエージェントの環境変数を検出すると表を軽量な Markdown に変え、切り詰めを明示し、エラーを JSON で返す。Cloudflare の cf は JSON を標準出力、進捗を標準エラーに分け、全 API コマンドに dry-run を付けた</li>
+    <li>MCP と CLI は置き場所で分担し始めた。Google はクラウドの Web エージェントには MCP サーバー、端末やサンドボックスのエージェントには CLI を用意し、管理者ポリシーと確認ルールは両方に同じものを適用する。OpenAI の mcpfs は、MCP を残したままツールをシェルから実行できる形に変換する</li>
+    <li>どちらが軽いかは一律には決まらない。TimeTree の 150 回の実測では、Playwright の CLI は MCP よりトークンが約 11% 少なかった一方、MCP の方が 4.6 秒速く操作回数も少なかった。DuckDB は出力トークンを 59% 減らしたが、総コストはほとんど変わらなかった</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: 学習させるのは手順ではなく最終出力</div>
+  <div class="section-title">📐 パターン 1: CLI をエージェントが読む前提で作り直す</div>
   <div class="theme-section">
-    <p>本番トレースには、ユーザーの依頼、システムプロンプト、ツール定義、途中のツール呼び出し、最終回答がスパン単位で残っている。そのため、どこまでを教師データにするかを選べる。Arize は Alyx の検索バー機能について、入力を「システムプロンプト + ユーザーの依頼 + プロジェクトの列一覧」、目標を「最後のツール呼び出し（完成したフィルタか、チャットへの引き継ぎ）」に絞った。途中の validate / revise は目標から外し、検証はサーバー側に残している。LangChain は 4 通りを比べた。教師（GLM 5.3）の軌跡による SFT が +0.052、自己蒸留が +0.014、GRPO が +0.037、最終回答だけを比べる DPO が +0.056 で、本番に入ったのは DPO だ。</p><p>手順ごと真似させなかった理由は、どちらもコストと遅延にある。LangChain の SFT 版はツール呼び出しが 1 問あたり 5 回から 14.5 回に増え（教師自身は 8 回）、オフラインの中央値レイテンシは 17 秒から 75 秒になった。GRPO も調べ物を増やす方向に報酬が働き、緩いペナルティでは抑えられず、上限を固定すると基礎モデルより成績が落ちた。Arize ではそもそも本番のツールループ自体が問題で、Sonnet 5 を 1 回の呼び出しで使うと、同じモデルの多段ループより 20 ポイント以上正確で約 4 倍速かった。トレースはエージェントの手順をそのまま記録するが、その手順が最適とは限らない。教師データにする前に、手順を残す価値があるかを確かめる必要がある。</p>
+    <p>人間向けの CLI 出力は、罫線で囲んだ表、上書きされる進捗バー、色付きのエラー文、途中を省いた結果で構成されている。エージェントはパイプ経由で生のテキストを受け取り、トークン単位で課金され、画面をスクロールすることもできない。DuckDB の CLI は 10 月に「エージェントモード」を追加した。<code>AI_AGENT</code> や <code>CLAUDECODE</code>、<code>CURSOR_AGENT</code> などの環境変数があり、標準出力が端末でなく、出力形式の指定もない場合に有効になる。結果は列の型付きでパディングのない Markdown 表になり、1,000 行または 10,000 バイトを超えると先頭と末尾の 20 行だけを出し、総行数と全件の見方をフッターに書く。エラーは標準エラーに JSON で出し、100 万行以上を読む見込みのクエリは実行前に推定値を知らせる。Cloudflare の <code>cf</code> は全 API コマンドの結果を JSON で標準出力に書き、プロンプトと進捗は標準エラーに分けた。<code>cf cli search</code> で自然文からコマンドを探し、<code>cf schema</code> で API のパスとパラメータを確かめ、<code>--dry-run</code> で送信前のリクエストを確認できる。</p><p>両者が出力形式を変えた理由は、見た目の問題ではなく誤読にある。DuckDB は、切り詰めた罫線表は全件の表とほとんど同じに見えるため、モデルが「(40 shown)」のフッターを見落として部分的なデータから結論を出す、と書いている。そのため、切り詰めたことを明示し、結果全体のハッシュをフッターに付けて、全件を表示せずに結果を比べられるようにした。Cloudflare が標準出力と標準エラーを分けたのは、同じコマンドを対話、パイプライン、エージェントのどれからでも使えるようにするためだ。MCP サーバーを別に立てなくても、既存の CLI の出力規約を整えればエージェント向けのツール面になる。両社の変更はこの考え方に沿っている。</p>
     <div class="example">
-      <div class="product">LangChain（Chat LangChain / GLM 5.3 Flash）</div>
-      <div class="approach">教師軌跡の SFT、自己蒸留、GRPO、回答のみ DPO を比べ、ツール呼び出しの増え方が最も小さい回答のみ DPO を本番に採用</div>
-      <div class="detail">保留ベンチマークで 0.735（基礎モデル 0.679、GPT-6.1 Sol 0.748）。1,000 問あたりのコストは 12 ドルで、Sonnet 5.5 は 192 ドル。棄却された回答の約 5 分の 1 は、浅い検索の後に「存在しない」と言い切ったものだった。答えを比べるだけでも、調べ続ける振る舞いを学んだと著者らは推測している</div>
-      <a href="https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces">📄 一次ソース</a>
+      <div class="product">DuckDB CLI（エージェントモード）</div>
+      <div class="approach">エージェントの環境変数を検出すると、Markdown 表、切り詰めの明示、JSON エラー、結果ハッシュ、実行前のコスト推定に切り替える</div>
+      <div class="detail">Claude Code に TPC-H（スケールファクター 100）の 22 問を各モードで 3 回ずつ解かせ、132 回すべて正解だった。DuckDB の出力として読んだトークンは 123.6k から 50.8k に 59% 減った。-agent / -no-agent で明示的に切り替えられ、.mode などの明示的な設定が優先される</div>
+      <a href="https://duckdb.org/2026/10/09/agent-mode">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Arize（Alyx 検索バー / Qwen3.5-9B）</div>
-      <div class="approach">多段のツールループを教師にせず、最後のツール呼び出しだけを目標にして 1 回で答える小型モデルを作った</div>
-      <div class="detail">598 ターンの保留データでフィルタの正答率 83.9%（Sonnet 5 の 1 回呼び出しは 85.7%、記録された本番ループは 63.9%）。中央値レイテンシは 0.9 秒、1 ターン約 0.002 ドルで、Sonnet 5 は 0.030 ドル。SFT の後に足した GRPO の効果は、人のラベルで約 +3 ポイント、判定モデルでは約 −0.5 ポイントにとどまった</div>
-      <a href="https://arize.com/blog/post-training-on-your-own-traces/">📄 一次ソース</a>
+      <div class="product">Cloudflare cf CLI 1.0</div>
+      <div class="approach">API スキーマから 2,900 超のコマンドを生成し、JSON 出力、dry-run、コマンド検索、スキーマ参照をすべてのコマンドにそろえた</div>
+      <div class="detail">AI_AGENT などを設定するコーディングエージェントやハーネスを自動で検出する。changelog には、エージェントに cf migrate を実行させ、TODO の解消、CI の更新、cf deploy --dry-run による検証までを任せるためのプロンプト例が載っている</div>
+      <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> トレースを学習データにする前に、記録された手順そのものを疑う。最上位モデルを 1 回呼ぶだけで本番ループを上回るなら、小型モデルにも 1 回で答えさせる形が狙い目になる。軌跡を丸ごと SFT すると教師の調べ物の癖まで増幅されるので、チャットのように遅延が効く用途では、最終出力の比較から始める方が安全だ。</div>
+    <div class="takeaway"><strong>示唆:</strong> 自社の CLI をエージェントに使わせるなら、MCP サーバーを新設する前に既存 CLI の出力規約を見直す。結果は標準出力に機械可読で出し、進捗とプロンプトは標準エラーに分ける。切り詰めたら必ずそう書き、変更系のコマンドには dry-run を付ける。エージェントの検出はあくまで既定値の切り替えにとどめ、明示的なフラグを優先させる。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: 採点器は人のラベルと突き合わせてから使う</div>
+  <div class="section-title">📐 パターン 2: クラウドは MCP、手元は CLI という置き場所の分担</div>
   <div class="theme-section">
-    <p>トレースを学習に使うには、どの出力が良いかを機械で判定できなければならない。判定役は、評価セットの採点にも RL の報酬にも DPO の選好ペアの選別にも使い回される。Arize は本番で動かしていた AQL フィルタ評価器を複製して単一ターン用にした。100 ターンに人がブラインドでラベルを付け、判定モデルとの一致率が 88〜90% であることを確かめてから使っている。LangChain は、本番トレースを利用パターンごとに分けて作ったタスクに正解キーを付け、検証器に採点させた。正しく完全なら 1、不足なら 0、自信を持った誤答なら −0.5 で、各モデル 8 回の平均を取る。強いモデルが弱いモデルより上に並ぶか、同じ実行を 2 回採点して一致するかを確かめ、別のモデルに検証器の判定を見直させ、誤りが出なくなるまでタスクと検証器を直した。</p><p>ここまで手間をかける理由は、採点器の誤りが学習によって増幅されるからだ。報酬が甘ければ、モデルはその甘さに最適化される。LangChain は保留セット 128 問のうち、基礎モデルが苦手な 78 問を意図的に選んだ。伸びしろのないベンチマークでは、手法の差が見えないためだ。評価環境も本番の設定を模したモックにそろえ、点数の変化がモデルによるものだと言えるようにしている。両社の共通点は、学習の手法よりも、何を正解とみなすかを固める工程に多くの紙幅を割いていることだ。</p>
+    <p>Google は Workspace 向けに、2 つの入口を同時に一般提供した。Google がホストする MCP サーバーは、クラウドや Web 上のエージェント向けに Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks のツールを提供し、トークンを節約するために要約した結果を返す。Workspace CLI は、開発者の端末、VM、コンテナのサンドボックスで動くエージェント向けで、複数のツールをシェル上でつないで使える。管理側は 1 つにまとめた。外部のエージェントは OAuth で自らをエージェントと名乗り（OAuth クライアントの is_agentic 設定）、MCP か CLI のどちらかを通る。管理者は管理コンソールでアクセス、人の確認を挟む条件、監査ログを設定し、既存の DLP ルールもそのまま適用される。OpenAI の mcpfs は、反対側からこの分担をつなぐ試みだ。MCP サーバーを読み取り専用のファイルシステムとしてマウントし、リソースはファイル、スキルは <code>SKILL.md</code>、各ツールは <code>--help</code> 付きの実行可能スクリプトとして見せる。</p><p>この分担に落ち着きつつある理由は、エージェントの動く場所によって前提が違うことにある。クラウドのエージェントにはシェルがなく、認証と権限を提供側で一括して握れる MCP が向いている。シェルを持つエージェントは <code>grep</code> やパイプで出力を絞り込めるため、CLI の方が中間結果をコンテキストに載せずに済む。Google が REST API への直接アクセスを 2027 年 2 月 1 日から技術的に締め出すのは、どちらの入口を通っても同じ管理ポリシーがかかる状態を作るためと読める（この解釈は推測で、Google は理由を「組織が管理を保てるようにする」としか書いていない）。mcpfs は OpenAI 自身が「本番向けではない開発者デモ」としているが、MCP の認証と配布の仕組みを残したまま、シェルを持つエージェントには CLI の形で渡せることを示している。</p>
     <div class="example">
-      <div class="product">Arize（AQL フィルタ評価器）</div>
-      <div class="approach">本番の評価器を複製して報酬と評価に使い、100 ターンのブラインド人手ラベルと突き合わせた</div>
-      <div class="detail">人のラベルでの正答率は、本番ループ 50%、Claude Haiku 45%、Sonnet 5 77%、Qwen3.5-9B SFT 76%、SFT + GRPO 79%、Qwen3.6-35B SFT 84%。判定モデルの点数と人の点数で GRPO の評価が逆になったことは、最終的な判断を人が行う理由として書かれている</div>
-      <a href="https://arize.com/blog/post-training-on-your-own-traces/">📄 一次ソース</a>
+      <div class="product">Google Workspace（MCP サーバー + Workspace CLI）</div>
+      <div class="approach">クラウドのエージェントには MCP サーバー、端末やサンドボックスのエージェントには CLI を用意し、OAuth のエージェント識別と管理者ポリシーを両方に共通でかける</div>
+      <div class="detail">下書き作成のような日常的な操作は確認なしで通し、外部ファイルの読み込みやデータ共有のような操作には、管理者が利用者の確認を必須にできる。Standard 枠は無料で、アクティブな開発者の 99% 超がこの枠に収まる。2027 年 4 月 1 日からは Scaled 枠の無料枠超過分が課金される</div>
+      <a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">LangChain（Chat LangChain の検証器とオンライン評価）</div>
-      <div class="approach">誤答に負の点を付けた検証器で保留ベンチマークを作り、デプロイ後はトラフィックを 3 モデルに均等に振ってオンラインで比べた</div>
-      <div class="detail">オンライン評価では、根拠に基づく回答の評価で後学習版が毎日首位になり、追加質問の発生率は 36%（Gemini は 41%）だった。一方、30 秒を超える実行が初期に 18.7% あったことはオンラインで初めて分かった。簡潔に答える指示を足して 6 日間で 5.9% まで下げており、オフライン評価だけでは見落としていた</div>
-      <a href="https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces">📄 一次ソース</a>
+      <div class="product">OpenAI mcpfs</div>
+      <div class="approach">MCP サーバーを FUSE や virtio-fs で読み取り専用ファイルシステムとしてマウントし、ツールをシェルスクリプトとして実行させる</div>
+      <div class="detail">引数は名前付きオプション、JSON 引数、標準入力の JSON のいずれでも渡せ、失敗すると非ゼロで終了する。search コマンドは MCP にリクエストを送らず、ローカルでカタログを検索する。README は、VM 内でマウントしたツールを実行できるプロセスはすべてバックエンドの MCP 資格情報で動けてしまうと警告している</div>
+      <a href="https://github.com/openai/mcpfs">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 後学習に手を出す前に、本番の評価器を人の小さなラベル集合と突き合わせ、一致率を数字で持っておく。誤答に負の点を付けるかどうか、保留セットに伸びしろがあるかどうかで、学習の結果は変わる。オフラインの勝ちはデプロイ後に遅延と満足度で確かめ直す前提で計画する。</div>
+    <div class="takeaway"><strong>示唆:</strong> ツールの提供方法は、エージェントがシェルを持つかどうかで決める。シェルのないクラウドのエージェントには MCP、サンドボックスで動くエージェントには CLI を用意する。そのうえで、認証、権限、確認ルール、監査ログは入口ごとに作らず、1 か所にまとめる。入口を 2 つにする場合、ポリシーが別々になる状態がいちばん危うい。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: 観測基盤をそのまま学習パイプラインにする</div>
+  <div class="section-title">📐 パターン 3: どちらが軽いかは自分のタスクで測る</div>
   <div class="theme-section">
-    <p>両社の事例がそれほど手間なく回った理由として、各スパンに入力メッセージ、ツール、出力、トークン数、コストがそろって記録されていた点がある。Arize はスパンから学習例を直接組み立て、会話単位で 15% を保留した。ターン単位で分けると同じ会話の続きが学習側に漏れるためだ。この流れは <code>ax post-train</code> というコマンド群として製品化されている。<code>export</code>、<code>build</code>、<code>plan</code>、<code>dataset</code>、<code>train</code>、<code>deploy</code>、<code>eval</code> が並び、<code>plan</code> は通信せずに行数・トークン数・費用を見積もる。課金が発生する学習とデプロイには <code>--confirm</code> が必要だ。LangSmith 側には OSS の CLI <code>smithtune</code> があり、トレースのうち成功した実行を SFT データセットに変換し、Baseten Loops で学習する。LangSmith で評価したチェックポイントを <code>smithtune deploy</code> で専用推論にデプロイする。</p><p>この形に寄ってきた理由は、学習そのものの費用が下がり、データと採点器のほうが手間になったからだ。Arize の学習費用は失敗した実行を含めても 100 ドル弱で、Qwen3.6-35B の追加学習は約 25 分、約 31 ドルだった。データと採点器は、すでに観測ツールのトレース、評価器、アノテーションキュー、実験比較の機能として持っている。そのため、学習と配備を同じツールにつなげば、本番、データ、学習、評価、本番の循環が一つの道具の中で閉じる。LangChain も本番トレースとオンライン評価の結果を学習データに戻し続けていると書いている。ただし Arize 自身が書いているとおり、9B モデルが最上位モデルに並んだのはこのタスクに限った話で、全般に並んだわけではない。</p>
+    <p>「CLI の方がトークンが少ない」は条件付きで成り立つ。TimeTree は、バグを仕込んだ版と正常な版のカレンダーアプリで、ブラウザ操作ツール 5 種に 5 シナリオを 3 回ずつ実行させ、計 150 回を測った。検出の成否では差がつかず、すべてのツールが 15 回ともバグを見つけ、正常な版を誤って不合格にすることもなかった。実行時の中央値では、Playwright CLI が 19.6 万トークン・36.3 秒、Playwright MCP が 22.1 万トークン・31.7 秒で、CLI はトークンが約 11% 少ない一方、MCP の方が速く操作回数も少なかった。ブラウザを使わないときの常駐コストは、ツール検索を有効にしていれば 1 呼び出しあたり MCP 約 1,000 トークン、CLI 約 30 トークン、無効にすると MCP が 7,000 トークン近くまで増える。</p><p>DuckDB の計測も同じ傾向を示している。出力トークンは 59% 減ったが、それは総入力の約 0.5% にすぎず、総コストと実行時間はほとんど変わらなかった。ターン数はむしろ 224 から 237 に増えている。OpenRouter の年次レポートでは、エージェントのリクエストの入力が全体の 99% を占め、平均 8.6 万トークンだった。大半はキャッシュされた会話履歴なので、1 回のツール出力を削っても総量はあまり動かない。効果が大きいのは、ツール定義の常駐コストと、切り詰めの見落としなどの誤読を減らす部分だ。MCP と CLI のどちらを選ぶかより、自分のタスクで成功率、時間、操作回数、常駐コストを分けて測る方が判断材料になる。</p>
     <div class="example">
-      <div class="product">Arize AX（ax post-train CLI）</div>
-      <div class="approach">トレースの書き出しから学習・デプロイ・評価までを一連のコマンドにし、費用が発生する工程には明示的な確認を要求</div>
-      <div class="detail">学習の実行先は Baseten（Loops）と Fireworks。採点器にはユーザー自身が Arize 上に置いた評価器を使い、post-train.json のマニフェストで ID を追跡して途中から再開できる。CLI での RL 対応は今後の予定とされている</div>
-      <a href="https://arize.com/blog/post-training-on-your-own-traces/">📄 一次ソース</a>
+      <div class="product">TimeTree（ブラウザ操作ツール 5 種の実測）</div>
+      <div class="approach">Playwright MCP / CLI、Claude in Chrome、Chrome DevTools MCP、agent-browser を、同じシナリオで成功率、トークン、時間、コスト、操作回数に分けて比べた</div>
+      <div class="detail">総合では Playwright MCP が最上位、Playwright CLI が 2 位だった。筆者は 1 つだけ入れるならコストの低い CLI を勧めつつ、目的によって順位は変わると断っている。初版はすべての MCP ツール定義を先に読み込む条件で測っており、読者の指摘を受けて Claude Code の既定（ツール検索あり）で測り直した。条件の違いで結論が動くことを示す例でもある</div>
+      <a href="https://zenn.dev/timetree/articles/892c21792a1467">📄 一次ソース</a>
     </div>
-    <div class="example">
-      <div class="product">LangSmith Fine-Tuning（smithtune + Baseten Loops）</div>
-      <div class="approach">LangSmith のトレースから成功した実行を SFT データに変換し、ユーザー自身の Baseten ワークスペースで学習・デプロイ</div>
-      <div class="detail">LangChain の応用研究チームが LangSmith Engine の背後のモデルを Loops で学習している仕組みを、OSS の CLI として外部に出したもの。チェックポイントは Baseten 上に保存され、重みをダウンロードせずにデプロイできる。学習と推論の費用はユーザーの Baseten アカウントに請求される</div>
-      <a href="https://www.baseten.co/blog/fine-tune-on-your-langsmith-traces-with-baseten-loops/">📄 一次ソース</a>
-    </div>
-    <div class="takeaway"><strong>示唆:</strong> 後学習の準備は、学習基盤を選ぶことより先に、トレースに入力全文・ツール定義・出力・コストが欠けずに残っているかを確かめることだ。それがそろっていれば、保留データを会話単位で切り、既存の評価器で採点するまでは手元の観測ツールで済む。置き換え候補は、呼び出し回数が多く、正解を機械で判定できる狭いタスクから選ぶ。</div>
+    <div class="takeaway"><strong>示唆:</strong> MCP から CLI に移る、あるいはその逆を検討するときは、トークン数だけで決めない。成功率、所要時間、操作回数、ツール定義の常駐コストを、ツール検索の有無もそろえたうえで自分のタスクで 2〜3 回ずつ測る。差が小さければ、権限管理と監査を一元化しやすい方を選ぶ。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    両社の報告は小型モデルの安さが見出しになっているが、本文の大半は、記録された手順を教師にしてよいかを疑う作業と、採点器を人のラベルで確かめる作業に割かれている。トレースが学習に使えるかどうかは、溜めた量よりも、何を正解とみなすかが決まっているかで決まる。
+    MCP と CLI のどちらを選ぶかという議論は、この数週間でほぼ意味を失った。各社が実際に手を入れたのは、エージェントが読み違えない出力の作り方と、どの入口を通っても同じ管理ポリシーがかかる仕組みの 2 つだ。ツールの形式は、エージェントがどこで動き、何を読み違えやすいかから決める。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine">LangSmith Engine に Goals — 自然言語で書いた目標を指標にして本番トレースを調べ続ける</a><span class="quick-summary">LangChain は 12 月 3 日、自然言語で書いた目標から追跡する指標を決め、指標がトレースに無ければ結果をフィードバックとして記録する PR まで開く Engine Goals を公開した。後学習の前提になる「何を正解とみなすか」を、トレースの側に用意していく機能と言える。</span></div>
-  <div class="quick-link"><a href="https://arize.com/blog/eval-driven-ci-cd/">Arize「eval-driven CI/CD」— 4 種類の CI 設計を 144 本の実 PR で比較</a><span class="quick-summary">決定論ルール、読み取り専用のレビューエージェント、差分全体を 1 回で判定する judge、ルールと決定モデルを組み合わせた hybrid を 144 本の実 PR で比べ、hybrid が正答率 75%・PR あたり 0.031 ドルで最も良かった。評価セットで設計を検証してから選ぶ手順は、今号の後学習の事例と同じだ。</span></div>
-  <div class="quick-link"><a href="https://arxiv.org/abs/2605.03195">Terminus-4B — 4B モデルを端末操作専用のサブエージェントに後学習</a><span class="quick-summary">Qwen3 4B を LLM 判定を報酬にした SFT + RL で調整して端末実行のサブエージェントに据え、SWE-Bench Pro などの成績を落とさずにメインエージェントのトークン消費を最大約 30% 減らしたと報告した論文。全体ではなく狭い役割だけを小型モデルに任せる点で、今号の事例と同じ切り出し方だ。</span></div>
+  <div class="quick-link"><a href="https://openrouter.ai/state-of-ai/2026">OpenRouter「State of AI 2026」、エージェントが全トークンの 79% を消費</a><span class="quick-summary">エージェント用 API キーのリクエストは 80% がツールを使い、入力が全体の 99% を占め、キャッシュ読み出しの比率は 91% に達した。ツール出力を削っても総コストは大きく動かないという今号の計測結果を、市場全体のデータで裏付けている。</span></div>
+  <div class="quick-link"><a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（Finatext）</a><span class="quick-summary">ハーネスは汎用部分とリポジトリ固有部分に分け、モデルが改善するほど小さくし、過去のセッションを分析して効いていない仕組みを削るべきだと論じている。ツールの入口も、実測で効果を確かめてから残すという今号の結論と同じ姿勢だ。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-08</span><div class="body"><a href="ai-trends/2026-12-08.html">自社エージェントのトレースで小型オープンモデルを鍛える — 学習させるのは手順ではなく最終出力、採点器は人と突き合わせてから使う、観測基盤をそのまま学習パイプラインにする</a><span class="sub">学習させる対象は「エージェントが辿った手順」より「最終出力」の方が効いた。LangChain では教師モデルの軌跡で SFT するとツール呼び出しが 1 問あたり 5 回から 14.5 回に増え、最終回答だけを比べる DPO を本番に採用した。Arize も途中の検証・修正ステップを教師データから外し、1 回で答えさせる形にした</span></div></div>
   <div class="archive-item"><span class="week">2026-12-05</span><div class="body"><a href="ai-trends/2026-12-05.html">コーディングエージェントの効果測定は「受け入れた行数」から「マージされた成果への帰属」へ — 単位は PR にする、帰属は書いた時点で記録する、マージの後まで追う</a><span class="sub">数える単位が「受け入れた提案」から「マージされた PR」に移った。GitHub は 12 月 4 日から、cloud agent が作った PR を起動したユーザーに帰属させてユーザー別に返す。Claude Code は少なくとも 1 行を Claude Code で書いたマージ済み PR を数え、全体に占める割合を出す</span></div></div>
   <div class="archive-item"><span class="week">2026-12-03</span><div class="body"><a href="ai-trends/2026-12-03.html">AI を「自社の境界の中」で動かす設計が具体化した — 推論は自社の建物へ、エージェントの手は自社アカウントへ、監視の記録は自社バケットへ</a><span class="sub">推論そのものを顧客の建物に置く選択肢が、フロンティアモデルにも広がった。AWS AI Factories では Claude の推論が顧客のデータセンター内のアクセラレーターで処理され、AWS が施設内で設備を運用する。呼び出し方は Bedrock の API のままだ</span></div></div>
   <div class="archive-item"><span class="week">2026-12-01</span><div class="body"><a href="ai-trends/2026-12-01.html">エージェントのセッションは「画面の中」から「ホストの中」へ — 持ち主をクライアントから切り離す、状態はサーバーが決めて再生で追いつく、ツールと承認がどの画面に属するかを決める</a><span class="sub">セッションの持ち主をエディタのウィンドウから外し、専用のホストプロセスに移す。VS Code はセッションを Agent Host に持たせ、ウィンドウを閉じても作業が続くようにした。Claude Code の Remote Control は実行をローカルに残したまま、送信方向の HTTPS だけでスマートフォンやブラウザとつなぐ</span></div></div>
@@ -232,7 +226,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-08.json">data/ai-trends/2026-12-08.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-10.json">data/ai-trends/2026-12-10.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
