@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-10</title>
+  <meta name="description" content="NSA の暗号指針への警鐘 / Cisco メールゲートウェイ RCE が悪用中 / FortiManager 認証バイパス CVSS 9.6">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-10">
+  <meta property="og:description" content="NSA の暗号指針への警鐘 / Cisco メールゲートウェイ RCE が悪用中 / FortiManager 認証バイパス CVSS 9.6">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-10.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-10 (Thu)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 18 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 14 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">9.6</span>
+        <span class="number-label">FortiManager 認証バイパスの CVSS</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">76%</span>
+        <span class="number-label">Next.js 16.5 Turbopack コールドコンパイル高速化</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">2.8x</span>
+        <span class="number-label">Theta 潜在空間最適化のステップ数削減</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+<div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://soghoian.net/blog/internet-needs-new-locks/">DEEP DIVE: インターネットは新しい錠を必要とする。ただし選ぶのは NSA ではない</a></h3>
+  </div>
+  <div class="summary">12 月 2 日、NSA は AI 企業から既存暗号の弱点について説明を受けたとして、ポスト量子暗号への即時移行を促した。5 日には OpenAI と Anthropic が、自社の研究者が弱点を見つけたと認めた。どのアルゴリズムが危ないかは公表されていない。手がかりは NSA の承認リストにある。リストは 384 ビット以上の楕円曲線しか含まず、暗号研究者の間では 256 ビット曲線の弱体化を示す兆候と読まれている。Mozilla は最も普及した 256 ビット曲線を弱いと名指しし、Google は Chrome がこの曲線の証明書を 2027 年 3 月 15 日に信頼しなくなると発表した。筆者の Soghoian 氏は、NSA が Dual_EC_DRBG で標準に弱点を仕込んだ前歴を挙げ、NSA 推奨をそのまま採用するな、と主張する。鍵交換では NSA 推奨の ML-KEM ではなく FrodoKEM、署名では ML-DSA ではなく SLH-DSA を勧める。ML-KEM と ML-DSA は同じ構造化格子の数学に依存し、攻撃が改善されたとき両方が同時に破られる。FrodoKEM は鍵が約 14 倍大きく遅いが、構造を持たない。SLH-DSA はハッシュ関数だけに依存する。NSA が許す LMS/XMSS は内部カウンタの再利用で署名偽造が可能になり、バックアップ復元やサーバー複製で事故が起きやすい。</div>
+  <div class="editorial">🧠 どのアルゴリズムが破れたかは未公表で、「256 ビット曲線が弱い」は NSA のリストと Mozilla・Google の動きからの推測にとどまる。Dual_EC の前例は NSA を疑う根拠として強い。ただし ML-KEM を避ける理由は、筆者自身が認めるとおり「いま破れる」ではなく「攻撃は時間とともに改善する」という将来への保険だ。暗号の移行コストは大きく、FrodoKEM はどの主要ブラウザにも未実装である。実務では、まず 256 ビット曲線の棚卸しを進めるのが現実的だろう。</div>
+  <div class="key-points">
+    <ul>
+      <li>NSA 承認リストは 384 ビット以上の楕円曲線のみ。Chrome は 256 ビット曲線の証明書を 2027-03-15 に不信任へ</li>
+      <li>FrodoKEM は ML-KEM より鍵が約 14 倍大きいが、構造化格子に依存しないため同系統の攻撃が及ばない</li>
+      <li>SLH-DSA は署名が大きく遅い代わりにハッシュ関数のみに依存。ソフトウェア更新用途では遅さが問題になりにくい</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 長期保存する秘密の暗号化や署名基盤を設計中なら、ML-KEM/ML-DSA 一択にせず、鍵サイズの増加を許容して FrodoKEM / SLH-DSA を併用候補に入れる価値がある。</div>
+  <div class="meta">
+    <span>soghoian.net</span>
+    <span class="engagement">▲ 1043</span>
+    <span>⏱ 12 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW">Cisco Secure Email Gateway にゼロデイ RCE、悪用が確認済み</a></h3>
+  </div>
+  <div class="summary">Cisco Secure Email Gateway のアンチスパムエンジンが、メールヘッダーの解析時にコードを実行してしまう欠陥（CVE-2026-131530）が見つかった。認証なしの攻撃者が細工した SMTP ヘッダー入りメールを送るだけで root 権限のコマンド実行に至る。Cisco は 12 月に実際の悪用を把握している。回避策はなく、修正はエンジンの更新で配布される。</div>
+  <div class="key-points">
+    <ul>
+      <li>CVSS 基本スコアは 6.5 だが Cisco は影響度を Critical と評価（root 権限へ連鎖するため）。アンチスパムエンジン 3.13.3-118 未満が対象</li>
+      <li>修正は 3.13.3-118 以降へのエンジン更新のみ。再起動不要で、CLI の antispamupdate ironport force で強制適用できる</li>
+      <li>root を奪われるとログが消される恐れがあるため、system_logs の確認に加えて外部ネットワーク・FW のログも突き合わせる</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 物理・仮想の Secure Email Gateway を運用しているなら、antispamstatus でエンジン版数を確認して即時更新する。侵害の有無はログの外部突合で確かめる。</div>
+  <div class="meta">
+    <span>Cisco Security Advisory</span>
+    <span class="engagement">▲ 172</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.fortiguard.com/psirt/FG-IR-26-290">FortiManager / FortiAnalyzer の認証バイパス（CVSS 9.6）が実環境で悪用中</a></h3>
+  </div>
+  <div class="summary">FortiManager と FortiAnalyzer の管理インターフェースに、認証なしでコードやコマンドを実行できる欠陥（CVE-2026-147577）が見つかった。細工した HTTP/HTTPS リクエストで認証を回避する。Fortinet は FortiManager での実環境悪用を確認している。仮想パッチは提供されていない。</div>
+  <div class="key-points">
+    <ul>
+      <li>影響は 8.0.1〜8.0.2 と 7.6.8。修正は 8.0.3 と 7.6.9 以降。7.4 と 7.2 系は対象外</li>
+      <li>侵害の痕跡として /tmp/a_auth_keys.bak の追加と 4 つの IP アドレスを公開。diagnose system filesystem list tmp で確認できる</li>
+      <li>暫定策は local-in ポリシーや trusted hosts で管理アクセスを信頼 IP に限定、または HTTP/HTTPS インターフェースの無効化</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 該当バージョンを使っているなら、更新までの間に管理画面をインターネットから遮断し、/tmp のファイルを確認する。</div>
+  <div class="meta">
+    <span>FortiGuard PSIRT</span>
+    <span class="engagement">▲ 161</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+<div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html">Next.js 16.5、実験的に Go で API ルートを書ける</a></h3>
+  </div>
+  <div class="summary">Next.js 16.5 では、実験フラグを有効にすると App Router の API エンドポイントを route.ts の代わりに route.go で書ける。Go はコンパイル言語として最初の対応だ。Vercel は将来、next start 相当も Go で実装し、Node.js を経由せずリクエストを処理する構想を示している。</div>
+  <div class="key-points">
+    <ul>
+      <li>Turbopack のコールドコンパイルが 76% 高速化、メモリ使用量が 38% 減</li>
+      <li>200 リクエストの計測で、route.go の CPU 時間は route.ts の約 5 分の 1（Vercel の報告値）</li>
+      <li>デプロイ間でキャッシュが無効化されていたが、依存関係と環境変数が同じなら前回のキャッシュを再利用</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://weightspacelabs.ai/theta/">Theta: テキストでなくニューラルネットの重みで学習した 3B 基盤モデル</a></h3>
+  </div>
+  <div class="summary">Weight Space Labs が公開した Theta は、重みそのものを学習データにした変分オートエンコーダー。256 重みを 1 トークンとして 128 次元の潜在空間へ圧縮し、動く重みへ復元する。Hugging Face の 320 万超のモデルから 50,000 個を選び、約 1,700 億トークンで学習した。</div>
+  <div class="key-points">
+    <ul>
+      <li>小型 CIFAR-10 CNN で、潜在空間の Adam が 66% 到達までの中央値 2,822 ステップ。重み空間の 7,934 ステップの 2.8 倍速（著者の実験）</li>
+      <li>ResNet-50 は再構成で ImageNet top-1 が 76.3% から 60.4% に低下し、潜在空間で 10 ステップ精錬すると 67.4% に回復</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Weight Space Labs</span>
+    <span class="engagement">▲ 543</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://neovim.io/news/release-0.13/">Neovim 0.13: マルチカーソル、Remote-SSH、vim.async</a></h3>
+  </div>
+  <div class="summary">Neovim 0.13 は 0.12 から約半分の期間で出た。マルチカーソルは Q または Ctrl-クリックでカーソルを置き、通常・ビジュアル・挿入モードで編集して CTRL-L で確定する。:connect が実行中の Nvim とリモートホストを自動検出し、:detach! で UI を閉じても Nvim を残して再接続できる。</div>
+  <div class="key-points">
+    <ul>
+      <li>vim.async はコルーチンベースの構造化並行処理で、vim.system() や vim.net.request() と組み合わせ、キャンセルも組み込み</li>
+      <li>netrw を新しい dir.lua に置き換え、cmdwin もバッファ+ウィンドウとして再設計。依存する設定は :help news-0.13 で要確認</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>neovim.io</span>
+    <span class="engagement">▲ 49</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="jp-community">
+<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/luup_developers/articles/server-kuri-tsgo-20261209">TypeScript 7（tsgo）を約半年運用して分かったこと</a></h3>
+  </div>
+  <div class="summary">Luup のチームが TypeScript 7.0（tsgo）を 7 月から実運用した記録。日次ビルドが 70.1 秒から 7.1.1-rc で 5.6 秒、型チェックが 108.7 秒から 6.1 秒に縮んだ。PR チェックは 37 分から約 10 分になった。</div>
+  <div class="key-points">
+    <ul>
+      <li>7.0.2 は target が es2017 のとき、アロー関数内の式前コメントが return の後ろに出力され、自動セミコロン挿入で filter が常に空配列に。7.1 で修正済みで、ES2021 以上の指定でも回避できる</li>
+      <li>CI で PR テストの約 20% が型チェック中に強制終了。--checkers 1 でメモリが約 30% 減ったが根本原因は未確認</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://zenn.dev/progate/articles/progate-browser-os-overview">Progate の演習環境はブラウザー内の自作 OS で動いている</a></h3>
+  </div>
+  <div class="summary">Progate の演習環境 BrowserOS は、TypeScript 製カーネルをメインスレッドで動かし、プロセスごとに Web Worker を割り当て、プログラムを wasm にコンパイルして実行する。従来はサーバー側 VM をブラウザーのターミナルから操作しており、学習者数に比例して VM コストが増え、起動も遅かった。</div>
+  <div class="key-points">
+    <ul>
+      <li>Linux の syscall 番号を wasm の import として公開し、musl libc を無改造で使用。差異はカーネル側で吸収</li>
+      <li>x86-64 エミュレーター blink を wasm 化して統合し、Debian の amd64 パッケージを apt で実行。自己計測で Node ループが約 14 倍、Python ループが約 7 倍速い</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span>⏱ 10 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/aisdlc2026.html">Gartner が予測する 2026 年以降のソフトウェアエンジニアリング 6 トレンド</a></h3>
+  </div>
+  <div class="summary">Gartner のアナリストは、AI が SDLC を再構築していると述べる。トレンドは AI ネイティブ開発基盤、ハーネスエンジニアリング、エージェントサンドボックス、ローカル AI、評価駆動開発、FDE の 6 つ。主要モデル間の性能差が縮むため、コード品質ではモデル選択よりハーネスの設計が効くと見ている。</div>
+  <div class="key-points">
+    <ul>
+      <li>2030 年までに企業の 70% がサンドボックス化した AI エージェント開発を採用と予測</li>
+      <li>2028 年までに、評価駆動開発を採るチームが 70%、規制産業の 60% が AI ワークロードをローカルへ移行と予測</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span class="engagement">🔖 162</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="code-tools">
+<div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://zed.dev/blog/gpui-own-repository">Zed の Rust UI フレームワーク GPUI が独立リポジトリに</a></h3>
+  </div>
+  <div class="summary">GPUI が Zed 本体のリポジトリから分離し、crates.io に新リリースと gpui.rs のドキュメントサイトが整った。ライセンスは Apache 2.0。Zed と後継の Delta も新リポジトリから GPUI を取り込む。Delta 向けに WebAssembly へのコンパイルも実現した。</div>
+  <div class="key-points">
+    <ul>
+      <li>リポジトリに AGENTS.md とコーディングエージェント向けスキルを同梱</li>
+      <li>コアの新機能はまず議論から。バグ修正・ドキュメント・ベンチマーク付き性能改善はいつでも PR 可能</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zed Blog</span>
+    <span class="engagement">▲ 232</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://olo-desktop.com/">Olo: BeOS 風の Linux デスクトップ（Fedora 44/45、MIT）</a></h3>
+  </div>
+  <div class="summary">Olo は Wayland ウィンドウサーバーと 24 個のネイティブアプリからなるベータ版デスクトップ。GNOME と共存でき、全体を Rust で書き、描画は GPUI のフォークを使う。Claude Code や Codex をローカル・リモートで動かす Agent Armada を備える。</div>
+  <div class="key-points">
+    <ul>
+      <li>アイドル時の Agent Screen の CPU が 1.9% から 0.1%、ウェイクアップが毎秒 90 回から 8 回に減少</li>
+      <li>5K フルスクリーンの GPU メモリは非フォーカス 30 秒後に 244 MiB から 44 MiB へ</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>olo-desktop.com</span>
+    <span class="engagement">▲ 407</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-10</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="quick-links">
+<div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce">.NET Framework の欠陥で認証なしのコード実行</a>
+  <span class="quick-summary">— HN で 231 ポイント。Cloudflare Radar が報じる</span>
+  <span class="meta">Cloudflare Radar</span> <span class="engagement">▲ 231</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394">LibreOffice のダウンロードと寄付が急増</a>
+  <span class="quick-summary">— 欧州で米国製テックへの警戒が背景</span>
+  <span class="meta">The Register</span> <span class="engagement">▲ 554</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-frontend">Frontend</span>
+  <a href="https://elm-lang.org/news/proofs-for-free">Elm: Proofs for Free</a>
+  <span class="quick-summary">— Elm 公式ニュース。Lobsters でスコア 67</span>
+  <span class="meta">elm-lang.org</span> <span class="engagement">▲ 209</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://github.com/facebookresearch/universal-brain">Meta の Universal Brain Model</a>
+  <span class="quick-summary">— 5 種類の脳計測デバイスを 1 つのエンコーダーで扱い、11.3 万時間分を学習</span>
+  <span class="meta">GitHub</span> <span class="engagement">▲ 209</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.publickey1.jp/blog/26/awspostgresql.html">AWS が PostgreSQL のデータベースブランチをプレビュー公開</a>
+  <span class="quick-summary">— 元 DB のコピーを簡単に作成できる</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://www.publickey1.jp/blog/26/rexmacwindows.html">ミッチェル・ハシモト氏主導のターミナルマルチプレクサ「Rex」Mac 版が正式リリース</a>
+  <span class="quick-summary">— Windows 版もアーリーアクセスで提供開始</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.nikkei.com/article/DGXZQOUC087LV0Y6A201C2000000/">Notion の AI チャット流出、上場企業約 20 社に影響</a>
+  <span class="quick-summary">— キリンは採用情報の漏えいを公表</span>
+  <span class="meta">日本経済新聞</span> <span class="engagement">🔖 119</span>
+</div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
