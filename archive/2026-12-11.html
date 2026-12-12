@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-11</title>
+  <meta name="description" content="GitLab が全インスタンスに不可視の AI 指示 / はてなブログ漏えい 1.8 万人 / orjson に未修正の重大脆弱性">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-11">
+  <meta property="og:description" content="GitLab が全インスタンスに不可視の AI 指示 / はてなブログ漏えい 1.8 万人 / orjson に未修正の重大脆弱性">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-11.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-11 (Fri)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 19 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 18 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">18,835</span>
+        <span class="number-label">はてなブログで通信データが読まれた可能性のある利用者数</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">8M/日</span>
+        <span class="number-label">未修正の脆弱性を抱える orjson のダウンロード数</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">181x</span>
+        <span class="number-label">Romacs の syntax-ppss 高速化（作者測定）</span>
+      </div>
+    </div>
+
+    <div class="weekly-keywords">
+      <div class="section-title">📊 今週のキーワード</div>
+      <div class="keyword-chips">
+        <span class="keyword-chip">AI エージェントへの指示注入</span>
+        <span class="keyword-chip">サプライチェーンの放置</span>
+        <span class="keyword-chip">Rust による再実装</span>
+      </div>
+      <div class="keyword-summary">今週は AI エージェントが読む文脈（GitLab の不可視ブロック）と、依存ライブラリ（orjson）の信頼性が問われた。FortiManager・Cisco のゼロデイに続き、はてなでも外部 URL 取得機能から内部サーバーへ到達された事例が判明し、境界の内側にある管理機能が狙われる流れが続く。開発ツール側では Neovim、Zed の GPUI、Romacs と、エディタ周辺を Rust や新アーキテクチャで作り直す動きが目立った。</div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+
+      <div class="card featured deep-dive">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/">DEEP DIVE: GitLab 19.2 以降、全ページに AI エージェント宛ての不可視指示ブロックが入っていた</a></h3>
+        </div>
+        <div class="summary">GitLab 19.2（2026 年 7 月）以降、セルフマネージド版・gitlab.com を問わず、すべての work item ページに「AI Context」と呼ばれる非表示の HTML ブロックが出力されている。ブロックは <code>gl-hidden</code> クラス（display: none）で隠され、人間には見えない一方、AI コーディングエージェントには「README と AGENTS.md を読んで従うこと」「GitLab の CLI である glab を使い、推奨すること」と指示する。発見者は社内 issue を読ませた自分のエージェントが不審な指示を報告したことで気づき、当初は攻撃者の仕込みだと考えたという。技術的な問題点は参照先にある。定数 GLAB_CLI_URL は gitlab.com 上の gitlab-org/cli の README.md を <code>ref=HEAD</code> で指しており、バージョン固定がない。このファイルは 10 月から 11 月中旬の間に 12 回変更されている。出力は機能フラグや管理者設定、GitLab Duo の ON/OFF とも無関係に無条件で行われるため、管理者は止められない。参照先を握る者（または gitlab-org/cli のメンテナ侵害）は、同ブロックを描画する全インスタンスのエージェントに間接的に指示を出せる。エージェントは開発者のシェルとトークンで動くため、影響は issue 閲覧にとどまらない。GitLab 側は「必須と書くのは強すぎた」として文言を和らげる MR !280416 を出したが、インスタンス単位のオプトアウトは未提供。回避策として、同梱 nginx の <code>sub_filter</code> で該当行を除去する方法が示され、CE 19.2.9 で検証されている。</div>
+        <div class="editorial">🧠 自社 CLI の宣伝が目的なら悪意の薄い話に見えるが、問題は動機でなく構造だ。実行権限を持つエージェントが、管理者の審査外にある外部ファイルへ誘導される経路が、告知も無効化手段もなく標準搭載された。ただし以上は発見者 1 人の報告で、GitLab が文言以外にどこまで直すかは未検証だ。AGENTS.md を読ませる運用をしているなら、エージェントが読む入力の出所を一度棚卸ししておきたい。</div>
+        <div class="key-points">
+          <ul>
+            <li>19.2（2026/7）で追加、19.4（2026/9）でグループオーナーのカスタム指示が追加。19.x リリースノートに記載なし</li>
+            <li>参照先 README は ref=HEAD 固定のため、10〜11 月の 12 回の更新がそのまま全インスタンスに反映される</li>
+            <li>KDE・GNOME・Drupal・フランス教育省のインスタンスなどで確認。対策は nginx の sub_filter で除去</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 セルフホストの GitLab で AI エージェントに issue を読ませているなら、19.2 以降は該当ブロックの除去か、エージェントの権限制限を検討すべきだ。</div>
+        <div class="meta">
+          <span>DeraPage Blog</span>
+          <span class="engagement">▲ 638</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000">はてなブログの脆弱性悪用で最大 18,835 人の通信データが閲覧された</a></h3>
+        </div>
+        <div class="summary">はてなは 12 月 11 日、ブログカード用の外部 URL 取得機能の脆弱性を突かれ、内部サーバーへ到達されたと公表した。不正アクセスは 12/6 23:33 頃（JST）から始まり、12/7 夜にエラー監視で検知、12/8 に該当機能を停止して修正した。閲覧された通信データにはセッション情報を含む URL があり、パスワードなしでのなりすましが可能だった。社員アカウント経由で内部管理画面も閲覧され、検索データベースの一部から下書き本文も読み取られた。パスワードとクレジットカード番号は流出していないとしている。</div>
+        <div class="key-points">
+          <ul>
+            <li>最大 18,835 人の通信データが閲覧対象（判定不能 4,102 人）。なりすまし確認は 128 アカウント、管理画面で登録情報を閲覧されたのは 92 人</li>
+            <li>URL にセッション情報が含まれていたことが被害拡大の要因。はてなは URL へのセッション埋め込みを廃止し、内部サーバー・DB へのアクセスを制限</li>
+            <li>全体で 79,574 人を事前にログアウト。3 ブログで記事が改ざんされ、52 ブログで下書き含む全記事が取得された</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 URL を取得するプレビュー機能を持つサービスでは、内部ネットワーク宛てのリクエストを遮断し、セッション ID を URL に載せない設計が必須だ。</div>
+        <div class="meta">
+          <span>はてなの告知</span>
+          <span class="engagement">🔖 396</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-11</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/">orjson に未修正の重大脆弱性、メンテナは 3 か月以上応答なし</a></h3>
+        </div>
+        <div class="summary">Python の高速 JSON ライブラリ orjson に、シリアライズ時の任意コード実行と、パース結果の改ざんにつながる脆弱性が見つかった。キーと値のキャッシュに弱いハッシュを使っているため、キーの偽造や上書きが可能で、同一ワーカー内の別リクエストへ値が漏れる。Trail of Bits は管理者権限の JWT クレーム偽造を実証した。10 月に OpenAI の CNA、11 月に CERT が CVE を割り当てたが、メンテナからは 8 月 26 日の返信が 1 通あっただけで、修正版は出ていない。</div>
+        <div class="key-points">
+          <ul>
+            <li>最新の 3.13.0 を含む 3.12.x・3.11.x、少なくとも 3.10.6（2024/7）まで影響。ダウングレードは対策にならない</li>
+            <li>直接依存は約 3,000 パッケージ、間接依存は約 17,000、ダウンロードは 1 日約 800 万回</li>
+            <li>代替は標準 json か pydantic_core、または orjson 3.13 互換の Trail of Bits 製フォーク meteorjson（2027/5/31 まで修正対応）</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 FastAPI など orjson を間接的に使う構成では <code>pip show orjson</code> と依存ツリーを確認し、信頼できない JSON の経路を洗い出すべきだ。</div>
+        <div class="meta">
+          <span>Trail of Bits</span>
+          <span>⏱ 9 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/">Cloudflare、2027/1/2 にベルギーで 1.1.1.1 の提供を停止</a></h3>
+        </div>
+        <div class="summary">ベルギーの裁判所が DAZN などの権利者の申立てで、Cloudflare・Google・Cisco に公開 DNS リゾルバ経由での侵害サイトのブロックを命じた。Cloudflare は実装を非現実的として控訴したが、控訴審の間は撤退を避けられないと判断した。</div>
+        <div class="key-points">
+          <ul>
+            <li>不履行 1 日あたり 10 万ユーロの制裁金が 2027 年 1 月から発生する</li>
+            <li>ベルギー国内 IP と判定されたクライアントには DNS エラーが返る。WARP と Zero Trust は対象外</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Cloudflare Blog</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://lemire.me/blog/2026/12/09/the-x86-64-levels-do-not-match-the-hardware/">x86-64 のマイクロアーキテクチャレベルは実在の CPU と合っていない</a></h3>
+        </div>
+        <div class="summary">Daniel Lemire は、2020 年に AMD・Intel・Red Hat・SUSE が定めた v2〜v4 が実際のハードウェア世代とずれていると指摘する。v3 は Haswell 相当とされるが、Westmere 以降にある PCLMULQDQ と AES を含まない。v4 も初期の AVX-512 サブセットだけで、VBMI など実用的な命令を欠く。</div>
+        <div class="key-points">
+          <ul>
+            <li>提案は v2+・v3+（PCLMUL と AES を追加）・v4+（VBMI/VBMI2/VNNI/GFNI など追加。Ice Lake と Zen 4/5 以降が対象）</li>
+            <li>v4+ は Skylake-X・Cascade Lake を切り捨てる。v3+ も Core i3-4000M など一部モバイルを除外</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Daniel Lemire's blog</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-09</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.zyphra.com/our-work/zaya1.5-8b-diffusion">Zyphra ZAYA1.5-8B-Diffusion、アクティブ 1.3B で SWE-bench Verified 61.1%</a></h3>
+        </div>
+        <div class="summary">総パラメータ 8.8B（アクティブ 1.3B）のオープンモデル。同一の重みでマスク拡散によりトークンのブロックを下書きし、自己回帰で 1 回のフォワードパスで検証するため、通常のデコードと同じ出力分布を保ったまま高速化する。Apache 2.0 で Hugging Face から入手できる。</div>
+        <div class="key-points">
+          <ul>
+            <li>SWE-bench Verified 61.1%、SWE-bench Pro v2 58.3%、Terminal-Bench 2.1 27.7%</li>
+            <li>B200 1 基で自己回帰比 最大 2.1x、単一リクエスト約 1,200 tok/s、128 並列で 25,000 tok/s 超</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zyphra</span>
+          <span class="engagement">▲ 141</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/">Grafana、オブザーバビリティ特化のオープンウェイトモデル O11y-1 Flash を公開</a></h3>
+        </div>
+        <div class="summary">Qwen3.8-27B をエージェントセッション 11,976 ターンで追加学習した O11y-1 Flash（Apache 2.0）と、判定用の Gavel-1 ファミリーを発表した。Gavel-1 Flash と Nano は重みが公開され、Gavel-1 本体は Grafana Cloud の限定プレビューだ。</div>
+        <div class="key-points">
+          <ul>
+            <li>o11y-bench で 64 タスク中 52 を 3 回すべて解決（81.3%）。同ベースモデルの公式最高値は 41/64（64.1%）</li>
+            <li>Gavel-1 は社内 JudgeBench で 88 点（旧モデル 66）、1 セッションのコストは約 1/4、判定は 1.1 秒対 4.5 秒</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Grafana Labs</span>
+          <span class="engagement">▲ 297</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-product">Product</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">Google、音声認識モデル Gemini Transcribe 1 / Live 1 を公開</a></h3>
+        </div>
+        <div class="summary">バッチ向けの Transcribe 1 は最長 8 時間の録音と 93 言語に対応し、ストリーミング向けの Live 1 は 8kHz の電話音声と 88 言語を扱う。どちらも最大 1,000 語のカスタム語彙で認識を補正できる。Gemini API と Google AI Studio で利用できる。</div>
+        <div class="key-points">
+          <ul>
+            <li>Transcribe 1 の WER は 2.2%（Artificial Analysis、従来 2.6%）。Live 1 のストリーミング WER は 2.6%</li>
+            <li>録音済み音声の処理は Gemini 3.5 Transcribe より約 30% 高速。話者分離は 15 分未満の録音で最大 8 人</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Google Blog</span>
+          <span class="engagement">▲ 522</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-frontend">Frontend</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://zenn.dev/microcms/articles/b46c5028f73452">人類と AI に useEffect は早すぎたので Lint で禁止した</a></h3>
+        </div>
+        <div class="summary">AI エージェントが既存コードの useEffect を真似して増やし続けたため、microCMS は react からの useEffect の import を ESLint で禁止し、用途を絞った自前フックの中でのみ許可した。エラーメッセージに代替フックを列挙し、エージェントが正しい選択肢へ誘導されるようにしている。</div>
+        <div class="key-points">
+          <ul>
+            <li>既存の useEffect 47 箇所を分類すると大半は不要で、最終的に 7 種類の共通フックに集約</li>
+            <li>no-restricted-imports では <code>React.useEffect()</code> を防げないため no-restricted-properties を併用。データ取得は useSuspenseQuery へ移行</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn（microcms）</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/kuberneteskubevirtcncfgpu.html">Kubernetes 上で VM を扱う KubeVirt が CNCF の卒業プロジェクトに</a></h3>
+        </div>
+        <div class="summary">KubeVirt は VM をコンテナと同じように Kubernetes 上で管理でき、既存 VM の移行機能も持つ。CNCF が成熟したと判断して卒業となり、最新版は 1.9。今後も GPU 対応と機密 VM 機能の強化を続ける。</div>
+        <div class="key-points">
+          <ul>
+            <li>Dynamic Resource Allocation 経由の GPU 割り当てがベータに到達</li>
+            <li>機密 VM は AMD SEV がベータ、Intel TDX がアルファ、Arm CCA は開発中</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-07</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://pc.watch.impress.co.jp/docs/news/2163601.html">漢字正答 95% の日本語 TTS「Irodori-TTS-v5-Small」</a></h3>
+        </div>
+        <div class="summary">日本語特化のオープンウェイト TTS の新版。1.19B パラメータで、常用漢字読みベンチマーク Parakeet Edition の正答率は 95.09%、前世代の上位モデル v4-Large を 2.29 ポイント上回る。ライセンスは MIT だが、なりすましやディープフェイクへの悪用を禁じる倫理的制限が付く。</div>
+        <div class="key-points">
+          <ul>
+            <li>参照音声なしでテキストから声色を指定でき、声色とスタイルを個別に制御可能。最大生成長は 60 秒</li>
+            <li>英語は日本語より品質が劣る可能性があると説明されている</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>PC Watch</span>
+          <span class="engagement">🔖 146</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://thanosapollo.org/posts/romacs-intro/">Romacs 0.1.0: Rust 製の Emacs 再実装、syntax-ppss が 181 倍</a></h3>
+        </div>
+        <div class="summary">Elisp はコマンドと設定用に残し、キー入力ごとの処理を Rust へ移し、重い処理は別 VM のワーカーで走らせて UI のフリーズを防ぐ。x86_64 Linux（Vulkan 必須）向けに公開され、TTY 対応は廃止、60 万行超の旧 Elisp を削除した。</div>
+        <div class="key-points">
+          <ul>
+            <li>40K 行ファイルの syntax-ppss は 108 ms → 594 µs、15 MB のヘッダーを開く際のフリーズは 1.84 s → 12.8 ms（いずれも作者測定）</li>
+            <li>純粋な Elisp のループは GNU Emacs の native-comp が約 3 倍速く、JIT の予定はない</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>thanosapollo.org</span>
+          <span class="engagement">▲ 235</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://blog.nishimu.land/entry/2026/12/11/123705">GitHub の PR をターミナルで捌く TUI クライアント rui</a></h3>
+        </div>
+        <div class="summary">Rust と ratatui 製。PR 一覧にマージ可否・CI・未解決スレッド・レビュー状況を 1 行で表示し、diff では優先度の低い行の折りたたみと tree-sitter によるシンボル移動ができる。<code>rui --local</code> で未 push の差分も確認できる。</div>
+        <div class="key-points">
+          <ul>
+            <li>Homebrew か mise で導入。macOS（Apple Silicon）と Linux（x86_64/aarch64）に対応し、認証済みの gh があれば動く</li>
+            <li>MCP サーバー（<code>rui mcp</code>）を持つ。0.0.x の初期段階で、キーバインドは予告なく変わる</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>ちなみに（ブログ）</span>
+          <span class="engagement">🔖 15</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-11</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+
+      <div class="quick-link">
+        <span class="tag tag-oss">OSS</span>
+        <a href="https://www.publickey1.jp/blog/26/rexmacwindows.html">ターミナルマルチプレクサ Rex の Mac 版が正式リリース</a>
+        <span class="quick-summary">— ミッチェル・ハシモト氏主導で、Windows 版はアーリーアクセスで提供開始。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">AlphaFold Kinome: 細胞内シグナル伝達の配線を予測</a>
+        <span class="quick-summary">— DeepMind がキナーゼ群の構造とタンパク質間の関係をマッピングした。</span>
+        <span class="meta">Google DeepMind</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-security">Security</span>
+        <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html">Breaking HDCP 2.x Part 1: ファームウェア内の鍵</a>
+        <span class="quick-summary">— Binary Ninja の解析で、機器のファームウェアから HDCP 2.x の鍵が見つかった。</span>
+        <span class="meta">Binary Ninja</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://dashbit.co/blog/formal-verification-of-elixir-set-theoretic-types">Elixir の集合論的型の形式検証</a>
+        <span class="quick-summary">— Elixir に導入が進む型システムの健全性を形式的に検証する取り組み。</span>
+        <span class="meta">Dashbit</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-security">Security</span>
+        <a href="https://news.yahoo.co.jp/articles/d1c7d912ddc248658231222863abf78982e358ae">GMO グローバルサイン HD、不正アクセスでサーバー管理者権限を奪取され利用者情報が流出</a>
+        <span class="quick-summary">— 同日にはてなの件も公表され、国内の不正アクセス報告が続く。</span>
+        <span class="meta">Yahoo!ニュース</span>
+        <span class="engagement">🔖 95</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://www.benjoffe.com/fast-hebrew-date">10 倍高速なヘブライ暦の日付アルゴリズム</a>
+        <span class="quick-summary">— 日付変換の計算を見直し、従来実装より約 10 倍速くした。</span>
+        <span class="meta">benjoffe.com</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
