@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="12 月 8 日、Cloudflare は 2,900 超のコマンドを API スキーマから生成した新 CLI「cf」1.0 を一般提供した。全 API コマンドが JSON を標準出力に書き、--dry-run とコマンド検索を備え、コ…">
+<meta name="description" content="12 月 6 日、LangChain の Harrison Chase は「エージェントにとってのチケット管理システムの不合理なまでの有効性」と題した記事を公開した。エージェント開発で一番難しいのはコミュニケーションで、人間同士の連絡のた…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="エージェントのツール面は「MCP か CLI か」から「置き場所で使い分ける」へ — CLI はエージェントが読む前提で出力を変える、クラウドは MCP・手元は CLI、どちらが軽いかは測ってから決める | AI プロダクト動向">
-<meta property="og:description" content="12 月 8 日、Cloudflare は 2,900 超のコマンドを API スキーマから生成した新 CLI「cf」1.0 を一般提供した。全 API コマンドが JSON を標準出力に書き、--dry-run とコマンド検索を備え、コ…">
+<meta property="og:title" content="エージェントへの仕事の渡し方は「チャット」から「チケット」へ — 担当者欄に入れても責任は人に残す、止まったらチケットで人に返す、長い作業は自分で起票して割る | AI プロダクト動向">
+<meta property="og:description" content="12 月 6 日、LangChain の Harrison Chase は「エージェントにとってのチケット管理システムの不合理なまでの有効性」と題した記事を公開した。エージェント開発で一番難しいのはコミュニケーションで、人間同士の連絡のた…">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-10 発行（読了 10 分）</p>
+  <p class="date">2026-12-12 発行（読了 9 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,86 +85,88 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AGENT-TOOL-INTERFACE</span></span>
-  <h2>エージェントのツール面は「MCP か CLI か」から「置き場所で使い分ける」へ — CLI はエージェントが読む前提で出力を変える、クラウドは MCP・手元は CLI、どちらが軽いかは測ってから決める</h2>
-  <p class="lede">12 月 8 日、Cloudflare は 2,900 超のコマンドを API スキーマから生成した新 CLI「cf」1.0 を一般提供した。全 API コマンドが JSON を標準出力に書き、--dry-run とコマンド検索を備え、コーディングエージェントからの実行も検出する。11 月 24 日には Google が Workspace の MCP サーバーと Workspace CLI を一般提供し、2027 年 2 月 1 日以降、AI エージェントが Workspace のデータに触れる経路をこの 2 つに限ると告知した。12 月上旬には OpenAI が、MCP サーバーをファイルシステムとしてマウントし、ツールをシェルコマンドとして実行させるデモ mcpfs を公開している。この 1 年ほど「MCP は重い、CLI で十分」という議論が続いてきたが、ここ数週間の動きはどちらか一方を選ぶ方向ではない。8 月 20 日号ではツール定義が増えるほど遅くなる問題を扱った。今号は、ツールの出力と置き場所をエージェントに合わせて作り直す流れを、出力形式、配置、計測の 3 点で比べる。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AGENT-TICKETING</span></span>
+  <h2>エージェントへの仕事の渡し方は「チャット」から「チケット」へ — 担当者欄に入れても責任は人に残す、止まったらチケットで人に返す、長い作業は自分で起票して割る</h2>
+  <p class="lede">12 月 6 日、LangChain の Harrison Chase は「エージェントにとってのチケット管理システムの不合理なまでの有効性」と題した記事を公開した。エージェント開発で一番難しいのはコミュニケーションで、人間同士の連絡のために作られたチケットはエージェントとの連絡にもそのまま使える、という主張だ。製品の側も同じ方向に動いている。Atlassian は 4 月から Jira の担当者欄で AI エージェントを選べるようにし（オープンベータ）、Linear はエージェントへの「委任」を担当とは別の欄として持つ。Factory はエージェントのチームを束ねる Workstreams で、オーケストレーターが作業ごとにタスクを起票し、状態を更新する。11 月 12 日号では窓口と作業者を分ける非同期化を、11 月 21 日号では目標と合格条件の渡し方を扱った。今号は、その受け渡しを記録する媒体としてチケットが選ばれ始めた流れを、人からエージェント、エージェントから人、エージェント同士の 3 方向で比べる。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>既存の CLI が「エージェントが読む」前提の出力モードを持ち始めた。DuckDB はエージェントの環境変数を検出すると表を軽量な Markdown に変え、切り詰めを明示し、エラーを JSON で返す。Cloudflare の cf は JSON を標準出力、進捗を標準エラーに分け、全 API コマンドに dry-run を付けた</li>
-    <li>MCP と CLI は置き場所で分担し始めた。Google はクラウドの Web エージェントには MCP サーバー、端末やサンドボックスのエージェントには CLI を用意し、管理者ポリシーと確認ルールは両方に同じものを適用する。OpenAI の mcpfs は、MCP を残したままツールをシェルから実行できる形に変換する</li>
-    <li>どちらが軽いかは一律には決まらない。TimeTree の 150 回の実測では、Playwright の CLI は MCP よりトークンが約 11% 少なかった一方、MCP の方が 4.6 秒速く操作回数も少なかった。DuckDB は出力トークンを 59% 減らしたが、総コストはほとんど変わらなかった</li>
+    <li>人からエージェントへの依頼は、チャット欄ではなくチケットの担当者欄から出せるようになった。Jira は担当者のドロップダウンで Rovo や GitHub Copilot のコーディングエージェントを選べ、Linear はエージェントを「委任先」として付けても担当者は人のまま残す</li>
+    <li>エージェントが人を待つ状態も、チケット上の状態として表される。Linear のエージェントセッションは awaitingInput を含む 6 状態を持ち、Factory のタスクは「Waiting on you」で人の返答や承認待ちを一覧の先頭に出す。LangChain の営業エージェントは、承認が必要な作業を担当者ごとのダッシュボードにチケットとして積む</li>
+    <li>長い作業では、エージェント自身が起票して作業を割る。Factory Workstreams ではタスクを作成・変更できるのはオーケストレーターだけで、配下のエージェントは読むだけに制限される。チケットがそのまま作業の状態と成果の記録になり、Factory はコストをチケット単位で集計する API まで用意した</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: CLI をエージェントが読む前提で作り直す</div>
+  <div class="section-title">📐 パターン 1: 担当者欄にエージェントを入れる、ただし責任は人に残す</div>
   <div class="theme-section">
-    <p>人間向けの CLI 出力は、罫線で囲んだ表、上書きされる進捗バー、色付きのエラー文、途中を省いた結果で構成されている。エージェントはパイプ経由で生のテキストを受け取り、トークン単位で課金され、画面をスクロールすることもできない。DuckDB の CLI は 10 月に「エージェントモード」を追加した。<code>AI_AGENT</code> や <code>CLAUDECODE</code>、<code>CURSOR_AGENT</code> などの環境変数があり、標準出力が端末でなく、出力形式の指定もない場合に有効になる。結果は列の型付きでパディングのない Markdown 表になり、1,000 行または 10,000 バイトを超えると先頭と末尾の 20 行だけを出し、総行数と全件の見方をフッターに書く。エラーは標準エラーに JSON で出し、100 万行以上を読む見込みのクエリは実行前に推定値を知らせる。Cloudflare の <code>cf</code> は全 API コマンドの結果を JSON で標準出力に書き、プロンプトと進捗は標準エラーに分けた。<code>cf cli search</code> で自然文からコマンドを探し、<code>cf schema</code> で API のパスとパラメータを確かめ、<code>--dry-run</code> で送信前のリクエストを確認できる。</p><p>両者が出力形式を変えた理由は、見た目の問題ではなく誤読にある。DuckDB は、切り詰めた罫線表は全件の表とほとんど同じに見えるため、モデルが「(40 shown)」のフッターを見落として部分的なデータから結論を出す、と書いている。そのため、切り詰めたことを明示し、結果全体のハッシュをフッターに付けて、全件を表示せずに結果を比べられるようにした。Cloudflare が標準出力と標準エラーを分けたのは、同じコマンドを対話、パイプライン、エージェントのどれからでも使えるようにするためだ。MCP サーバーを別に立てなくても、既存の CLI の出力規約を整えればエージェント向けのツール面になる。両社の変更はこの考え方に沿っている。</p>
+    <p>Jira と Linear は、どちらもエージェントへの依頼の入口を既存のチケット操作に重ねた。Jira では作業項目の担当者ドロップダウンから Rovo エージェントやサードパーティのエージェント（GitHub Copilot のコーディングエージェント、Figma のエージェント）を選ぶ。コメントでのメンションや、ボード上で作業項目が特定の列へ移ったときのワークフロー遷移からも起動でき、エージェントの返答は作業項目のコメントスレッドに残る。Linear は扱いを一段細かくした。課題の担当者は常に 1 人の人間で、エージェントは別欄の「委任先」として付く。ドキュメントには「担当者が作業の責任を持ち続け、エージェントはその代理として貢献する」とある。委任すると Linear が <code>AgentSession</code> を作り、課題の内容、コメント、チームのガイダンスを <code>promptContext</code> にまとめてエージェントへ webhook で渡す。</p><p>チャットではなくチケットを入口にする利点は、依頼の範囲と完了の条件が最初から書面になっていることにある。課題文、親課題、ラベル、過去のコメントがそのまま文脈になり、結果は誰が見ても同じ場所に残る。Linear が担当者と委任先を分けたのは、エージェントが失敗しても課題が宙に浮かないようにするためと読める（この解釈は推測。Linear は委任した課題が担当者の My issues に残り続けることを「可視性と制御を保つため」と説明している）。Jira もエージェントの動作を既存の権限・設定・監査証跡の内側に置き、コーディングエージェントのプルリクエストはレビューを経てから取り込む前提にしている。どちらも、エージェント用の新しい権限体系は作らず、人に対して使ってきた仕組みに載せた。</p>
     <div class="example">
-      <div class="product">DuckDB CLI（エージェントモード）</div>
-      <div class="approach">エージェントの環境変数を検出すると、Markdown 表、切り詰めの明示、JSON エラー、結果ハッシュ、実行前のコスト推定に切り替える</div>
-      <div class="detail">Claude Code に TPC-H（スケールファクター 100）の 22 問を各モードで 3 回ずつ解かせ、132 回すべて正解だった。DuckDB の出力として読んだトークンは 123.6k から 50.8k に 59% 減った。-agent / -no-agent で明示的に切り替えられ、.mode などの明示的な設定が優先される</div>
-      <a href="https://duckdb.org/2026/10/09/agent-mode">📄 一次ソース</a>
+      <div class="product">Linear（エージェントへの委任）</div>
+      <div class="approach">担当者は常に人間 1 人とし、エージェントは「委任先」として別欄に付ける。委任すると AgentSession が作られ、課題・コメント・ガイダンスが promptContext として渡される</div>
+      <div class="detail">委任した課題は担当者の My issues に残り、カスタムビューや Insights を委任先で絞り込めば、エージェントにどれだけ仕事が流れたかを測れる。エージェントは課金対象の席に数えず、管理機能にもアクセスできない。ワークスペース単位とチーム単位のガイダンスを Markdown で書け、両方ある場合はチームの指示が優先される</div>
+      <a href="https://linear.app/docs/assigning-issues">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Cloudflare cf CLI 1.0</div>
-      <div class="approach">API スキーマから 2,900 超のコマンドを生成し、JSON 出力、dry-run、コマンド検索、スキーマ参照をすべてのコマンドにそろえた</div>
-      <div class="detail">AI_AGENT などを設定するコーディングエージェントやハーネスを自動で検出する。changelog には、エージェントに cf migrate を実行させ、TODO の解消、CI の更新、cf deploy --dry-run による検証までを任せるためのプロンプト例が載っている</div>
-      <a href="https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/">📄 一次ソース</a>
+      <div class="product">Atlassian Agents in Jira（オープンベータ）</div>
+      <div class="approach">担当者ドロップダウンで Rovo エージェントや GitHub Copilot コーディングエージェントを選び、メンションやワークフロー遷移からも起動する</div>
+      <div class="detail">エージェントとのやり取りは作業項目のコメントスレッドに残り、何が提案され、何が採用され、その理由は何かがチームの記録になる。エージェントは Jira の既存の権限・設定・監査証跡の内側で動き、コーディングエージェントはレビュー用のプルリクエストを出す</div>
+      <a href="https://jirareleases.atlassian.com/announcements/put-ai-teammates-to-work-right-inside-jira">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 自社の CLI をエージェントに使わせるなら、MCP サーバーを新設する前に既存 CLI の出力規約を見直す。結果は標準出力に機械可読で出し、進捗とプロンプトは標準エラーに分ける。切り詰めたら必ずそう書き、変更系のコマンドには dry-run を付ける。エージェントの検出はあくまで既定値の切り替えにとどめ、明示的なフラグを優先させる。</div>
+    <div class="takeaway"><strong>示唆:</strong> 社内でエージェントに仕事を振る仕組みを作るなら、専用のチャット画面を作る前に、既存のチケットシステムの担当欄から依頼できるかを検討する。その際は、エージェントを担当者にするのではなく、担当者の人間を残して委任先として付ける形にすると、失敗したときに誰が拾うかが最初から決まる。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: クラウドは MCP、手元は CLI という置き場所の分担</div>
+  <div class="section-title">📐 パターン 2: 止まったエージェントは、チケットで人に返す</div>
   <div class="theme-section">
-    <p>Google は Workspace 向けに、2 つの入口を同時に一般提供した。Google がホストする MCP サーバーは、クラウドや Web 上のエージェント向けに Gmail、Drive、Docs、Sheets、Slides、Calendar、Chat、Tasks のツールを提供し、トークンを節約するために要約した結果を返す。Workspace CLI は、開発者の端末、VM、コンテナのサンドボックスで動くエージェント向けで、複数のツールをシェル上でつないで使える。管理側は 1 つにまとめた。外部のエージェントは OAuth で自らをエージェントと名乗り（OAuth クライアントの is_agentic 設定）、MCP か CLI のどちらかを通る。管理者は管理コンソールでアクセス、人の確認を挟む条件、監査ログを設定し、既存の DLP ルールもそのまま適用される。OpenAI の mcpfs は、反対側からこの分担をつなぐ試みだ。MCP サーバーを読み取り専用のファイルシステムとしてマウントし、リソースはファイル、スキルは <code>SKILL.md</code>、各ツールは <code>--help</code> 付きの実行可能スクリプトとして見せる。</p><p>この分担に落ち着きつつある理由は、エージェントの動く場所によって前提が違うことにある。クラウドのエージェントにはシェルがなく、認証と権限を提供側で一括して握れる MCP が向いている。シェルを持つエージェントは <code>grep</code> やパイプで出力を絞り込めるため、CLI の方が中間結果をコンテキストに載せずに済む。Google が REST API への直接アクセスを 2027 年 2 月 1 日から技術的に締め出すのは、どちらの入口を通っても同じ管理ポリシーがかかる状態を作るためと読める（この解釈は推測で、Google は理由を「組織が管理を保てるようにする」としか書いていない）。mcpfs は OpenAI 自身が「本番向けではない開発者デモ」としているが、MCP の認証と配布の仕組みを残したまま、シェルを持つエージェントには CLI の形で渡せることを示している。</p>
+    <p>エージェントから人への方向でも、チケットが使われ始めた。LangChain の社内営業エージェントは、見込み客の調査やアカウントの監視を常時続けるが、メールや LinkedIn メッセージの送信には人の承認が要る。承認待ちの作業は、エージェントがチケットとして起票する。記事には「各営業担当には、エージェントが自分を待って止まっているタスクを一覧できるダッシュボードがある」とある。Linear は同じ状態をプラットフォームの API に組み込んだ。エージェントセッションは <code>pending</code>、<code>active</code>、<code>error</code>、<code>awaitingInput</code>、<code>complete</code>、<code>stale</code> の 6 状態を持ち、ユーザーに見える。セッション作成の webhook を受けたエージェントが 10 秒以内に活動を返さなければ、応答なしとして扱われる。10 月 8 日の更新では、委任された課題でセッションが人の対応を待っているとき、担当者がいなくても状態バッジが出るように修正された。</p><p>チャットで承認を求める方式は、人がそのチャットを開いていなければ気づかれない。常時動くエージェントが複数になると、どこで誰が止まっているかを人が探して回ることになる。チケットにすれば、待ち状態は「誰の、どの作業か」がわかる行になり、既存の受信箱や担当者ビューで拾える。Chase はこの使い方を「非同期の human-in-the-loop を解く」と位置づけ、承認が必要な常時稼働エージェントに最も合うとしている。Linear が状態を製品側で自動管理し、応答しないセッションを <code>stale</code> として見せるのは、待ちと放置を区別するためだ。</p>
     <div class="example">
-      <div class="product">Google Workspace（MCP サーバー + Workspace CLI）</div>
-      <div class="approach">クラウドのエージェントには MCP サーバー、端末やサンドボックスのエージェントには CLI を用意し、OAuth のエージェント識別と管理者ポリシーを両方に共通でかける</div>
-      <div class="detail">下書き作成のような日常的な操作は確認なしで通し、外部ファイルの読み込みやデータ共有のような操作には、管理者が利用者の確認を必須にできる。Standard 枠は無料で、アクティブな開発者の 99% 超がこの枠に収まる。2027 年 4 月 1 日からは Scaled 枠の無料枠超過分が課金される</div>
-      <a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html">📄 一次ソース</a>
+      <div class="product">LangChain 社内 GTM エージェント</div>
+      <div class="approach">承認が必要な送信作業を、エージェントが担当営業あてのチケットとして起票し、担当者ごとのダッシュボードに積む</div>
+      <div class="detail">Chase は依頼の向き（人→エージェント、エージェント→人、エージェント→エージェント）ごとに、チケットが伝えるもの（範囲と完了条件、ブロッカーと承認、作業分解）と解く問題（評価と仕様、非同期の人の介入、長期の状態）を整理している。数値の効果は記事に示されていない</div>
+      <a href="https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">OpenAI mcpfs</div>
-      <div class="approach">MCP サーバーを FUSE や virtio-fs で読み取り専用ファイルシステムとしてマウントし、ツールをシェルスクリプトとして実行させる</div>
-      <div class="detail">引数は名前付きオプション、JSON 引数、標準入力の JSON のいずれでも渡せ、失敗すると非ゼロで終了する。search コマンドは MCP にリクエストを送らず、ローカルでカタログを検索する。README は、VM 内でマウントしたツールを実行できるプロセスはすべてバックエンドの MCP 資格情報で動けてしまうと警告している</div>
-      <a href="https://github.com/openai/mcpfs">📄 一次ソース</a>
+      <div class="product">Linear エージェントプラットフォーム（AgentSession）</div>
+      <div class="approach">セッションに awaitingInput を含む 6 状態を持たせ、最後に送られた活動から Linear が自動で状態を管理する</div>
+      <div class="detail">エージェントは webhook 受信から 5 秒以内に応答を返し、10 秒以内に活動を送らないと応答なしになる。ユーザーが既存セッションに追記すると prompted イベントが届き、エージェントは会話履歴に足して続行する。作業中のダッシュボードやプルリクエストは externalUrls でセッションに紐づける</div>
+      <a href="https://linear.app/developers/agent-interaction">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> ツールの提供方法は、エージェントがシェルを持つかどうかで決める。シェルのないクラウドのエージェントには MCP、サンドボックスで動くエージェントには CLI を用意する。そのうえで、認証、権限、確認ルール、監査ログは入口ごとに作らず、1 か所にまとめる。入口を 2 つにする場合、ポリシーが別々になる状態がいちばん危うい。</div>
+    <div class="takeaway"><strong>示唆:</strong> 常時動くエージェントに承認ステップを入れるなら、承認依頼をチャット通知ではなく、担当者と状態を持つ記録として残す。「人を待っている」と「応答がない」を別の状態として区別しておくと、止まった作業を放置と見分けて拾える。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: どちらが軽いかは自分のタスクで測る</div>
+  <div class="section-title">📐 パターン 3: 長い作業はエージェント自身が起票して割る</div>
   <div class="theme-section">
-    <p>「CLI の方がトークンが少ない」は条件付きで成り立つ。TimeTree は、バグを仕込んだ版と正常な版のカレンダーアプリで、ブラウザ操作ツール 5 種に 5 シナリオを 3 回ずつ実行させ、計 150 回を測った。検出の成否では差がつかず、すべてのツールが 15 回ともバグを見つけ、正常な版を誤って不合格にすることもなかった。実行時の中央値では、Playwright CLI が 19.6 万トークン・36.3 秒、Playwright MCP が 22.1 万トークン・31.7 秒で、CLI はトークンが約 11% 少ない一方、MCP の方が速く操作回数も少なかった。ブラウザを使わないときの常駐コストは、ツール検索を有効にしていれば 1 呼び出しあたり MCP 約 1,000 トークン、CLI 約 30 トークン、無効にすると MCP が 7,000 トークン近くまで増える。</p><p>DuckDB の計測も同じ傾向を示している。出力トークンは 59% 減ったが、それは総入力の約 0.5% にすぎず、総コストと実行時間はほとんど変わらなかった。ターン数はむしろ 224 から 237 に増えている。OpenRouter の年次レポートでは、エージェントのリクエストの入力が全体の 99% を占め、平均 8.6 万トークンだった。大半はキャッシュされた会話履歴なので、1 回のツール出力を削っても総量はあまり動かない。効果が大きいのは、ツール定義の常駐コストと、切り詰めの見落としなどの誤読を減らす部分だ。MCP と CLI のどちらを選ぶかより、自分のタスクで成功率、時間、操作回数、常駐コストを分けて測る方が判断材料になる。</p>
+    <p>Factory の Workstreams は、大きな目標を受け取ったオーケストレーターが領域ごとにエージェントを起動し、作業を振り分ける仕組みだ。オーケストレーターは自分では作業せず、成果物ごとにタスクを起票してからエージェントに渡す。タスクは <code>todo</code>、<code>in_progress</code>、<code>in_review</code>、<code>done</code>、<code>canceled</code> の状態とメモ、関連するエージェント・プルリクエスト・ファイル・元になった Linear や Jira の課題へのリンクを持ち、ワークストリームの共有フォルダにタスクごとのフォルダとして保存される。配下のエージェントはタスクを読んで一覧できるが、作成・変更・削除はオーケストレーターだけに許されている。エージェントのどれかが人の返答や承認を待つと、タスクは状態にかかわらず「Waiting on you」の欄に表示される。</p><p>書き込みを 1 か所に絞る設計は、7 月 30 日号で扱った「マルチエージェントは書き込みを一本化する」という合意と同じ考え方だ。配下のエージェントは互いの会話を見ないため、作業の全体像はタスク一覧にしか残らない。全員が自由に書き換えられると、状態の不整合がそのまま計画の破綻になる。Chase の記事は、Factory のこの使い方を「人間向けではなく主にエージェントの仕組みのためのチケット」と紹介し、長期の状態とエージェント同士の連絡を解くものと整理している。チケットが作業の単位になると、費用もその単位で数えられる。Factory の Analytics API は、Linear や Jira の課題ごとにクレジット消費を集計する <code>/tickets</code> をプライベートプレビューで提供している。</p>
     <div class="example">
-      <div class="product">TimeTree（ブラウザ操作ツール 5 種の実測）</div>
-      <div class="approach">Playwright MCP / CLI、Claude in Chrome、Chrome DevTools MCP、agent-browser を、同じシナリオで成功率、トークン、時間、コスト、操作回数に分けて比べた</div>
-      <div class="detail">総合では Playwright MCP が最上位、Playwright CLI が 2 位だった。筆者は 1 つだけ入れるならコストの低い CLI を勧めつつ、目的によって順位は変わると断っている。初版はすべての MCP ツール定義を先に読み込む条件で測っており、読者の指摘を受けて Claude Code の既定（ツール検索あり）で測り直した。条件の違いで結論が動くことを示す例でもある</div>
-      <a href="https://zenn.dev/timetree/articles/892c21792a1467">📄 一次ソース</a>
+      <div class="product">Factory Workstreams（Tasks）</div>
+      <div class="approach">オーケストレーターが成果物ごとにタスクを起票し、状態・メモ・リンクを更新する。配下のエージェントは読み取りのみ</div>
+      <div class="detail">人の対応が必要なもの（計画の承認、質問への回答、プルリクエストのレビュー）は in_review に移り、ボードの列はエージェントだけが動かすため人はドラッグで状態を変えられない。タスクの変更は、オーケストレーターへのチャットで依頼する</div>
+      <a href="https://docs.factory.com/workstreams/tasks">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> MCP から CLI に移る、あるいはその逆を検討するときは、トークン数だけで決めない。成功率、所要時間、操作回数、ツール定義の常駐コストを、ツール検索の有無もそろえたうえで自分のタスクで 2〜3 回ずつ測る。差が小さければ、権限管理と監査を一元化しやすい方を選ぶ。</div>
+    <div class="takeaway"><strong>示唆:</strong> エージェントに長い作業を分割させるなら、作業一覧の書き込み権を 1 つのオーケストレーターに絞り、他のエージェントには読み取りだけを許す。各タスクに元の課題とプルリクエストへのリンクを持たせておけば、進捗の確認と費用の集計を同じ単位で行える。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    MCP と CLI のどちらを選ぶかという議論は、この数週間でほぼ意味を失った。各社が実際に手を入れたのは、エージェントが読み違えない出力の作り方と、どの入口を通っても同じ管理ポリシーがかかる仕組みの 2 つだ。ツールの形式は、エージェントがどこで動き、何を読み違えやすいかから決める。
+    チケットはエージェントのために作られた仕組みではないが、誰が・何を・どこまでやったかを残すという役目は、相手が人でもエージェントでも変わらない。3 社に共通しているのは、エージェントのために新しい管理画面を作らず、人の仕事を回してきた記録の上にエージェントを載せた点だ。採用するときに最初に決めるべきは、モデルの選定ではなく、チケットの書き込み権と最終的な責任を誰に持たせるかだろう。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://openrouter.ai/state-of-ai/2026">OpenRouter「State of AI 2026」、エージェントが全トークンの 79% を消費</a><span class="quick-summary">エージェント用 API キーのリクエストは 80% がツールを使い、入力が全体の 99% を占め、キャッシュ読み出しの比率は 91% に達した。ツール出力を削っても総コストは大きく動かないという今号の計測結果を、市場全体のデータで裏付けている。</span></div>
-  <div class="quick-link"><a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41">コーディングエージェントのハーネスは自作せよ（Finatext）</a><span class="quick-summary">ハーネスは汎用部分とリポジトリ固有部分に分け、モデルが改善するほど小さくし、過去のセッションを分析して効いていない仕組みを削るべきだと論じている。ツールの入口も、実測で効果を確かめてから残すという今号の結論と同じ姿勢だ。</span></div>
+  <div class="quick-link"><a href="https://linear.app/changelog/2026-06-11-coding-sessions">Linear Coding sessions — 課題を担当させるとクラウドでコーディングが始まる</a><span class="quick-summary">課題を Linear に割り当てると、Claude Code か Codex を使うコーディングセッションがクラウドで始まり、課題の履歴や顧客要望を文脈にして差分を出す。新規のバグ報告を先に調べさせるトリアージ設定もあり、Linear は社内で受けたバグ報告の約 30% をほぼ最初の試行で解決していると書いている。</span></div>
+  <div class="quick-link"><a href="https://linear.app/changelog/2026-12-03-linear-documents">Linear Documents と Automations — dry run で事前確認、MCP 接続はチーム単位で制限</a><span class="quick-summary">Linear Agent や MCP 経由の自前エージェントがドキュメントを編集でき、Automations（旧 Loops）は実行前に dry run で挙動を確認できるようになった。チケットの上でエージェントを動かすときに、触れるデータをチーム単位で絞る設定が加わった。</span></div>
+  <div class="quick-link"><a href="https://docs.factory.com/api-reference/analytics">Factory Analytics API — エージェントのコストをチケット単位で集計</a><span class="quick-summary">セッション、プルリクエスト、Linear・Jira の課題、プロジェクトごとにクレジット消費を割り当てて返す API で、チケット単位の集計はプライベートプレビュー。チケットを作業の単位にすると、12 月 5 日号で扱った効果測定もその単位で行えるようになる。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-10</span><div class="body"><a href="ai-trends/2026-12-10.html">エージェントのツール面は「MCP か CLI か」から「置き場所で使い分ける」へ — CLI はエージェントが読む前提で出力を変える、クラウドは MCP・手元は CLI、どちらが軽いかは測ってから決める</a><span class="sub">既存の CLI が「エージェントが読む」前提の出力モードを持ち始めた。DuckDB はエージェントの環境変数を検出すると表を軽量な Markdown に変え、切り詰めを明示し、エラーを JSON で返す。Cloudflare の cf は JSON を標準出力、進捗を標準エラーに分け、全 API コマンドに dry-run を付けた</span></div></div>
   <div class="archive-item"><span class="week">2026-12-08</span><div class="body"><a href="ai-trends/2026-12-08.html">自社エージェントのトレースで小型オープンモデルを鍛える — 学習させるのは手順ではなく最終出力、採点器は人と突き合わせてから使う、観測基盤をそのまま学習パイプラインにする</a><span class="sub">学習させる対象は「エージェントが辿った手順」より「最終出力」の方が効いた。LangChain では教師モデルの軌跡で SFT するとツール呼び出しが 1 問あたり 5 回から 14.5 回に増え、最終回答だけを比べる DPO を本番に採用した。Arize も途中の検証・修正ステップを教師データから外し、1 回で答えさせる形にした</span></div></div>
   <div class="archive-item"><span class="week">2026-12-05</span><div class="body"><a href="ai-trends/2026-12-05.html">コーディングエージェントの効果測定は「受け入れた行数」から「マージされた成果への帰属」へ — 単位は PR にする、帰属は書いた時点で記録する、マージの後まで追う</a><span class="sub">数える単位が「受け入れた提案」から「マージされた PR」に移った。GitHub は 12 月 4 日から、cloud agent が作った PR を起動したユーザーに帰属させてユーザー別に返す。Claude Code は少なくとも 1 行を Claude Code で書いたマージ済み PR を数え、全体に占める割合を出す</span></div></div>
   <div class="archive-item"><span class="week">2026-12-03</span><div class="body"><a href="ai-trends/2026-12-03.html">AI を「自社の境界の中」で動かす設計が具体化した — 推論は自社の建物へ、エージェントの手は自社アカウントへ、監視の記録は自社バケットへ</a><span class="sub">推論そのものを顧客の建物に置く選択肢が、フロンティアモデルにも広がった。AWS AI Factories では Claude の推論が顧客のデータセンター内のアクセラレーターで処理され、AWS が施設内で設備を運用する。呼び出し方は Bedrock の API のままだ</span></div></div>
@@ -226,7 +228,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-10.json">data/ai-trends/2026-12-10.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-12.json">data/ai-trends/2026-12-12.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
