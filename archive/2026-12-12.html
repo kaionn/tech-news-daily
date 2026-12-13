@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-12</title>
+  <meta name="description" content="GPT-6.3 Astra 公開 / Claude Duet 一般提供 / 暗号研究者 161 名が AI モデルのアクセス制限緩和を要請">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-12">
+  <meta property="og:description" content="GPT-6.3 Astra 公開 / Claude Duet 一般提供 / 暗号研究者 161 名が AI モデルのアクセス制限緩和を要請">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-12.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-12 (Sat)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 18 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 16 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item"><span class="number-value">約4x</span><span class="number-label">GPT-6.3 Astra の 1 タスクコスト差（対 Fable 5.2）</span></div>
+      <div class="number-item"><span class="number-value">+55%</span><span class="number-label">Servo の Speedometer 3.1（0.6.0 比）</span></div>
+      <div class="number-item"><span class="number-value">1,024</span><span class="number-label">Turing Gaggle Cluster 2 の GPU 数</span></div>
+    </div>
+
+<div class="section" id="top-stories">
+<div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+<div class="card-header"><span class="tag tag-ai">AI</span> <span class="content-type">📦 リリース</span>
+<h3><a href="https://openai.com/index/introducing-gpt-6-3-astra/">DEEP DIVE: OpenAI が GPT-6.3 Astra を公開、価格据え置きで Claude Fable 5.2 に迫る</a></h3></div>
+<div class="summary">OpenAI は 12 月 11 日、フラッグシップモデル GPT-6.3 Astra を ChatGPT（Plus 以上）、Codex、API（gpt-6.3-astra）で提供開始した。GPT-6.2 Astra からの改良点はコーディング、ビジュアルデザイン、業務タスクに加え、音声と動きをネイティブに知覚できるようになったことだ。動画はフレームをまとめてエンコードするため、トークン数とコストを抑えられる。API 価格は入力 $8、キャッシュ入力 $0.40、出力 $40（100 万トークンあたり）で前世代から変わらない。ただし Artificial Analysis によれば、入力 272K トークン超では全リクエストが $16 / $60 になる。第三者評価では Intelligence Index が 64 で、首位の Claude Fable 5.2（65）に 1 点差まで迫った。1 タスクあたりのコストは $6.13 と Fable 5.2 の $26.54 の約 4 分の 1 で、出力トークンも約 6 分の 1 に収まる。コーディングエージェント向けの Terminal-Bench 4.1 では OpenAI 公表値で 67.3%（1 タスク $4.40）と、Fable 5.2 の 65.8%（$49.98）を上回る。新設の persistent mode は 1 問題に最大 24 時間かけ、未解決数学問題で 67.3% から 78.5% に伸ばした。一方でコストは max 設定の約 3 倍になる。</div>
+<div class="editorial">🧠 性能差が 1 点まで縮まった今、モデル選定の軸は精度よりタスク単価に移りつつある。Terminal-Bench の $4.40 対 $49.98 は、同条件のエージェント運用なら月額費用が桁で変わりうる数字だ。ただしこれは OpenAI 自身の公表値で、第三者の Coding Agent Index では Codex + Astra は 55 で、Antigravity CLI + Gemini 4 Neon（59）と Claude Code + Fable 5.2（58）の後ろにつく。また幻覚率（AA-Omniscience）は 64% と前世代より 5 ポイント悪化している。安さを理由に切り替える前に、自社タスクで検証したい。</div>
+<div class="key-points"><ul>
+<li>AA Intelligence Index 64（前世代 +2）。Fable 5.2 は 65、Gemini 4 Neon は 62</li>
+<li>1 タスクのコストは $6.13 対 Fable 5.2 の $26.54。出力トークンは約 6 分の 1</li>
+<li>persistent mode は最大 24 時間、Codex 設定と Responses API で利用可能。API 速度は +25%</li>
+</ul></div>
+<div class="why-it-matters">💡 Codex や API で Fable 系を使っているなら、コスト比 4 倍を根拠に自社ベンチで置き換え検証する価値がある。272K 超の長文入力は単価が倍になる点に注意。</div>
+<div class="meta"><span>OpenAI</span><span class="engagement">▲ 1458</span><span>⏱ 6 min read</span><span>2026-12-11</span></div>
+</div>
+<div class="card featured">
+<div class="card-header"><span class="tag tag-product">Product</span> <span class="content-type">📦 リリース</span>
+<h3><a href="https://www.watch.impress.co.jp/docs/news/2164081.html">Anthropic の常時稼働エージェント「Claude Duet」が一般提供、日本でも利用可能</a></h3></div>
+<div class="summary">Anthropic は 12 月 10 日（米国時間）、メールとカレンダーを自律的に確認して業務を進めるエージェント Claude Duet のリサーチプレビューを終え、日本を含む 150 カ国以上で一般提供を始めた。クラウド上の専用コンピュータとブラウザで動くため、ユーザーが離席中も作業は止まらない。標準モデルは Claude Opus 5.5 で、Pro は月額 $20、Max は $110 から、Ultra は $220。Enterprise は申請制のプライベートベータとなる。</div>
+<div class="key-points"><ul>
+<li>Claude Marketplace のコネクタ・プラグインは 15,000 以上に対応</li>
+<li>作業開始時の確認頻度はリサーチプレビュー時の約 3 分の 1 に減少</li>
+<li>EEA・英国・スイスへの対応は今後の予定</li>
+</ul></div>
+<div class="why-it-matters">💡 業務メールを触らせるため、権限範囲と接続コネクタの棚卸しを先にやってから Team プランで試すのが安全。</div>
+<div class="meta"><span>Impress Watch</span><span class="engagement">🔖 91</span><span>⏱ 3 min read</span><span>2026-12-11</span></div>
+</div>
+<div class="card featured">
+<div class="card-header"><span class="tag tag-security">Security</span> <span class="content-type">🔒 セキュリティ</span>
+<h3><a href="https://cryptography-letter.ai">暗号研究者らが Anthropic・OpenAI に、暗号解析への AI モデル利用制限の緩和を要請</a></h3></div>
+<div class="summary">12 月 11 日付で、暗号研究者が両社に対し「悪用への限定的な安全策を付けた最先端モデル」へのアクセスを求める声明を公開した。両社が AI の進歩で広く使われる暗号の弱点が見つかったと発表した後、この種の研究に対するモデル利用制限が導入されたことへの反応である。攻撃者は他のモデルを使えるため、防御側だけを制限すると攻撃側が有利になる、というのが主張の核だ。両社には暗号コミュニティと共同でアクセス方法を設計することも求めている。</div>
+<div class="key-points"><ul>
+<li>署名者は約 161 名（大学・研究機関 約 111、産業界 約 34、学生・ポスドク 約 16）</li>
+<li>Martin Hellman、Dan Boneh、Bruce Schneier、Phillip Rogaway、Philip Zimmermann らが個人の立場で署名</li>
+<li>Hacker News で 450 ポイントを集めた</li>
+</ul></div>
+<div class="why-it-matters">💡 暗号実装の脆弱性検証に商用モデルを使う場合、利用規約の制限が今後変わる可能性があるため、運用前に最新ポリシーを確認したい。</div>
+<div class="meta"><span>cryptography-letter.ai</span><span class="engagement">▲ 450</span><span>⏱ 4 min read</span><span>2026-12-11</span></div>
+</div>
+</div>
+<div class="section" id="dev-engineering">
+<div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-oss">OSS</span> <span class="content-type">📦 リリース</span>
+<h3><a href="https://github.com/jart/cosmopolitan/releases/tag/5.0.0">Cosmopolitan Libc 5.0.0 公開、Windows の fork/vfork 改善と GCC 16.2 / LLVM 23 対応</a></h3></div>
+<div class="summary">1 つのバイナリが複数 OS で動く Cosmopolitan Libc が v5.0.0 になった。errno・open フラグ・シグナルが記号名から定数へ変わり、次リリースで case symbol 構文が削除される予定だ。Linux では restartable sequences を使ったスレッドスケーラブルな malloc を導入した。</div>
+<div class="key-points"><ul><li>Windows に本物の vfork() と高速化した fork()、SQLite が必要とする信頼できる fcntl() ファイルロックを追加</li><li>ツールチェーンは GCC 16.2 と LLVM 23 に更新。C11 threads、arc4random()、HACL* 暗号を追加</li></ul></div>
+<div class="meta"><span>GitHub</span><span class="engagement">▲ 300</span><span>⏱ 3 min read</span><span>2026-12-10</span></div>
+</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-frontend">Frontend</span> <span class="content-type">📦 リリース</span>
+<h3><a href="https://servo.org/blog/2026/12/11/servo-0.9.0-release/">Servo 0.9.0：Speedometer 3.1 が 0.6.0 比で 55% 向上、ピークメモリは 4,883MB から 1,255MB</a></h3></div>
+<div class="summary">Servo 0.9.0 は 0.8.0 以降 67 人のコントリビューターによる 585 コミットを含む。popover 属性、モーダル dialog と ::backdrop、:user-valid などのフォーム疑似クラスに対応した。</div>
+<div class="key-points"><ul><li>同一ノート PC の Speedometer 3.1 は 7.66（0.6.0）から 11.84（0.9.0）へ。1 反復は 10.65 秒から 2.68 秒</li><li>平均メモリは 2,833MB から 1,063MB。テキストシェーピングは既定で HarfRust を使用</li></ul></div>
+<div class="meta"><span>Servo</span><span>⏱ 4 min read</span><span>2026-12-11</span></div>
+</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-ai">AI</span> <span class="content-type">📜 解説</span>
+<h3><a href="https://developers.googleblog.com/whats-new-in-tensorflow-222/">TensorFlow 2.22 公開、開発はメンテナンスモードへ</a></h3></div>
+<div class="summary">Google は TensorFlow のリソースを重大バグ修正と依存関係の更新だけに振り向けると表明した。セキュリティ脆弱性と重大バグは優先して修正し、OSS コントリビューターからの重大バグ修正も受け付ける。新規の生成 AI 用途には Keras 3、JAX、TorchTPU を勧めている。</div>
+<div class="key-points"><ul><li>2.22 は Python 3.14 対応、NVIDIA tensorflow-cuda13 パッケージ、cuDNN 9.10/9.12、oneDNN v3.14.1 に更新</li><li>TensorFlow Lite は LiteRT への移行を推奨。サポート終了日や今後のリリース計画は示されていない</li></ul></div>
+<div class="meta"><span>Google Developers Blog</span><span class="engagement">▲ 134</span><span>⏱ 3 min read</span><span>2026-12-09</span></div>
+</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-security">Security</span> <span class="content-type">🔒 セキュリティ</span>
+<h3><a href="https://www.da.vidbuchanan.co.uk/blog/sony-backdoor.html">Sony α7 IV の BootROM に隠しシリアルブートモード、C2PA 署名鍵も抽出可能</a></h3></div>
+<div class="summary">Sony 製カメラのメイン CPU「Mira」の BootROM に、外部 multi コネクタの 7 番ピンから入れる隠しシリアルブートモードが見つかった。4kHz のダイヤルトーンを検知すると 48000 baud の UART でコマンドを受け付ける。ハードウェアストラップによる保護がなく、認証コードは eMMC に平文で保存されている。</div>
+<div class="key-points"><ul><li>認証コードは 32 ビットで同一機種共通。コード不要の認証回避も発見され、EL3 で任意コードが実行できる</li><li>C2PA 署名鍵は難読化のみで、物理アクセスがあれば数秒で抽出可能。シリコン内のため修正パッチは不可</li></ul></div>
+<div class="meta"><span>David Buchanan</span><span>⏱ 5 min read</span><span>2026-12-11</span></div>
+</div>
+</div>
+<div class="section" id="jp-community">
+<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-infra">Infra</span> <span class="content-type">📜 解説</span>
+<h3><a href="https://zenn.dev/turing_motors/articles/60be102bac7cb4">Turing の 1,024GPU 基盤「Gaggle Cluster 2」の構成：InfiniBand ではなく RoCEv2 を採用</a></h3></div>
+<div class="summary">Turing が自社開発用に構築する計算基盤の設計を公開した。B300 が 960 基（120 ノード）、MI355X が 64 基（8 ノード）で、FP16/BF16 の理論性能は約 2.32 EFLOPS となり、富岳の半精度ピーク 2.15 EFLOPS を上回る。</div>
+<div class="key-points"><ul><li>GPU 間通信は 800Gbps 対応スイッチによる RoCEv2 のマルチプレーン構成。HGX B300 でイーサネット構成が推奨されることと複数ベンダーから選べる点が理由</li><li>ラック当たり約 100kW を空冷データセンターで扱うため L2A 方式の液冷を導入。稼働開始は 2027 年 3 月末予定</li></ul></div>
+<div class="meta"><span>Zenn</span><span>⏱ 10 min read</span><span>2026-12-11</span></div>
+</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-product">Product</span> <span class="content-type">📜 解説</span>
+<h3><a href="https://gigazine.net/news/20261212firefox-on-ios/">iOS 版 Firefox がまだ Gecko を使えない理由を Mozilla が説明</a></h3></div>
+<div class="summary">EU（2024 年）と日本（2025 年 12 月のスマホ新法）で iOS の代替ブラウザエンジンが認められたが、Apple の条件下で非 WebKit ブラウザを正式リリースできた開発者はまだいない、と Mozilla は説明する。既存アプリの更新ではエンジンを替えられず、別アプリの新規配布が必要になる。</div>
+<div class="key-points"><ul><li>利用者は新アプリでブックマーク・パスワード・履歴を移す必要があり、Mozilla は相当数が移行を諦めると見ている</li><li>Apple の条件には非公開条項があり、Mozilla はすべての問題点を公表できていない</li></ul></div>
+<div class="meta"><span>GIGAZINE</span><span class="engagement">🔖 36</span><span>⏱ 4 min read</span><span>2026-12-12</span></div>
+</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-dev">Dev</span> <span class="content-type">👀 注目</span>
+<h3><a href="https://www.publickey1.jp/blog/26/aisdlc2026.html">Gartner、AI でソフトウェア開発ライフサイクル（SDLC）が再構築されると予測</a></h3></div>
+<div class="summary">Publickey は、Gartner が 2026 年以降のソフトウェアエンジニアリングの重要トレンドとして、AI の急速な進展による SDLC の再構築を挙げたと伝えた。</div>
+<div class="key-points"><ul><li>対象は 2026 年以降のソフトウェアエンジニアリングのトレンド予測</li><li>詳細な項目は元記事を参照</li></ul></div>
+<div class="meta"><span>Publickey</span><span>⏱ 4 min read</span><span>2026-12-09</span></div>
+</div>
+</div>
+<div class="section" id="code-tools">
+<div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-ai">AI</span> <span class="content-type">🛠 ツール</span>
+<h3><a href="https://github.com/charmbracelet/crush/releases/tag/v1.0.0">Charm の AI コーディングエージェント Crush v1.0 公開、対話的ターミナル共有とコンパクション刷新</a></h3></div>
+<div class="summary">ターミナル向けエージェント Crush が v1.0.0 になった。git commit や Python REPL などの対話プログラムをエディタ上部に固定したターミナルで実行でき、ctrl+t でエージェントとユーザーの操作権を切り替える。</div>
+<div class="key-points"><ul><li>コンパクションは直近の会話を原文のまま保持し、古い文脈は要約、古いツール出力は削除。全文は別ファイルに保存</li><li>Go 製 coreutils（cp, grep, sed 等）が全プラットフォームで既定有効。256KiB 超のツール出力は切り詰めてファイル保存</li></ul></div>
+<div class="meta"><span>GitHub</span><span class="engagement">▲ 240</span><span>⏱ 3 min read</span><span>2026-12-10</span></div>
+</div>
+<div class="card">
+<div class="card-header"><span class="tag tag-data">Data</span> <span class="content-type">🛠 ツール</span>
+<h3><a href="https://www.publickey1.jp/blog/26/postgresqlpg_proxydatadog.html">Datadog が PostgreSQL プロキシ「PG Proxy」を OSS 公開</a></h3></div>
+<div class="summary">Go 製の PG Proxy は、コネクションプーリング、読み書きの自動振り分け（レプリカ不可時はプライマリへフォールバック）、認証フック、OpenTelemetry 連携のトレースを 1 つにまとめる。アプリの接続先を変えずにバックエンド DB を切り替えられるため、移行作業も簡単になる。</div>
+<div class="key-points"><ul><li>Datadog 社内の本番で月間 4 兆件を処理</li><li>1 コアあたり毎秒 1,000 件超を処理</li></ul></div>
+<div class="meta"><span>Publickey</span><span>⏱ 3 min read</span><span>2026-12-08</span></div>
+</div>
+</div>
+<div class="section" id="quick-links">
+<div class="section-title">🔗 Quick Links</div>
+<div class="quick-link"><span class="tag tag-oss">OSS</span> <a href="https://zellij.dev/news/rex-closed-source">Zellij が Rex について立場表明</a> <span class="quick-summary">— クローズドソースで VC 出資の Rex に対し、コミュニティ資金のオープンなソフトを優先すると表明し、Rex 発の OSC 7501 は採用した。</span> <span class="meta">Zellij</span></div>
+<div class="quick-link"><span class="tag tag-dev">Dev</span> <a href="https://jank-lang.org/blog/2026-12-11-clojurenative/">jank が ClojureNative に改名</a> <span class="quick-summary">— Hacker News で 381 ポイントを集めた。</span> <span class="meta">jank blog</span></div>
+<div class="quick-link"><span class="tag tag-oss">OSS</span> <a href="https://inko-lang.org/news/inko-0-22-0-released/">Inko 0.22.0 リリース</a> <span class="quick-summary">— 静的型付けプログラミング言語 Inko の新バージョン。</span> <span class="meta">Inko</span></div>
+<div class="quick-link"><span class="tag tag-data">Data</span> <a href="https://blacklight.science/posts/papers-report-rng-data">乱数生成値をデータとして報告する論文が数百本</a> <span class="quick-summary">— Lobsters でスコア 39。</span> <span class="meta">blacklight.science</span></div>
+<div class="quick-link"><span class="tag tag-dev">Dev</span> <a href="https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny">Lean は良いが Dafny も知っているか</a> <span class="quick-summary">— 形式検証言語 Dafny を勧める解説で、HN で 218 ポイント。</span> <span class="meta">gavinray97 blog</span></div>
+<div class="quick-link"><span class="tag tag-infra">Infra</span> <a href="https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/">ハードウェア費用高騰が Wikimedia コミュニティに与える影響</a> <span class="quick-summary">— 2027 年以降の見通しを Wikimedia が解説。</span> <span class="meta">Wikimedia Diff</span></div>
+</div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
