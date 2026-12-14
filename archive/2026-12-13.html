@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-13</title>
+  <meta name="description" content="MediaTek Wi-Fi ドライバに55件の脆弱性 / Home Assistant 2026.12.2 で orjson 差し替え / Next.js 16.5 が Go ルートを実験導入">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-13">
+  <meta property="og:description" content="MediaTek Wi-Fi ドライバに55件の脆弱性 / Home Assistant 2026.12.2 で orjson 差し替え / Next.js 16.5 が Go ルートを実験導入">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-13.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-13 (Sun)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 20 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 16 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">55</span>
+        <span class="number-label">MediaTek Wi-Fi ドライバで報告された問題数</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">76%</span>
+        <span class="number-label">Next.js 16.5 の Turbopack コールドコンパイル高速化</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">21/21</span>
+        <span class="number-label">Safe C/C++ が遮断した実 CVE</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.openwall.com/lists/oss-security/2026/12/12/5">DEEP DIVE: MediaTek mt_wifi AP ドライバに WPA2/WPA3 認証バイパスなど 55 件、未修正のまま出荷</a></h3>
+  </div>
+  <div class="summary">セキュリティ研究者が oss-security に、MediaTek の独自 Wi-Fi アクセスポイントドライバ mt_wifi の調査結果を公開した。このドライバは GL.iNet、ASUS、Xiaomi、TP-Link、Cudy などのルーターの純正ファームウェアに載っている。検証機は GL.iNet GL-MT6000（ファームウェア 4.11.4、mt_wifi 7.6.7.1）である。報告の中心は 8 件の主要な問題だ。RSN の検証なしに接続を受け付け、PMK がゼロのままハンドシェイクを通す WPA2/WPA3 認証バイパス、古い SAE ログインの再利用による認証バイパス、認証前の平文フレーム注入（CVE-2025-20674）、予測可能な乱数生成器による WPA3 セッション鍵の受動的復元、予測可能なグループ鍵、PMF を回避したクライアント切断（CVE-2024-20137）、認証前 DoS、アクション フレームの PMF バイパスが含まれる。ファジングとバイナリ解析で見つかった追加 47 件には 17 件のメモリ安全性バグがある。乱数生成器の状態空間は 2^32 しかなく、約 10 秒で全探索できるため、キャプチャした WPA3 ログインからセッション鍵を復元できる。偽造ハンドシェイクは 32〜40 回の試行で完了し、認証前 DoS は 2〜3 フレームでルーターを再起動させる。著者はベンダーへの事前調整なしで公開した。</div>
+  <div class="editorial">🧠 問題の核はバグの数よりも、修正がソースにあっても出荷イメージに届いていない点にある。MediaTek の 7.6.7.3 ソースには CVE-2025-20674 の修正が入っているとされるが、著者が調べた 7.6.x のどのイメージにも含まれていない。ただし 55 件は著者自身の集計で、一部は既存 CVE と重複し、筆者は個別の再現を確認できていない。ルーターメーカーの更新を待つより、mt76 ドライバを使う OpenWrt 対応機種へ移すほうが現実的な防御になりそうだが、対応機種の確認が前提だ。</div>
+  <div class="key-points">
+    <ul>
+      <li>主要 8 件 + ファジング発見 47 件（うちメモリ安全性 17 件）、合計 55 件（著者集計）</li>
+      <li>SAE 用乱数生成器の状態は 2^32 通りで、全探索に約 10 秒。WPA3 セッション鍵を受動的に復元できる</li>
+      <li>7.6.x の検証イメージでは、主要 8 件のうち 1・2・4・7・8 番が未修正</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 MediaTek 系の自宅・拠点ルーターを使っているなら、ファームウェアの更新情報を確認し、ゲスト用 SSID の分離や OpenWrt 対応機種への移行を検討したい。</div>
+  <div class="meta">
+    <span>oss-security (Openwall)</span>
+    <span class="engagement">▲ 334</span>
+    <span>⏱ 12 min read</span>
+    <span>2026-12-12</span>
+  </div>
+</div>
+
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">Home Assistant 2026.12.2、orjson の重大な脆弱性に対応して meteorjson へ置き換え</a></h3>
+  </div>
+  <div class="summary">Trail of Bits が 12 月 10 日に公開した JSON ライブラリ orjson の脆弱性を受け、Home Assistant が 2026.12.2 を緊急公開した。信頼できないデータのシリアライズで任意コード実行につながる恐れがあり、パース時に読み取り内容を改変される問題もある。修正は orjson を Trail of Bits 製のパッチ入りフォーク meteorjson に置き換える形で行われた。Music Assistant と ESPHome も影響を受け、個別に更新が出ている。Nabu Casa は 2026.12.1 以前について Home Assistant Link 経由のリモートアクセスを予防的に無効化し、該当ユーザーにメールで通知した。</div>
+  <div class="key-points">
+    <ul>
+      <li>修正版は 2026.12.2（Home Assistant OS では Supervisor 2026.12.2 も同時に入る）</li>
+      <li>orjson を Trail of Bits のフォーク meteorjson に差し替えて対処</li>
+      <li>悪用の証拠はなく、Link のリモートアクセスは更新後に復帰する</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Home Assistant、Music Assistant、ESPHome のいずれかを動かしているなら、全部を 2026.12.2 世代へ更新する。外出先から更新できない場合は Nabu Casa のアカウント画面で一時的にリモートを戻せる。</div>
+  <div class="meta">
+    <span>Home Assistant</span>
+    <span class="engagement">▲ 225</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-11</span>
+  </div>
+</div>
+
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html">Next.js 16.5 公開、Go で書ける route.go を実験導入し Turbopack は 76% 高速化</a></h3>
+  </div>
+  <div class="summary">Vercel の Next.js 16.5 は、App Router の API エンドポイントを route.ts の代わりに route.go で実装できる実験機能を加えた。Go を最初の対象にした理由として、コンパイルが速いこと、単一の静的リンクバイナリを作りやすいこと、メモリ消費が小さいこと、標準ライブラリの HTTP 実装が安定していることを挙げている。背景には、AI エージェントがコードを書き、ビルドし、テストまで回せるようになり、言語ごとの得意分野を使い分けやすくなったという認識がある。Vercel の 200 リクエストのベンチマークでは、Go 版は TypeScript 版の約 5 分の 1 の CPU 時間だった。Turbopack はコールドコンパイルが 76% 速くなり、メモリ使用量が 38% 減った。デプロイ間のキャッシュ再利用にも対応した。</div>
+  <div class="key-points">
+    <ul>
+      <li>route.go による Go ハンドラは実験機能。200 リクエストの CPU 時間は TypeScript 版の約 1/5（Vercel 計測）</li>
+      <li>Turbopack のコールドコンパイル 76% 高速化、メモリ 38% 削減</li>
+      <li>依存コードと環境変数が同一なら、前回デプロイのキャッシュを再利用できる</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 CPU 負荷の高い API ルートを抱える Next.js アプリは検証の価値がある。ただしベンチマークは Vercel 単独の計測で、負荷の中身も詳しく示されていない。</div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-06</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/">Edge と Chrome 158 以降で Web Install API が既定有効に</a></h3>
+  </div>
+  <div class="summary">Web アプリが自前の画面にインストールボタンを置けるようになった。ブラウザ管理の &lt;install&gt; 要素と、独自 UI 向けの navigator.install() の 2 通りがある。ストアサイトから別オリジンの PWA を入れることもでき、ユーザーの操作なしにサイレントインストールはできない。</div>
+  <div class="key-points">
+    <ul>
+      <li>&lt;install&gt; 要素は権限プロンプトなし、navigator.install() はユーザー許可が必要</li>
+      <li>Edge・Chrome 158 以降で、Windows・macOS・Linux・ChromeOS 向けに既定有効</li>
+    </ul>
+  </div>
+  <div class="meta"><span>Microsoft Edge Blog</span><span class="engagement">▲ 177</span><span>⏱ 5 min read</span><span>2026-12-10</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://jank-lang.org/blog/2026-12-11-clojurenative/">jank が ClojureNative に改名、Rich Hickey が Clojure の名称を提供</a></h3>
+  </div>
+  <div class="summary">C++ 上で動く Clojure 方言 jank が、Clojure Conj 2026 で Rich Hickey から名称の提供を受け、ClojureNative（略称 cljn）へ改名する。Scala Native や Kotlin Native の命名にならった。ベータ版の前に移行を終える予定。</div>
+  <div class="key-points">
+    <ul>
+      <li>バイナリは jank から cljn へ、拡張子は .jank から .cljn へ、リーダー条件は :jank から :cljn へ変わる</li>
+      <li>パッケージ名は clojurenative になり、旧名の jank ラッパーは当面残す</li>
+    </ul>
+  </div>
+  <div class="meta"><span>jank blog</span><span class="engagement">▲ 138</span><span>⏱ 4 min read</span><span>2026-12-11</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://zellij.dev/news/rex-closed-source">Zellij、クローズドソースの Rex と Superlogical に対する立場を表明</a></h3>
+  </div>
+  <div class="summary">Rex の制作側が Zellij の名を出して「他のツールを不要にしたい」と宣伝したことを受け、Zellij が声明を出した。OSC 7501 アテンションプロトコルは評価して採用済みとする一方、Rex は VC 出資で未公開のビジネスモデルを持つクローズドソース製品だと指摘している。</div>
+  <div class="key-points">
+    <ul>
+      <li>Rex は libghostty 上に作られ、無料とテレメトリ無しを約束しているが、収益モデルは示されていない</li>
+      <li>Zellij は、マルチプレイヤーセッションとプラグイン基盤を既に備えると主張</li>
+    </ul>
+  </div>
+  <div class="meta"><span>Zellij</span><span class="engagement">▲ 116</span><span>⏱ 5 min read</span><span>2026-12-11</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://qiita.com/shahin0809/items/8a37b7d038e5a888cca7">GitHub Actions ログの Secret scanning が GA、マスキングとの違いと初動を整理</a></h3>
+  </div>
+  <div class="summary">Actions ログへ漏れた秘密情報を検知する Secret scanning が GA になった。従来のマスキングとの違いと、アラートが出たときの初動を Qiita の記事が整理している。</div>
+  <div class="key-points">
+    <ul>
+      <li>マスキングはログ表示を伏せる仕組みで、Secret scanning はログ中の漏えいを検知してアラートにする</li>
+      <li>アラートが出たら、まず該当シークレットの失効とローテーションを行う</li>
+    </ul>
+  </div>
+  <div class="meta"><span>Qiita</span><span>⏱ 6 min read</span><span>2026-12-12</span></div>
+</div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.secomtrust.net/topics/2026/901277bb7b46884c55d60beaa938d94934c55b5a/">セコムトラスト、SSL/TLS サーバー証明書のシリアル番号生成不備で一部を失効へ</a></h3>
+  </div>
+  <div class="summary">セコムトラストシステムズは、「セコムパスポート for Web」で発行した一部証明書に、シリアル番号の生成処理の不備があるとして失効と再発行を案内した。対象は OV と SR3.0 のうち 2026 年 11 月 5 日 19:57 JST より前に発行した証明書で、EV と EV2.0 は対象外。</div>
+  <div class="key-points">
+    <ul>
+      <li>失効予定日は 2026 年 12 月 19 日（土）。それまでに代替証明書へ切り替える</li>
+      <li>失効後はブラウザー警告や HTTPS 接続の失敗が起きうる</li>
+    </ul>
+  </div>
+  <div class="meta"><span>SECOM Trust</span><span class="engagement">🔖 26</span><span>⏱ 3 min read</span><span>2026-12-12</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://zenn.dev/port_inc/articles/8dd023387b5d0a">社内で毎週 30 分の AI キャッチアップ会を 16 回やって、やめた話</a></h3>
+  </div>
+  <div class="summary">社内で毎週 30 分の AI キャッチアップ会を 16 回続けたあと、やめると決めた経緯を書いた Zenn の記事。はてブでは 116 件のブックマークを集めた。</div>
+  <div class="key-points">
+    <ul>
+      <li>実施は毎週 30 分で、計 16 回続けてから終了した</li>
+      <li>情報共有を会議で続ける形式の限界を、運用の実体験から振り返る</li>
+    </ul>
+  </div>
+  <div class="meta"><span>Zenn</span><span class="engagement">🔖 116</span><span>⏱ 6 min read</span><span>2026-12-11</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/sunfaded/articles/why-i-stopped-rust-for-scala-native">なぜ私は Rust を止めて Scala (Native) を選んだのか</a></h3>
+  </div>
+  <div class="summary">Rust をやめ、Scala Native を選んだ理由を書いた Zenn の記事。はてブの IT ホットエントリにも入っている。</div>
+  <div class="key-points">
+    <ul>
+      <li>言語選択の理由を実体験から整理した記事で、Rust と Scala Native の比較が主題</li>
+      <li>jank の ClojureNative 改名など、「Native」を冠する言語の流れとも並べて読める</li>
+    </ul>
+  </div>
+  <div class="meta"><span>Zenn</span><span>⏱ 7 min read</span><span>2026-12-11</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/aisdlc2026.html">Gartner、AI が SDLC を再構築すると予測し 2026 年以降のソフトウェアエンジニアリング動向を整理</a></h3>
+  </div>
+  <div class="summary">米 Gartner が、AI の急速な進展でソフトウェア開発ライフサイクル全体が再構築されるとして、2026 年以降の重要トレンドを予想した。Publickey が紹介している。</div>
+  <div class="key-points">
+    <ul>
+      <li>対象は個別の工程ではなく、SDLC 全体の作り直し</li>
+      <li>2026 年以降のソフトウェアエンジニアリングのトレンド予想として公開された</li>
+    </ul>
+  </div>
+  <div class="meta"><span>Publickey</span><span>⏱ 4 min read</span><span>2026-12-09</span></div>
+</div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://safe-c-project.github.io/">Safe C / Safe C++: Clang ベースでコンパイル時にメモリ安全性を検査</a></h3>
+  </div>
+  <div class="summary">ISO C/C++ の検証可能な安全サブセットを Clang 上に実装するアルファ版プロジェクト。借用チェッカーとライフタイム検査で、生の new/delete やポインタ演算、検証できないキャストを拒否する。-fsyntax-only で既存コンパイラの横に静的チェックとして置け、ビルドは変えない。</div>
+  <div class="key-points">
+    <ul>
+      <li>実 CVE 21 件中 21 件を遮断し、NIST Juliet 8,330 ケースを見逃しなし。46 ルールを Lean で証明</li>
+      <li>検査できない部分は __unsafe ブロックに隔離し、C 向け safecc は _Owned などのマクロ注釈で通常の C コンパイラでもビルドできる</li>
+    </ul>
+  </div>
+  <div class="meta"><span>Safe C Project</span><span class="engagement">▲ 106</span><span>⏱ 6 min read</span><span>2026-12-12</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://github.com/McFredward/TableTop-Beamer">TableTop-Beamer: ボードゲーム卓上へ大気表現を投影するプロジェクションマッピング</a></h3>
+  </div>
+  <div class="summary">卓上ボードゲームに雰囲気のある映像を投影するプロジェクションマッピングのツール。GitHub で公開され、Hacker News で 337 ポイントを集めた。</div>
+  <div class="key-points">
+    <ul>
+      <li>プロジェクターで卓上に映像を重ねる、ボードゲーム向けの演出ツール</li>
+      <li>リポジトリは GitHub で公開されている</li>
+    </ul>
+  </div>
+  <div class="meta"><span>GitHub</span><span class="engagement">▲ 337</span><span>⏱ 3 min read</span><span>2026-12-12</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://goryugo.com/20261211/obsidian-linter/">Linter: ルールで Markdown を自動整形する Obsidian プラグイン</a></h3>
+  </div>
+  <div class="summary">Obsidian のノートをルールに従って自動整形するプラグイン Linter の紹介記事。はてブの IT ホットエントリで 95 件のブックマークを集めた。</div>
+  <div class="key-points">
+    <ul>
+      <li>設定したルールで Markdown の体裁を自動で揃える</li>
+      <li>ノートの書式を手作業で直す手間を減らせる</li>
+    </ul>
+  </div>
+  <div class="meta"><span>goryugo.com</span><span class="engagement">🔖 95</span><span>⏱ 4 min read</span><span>2026-12-11</span></div>
+</div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://blog.jxck.io/entries/2026-12-11/migrate-to-pqc.html">PQC への移行の難しさと、暗号を自作しないこと</a>
+  <span class="quick-summary">— blog.jxck.io が耐量子暗号移行の難所を解説。</span>
+  <span class="meta">blog.jxck.io</span>
+</div>
+
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html">Binary Ninja: ファームウェア内の HDCP 2.x 鍵を破る</a>
+  <span class="quick-summary">— ファームウェア解析で HDCP 2.x の鍵に迫る記事。</span>
+  <span class="meta">Binary Ninja</span>
+</div>
+
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/">ハードウェア価格高騰が Wikimedia コミュニティの 2027 年以降に与える影響</a>
+  <span class="quick-summary">— Wikimedia が機器コスト上昇の見通しを説明。</span>
+  <span class="meta">Wikimedia Diff</span>
+  <span class="engagement">▲ 39</span>
+</div>
+
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://github.com/Pauli1Go/a12z-linux">2020 年版 iPad Pro (A12Z) で Debian Linux を動かす</a>
+  <span class="quick-summary">— A12Z 搭載 iPad Pro 向けの Debian ポート。</span>
+  <span class="meta">GitHub</span>
+  <span class="engagement">▲ 96</span>
+</div>
+
+<div class="quick-link">
+  <span class="tag tag-data">Data</span>
+  <a href="https://blacklight.science/posts/papers-report-rng-data">乱数で生成した数値をデータとして報告する論文が数百本</a>
+  <span class="quick-summary">— 論文中のデータの信頼性を問う調査記事。</span>
+  <span class="meta">blacklight.science</span>
+  <span class="engagement">▲ 127</span>
+</div>
+
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://www.publickey1.jp/blog/26/rexmacwindows.html">ミッチェル・ハシモト氏主導のターミナルマルチプレクサ Rex の Mac 版が正式リリース</a>
+  <span class="quick-summary">— Windows 版はアーリーアクセスで提供開始。</span>
+  <span class="meta">Publickey</span>
+</div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
