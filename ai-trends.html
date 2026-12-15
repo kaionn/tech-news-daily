@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="12 月 6 日、LangChain の Harrison Chase は「エージェントにとってのチケット管理システムの不合理なまでの有効性」と題した記事を公開した。エージェント開発で一番難しいのはコミュニケーションで、人間同士の連絡のた…">
+<meta name="description" content="12 月 14 日、OpenAI は ChatGPT の macOS アプリに PC 操作機能「Skydive」を追加し、既存のコンピュータ操作より「10 倍超」速いと発表した。同じ日に DeepSeek は V4.1-Flash-121…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="エージェントへの仕事の渡し方は「チャット」から「チケット」へ — 担当者欄に入れても責任は人に残す、止まったらチケットで人に返す、長い作業は自分で起票して割る | AI プロダクト動向">
-<meta property="og:description" content="12 月 6 日、LangChain の Harrison Chase は「エージェントにとってのチケット管理システムの不合理なまでの有効性」と題した記事を公開した。エージェント開発で一番難しいのはコミュニケーションで、人間同士の連絡のた…">
+<meta property="og:title" content="エージェントの速さは「モデルの tok/s」から「タスクの所要時間」へ — 画面は往復させず流す、ツールの待ちは並べて重ねる、推論の外の待ち時間まで数える | AI プロダクト動向">
+<meta property="og:description" content="12 月 14 日、OpenAI は ChatGPT の macOS アプリに PC 操作機能「Skydive」を追加し、既存のコンピュータ操作より「10 倍超」速いと発表した。同じ日に DeepSeek は V4.1-Flash-121…">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-12 発行（読了 9 分）</p>
+  <p class="date">2026-12-15 発行（読了 10 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,87 +85,93 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AGENT-TICKETING</span></span>
-  <h2>エージェントへの仕事の渡し方は「チャット」から「チケット」へ — 担当者欄に入れても責任は人に残す、止まったらチケットで人に返す、長い作業は自分で起票して割る</h2>
-  <p class="lede">12 月 6 日、LangChain の Harrison Chase は「エージェントにとってのチケット管理システムの不合理なまでの有効性」と題した記事を公開した。エージェント開発で一番難しいのはコミュニケーションで、人間同士の連絡のために作られたチケットはエージェントとの連絡にもそのまま使える、という主張だ。製品の側も同じ方向に動いている。Atlassian は 4 月から Jira の担当者欄で AI エージェントを選べるようにし（オープンベータ）、Linear はエージェントへの「委任」を担当とは別の欄として持つ。Factory はエージェントのチームを束ねる Workstreams で、オーケストレーターが作業ごとにタスクを起票し、状態を更新する。11 月 12 日号では窓口と作業者を分ける非同期化を、11 月 21 日号では目標と合格条件の渡し方を扱った。今号は、その受け渡しを記録する媒体としてチケットが選ばれ始めた流れを、人からエージェント、エージェントから人、エージェント同士の 3 方向で比べる。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AGENT-LATENCY</span></span>
+  <h2>エージェントの速さは「モデルの tok/s」から「タスクの所要時間」へ — 画面は往復させず流す、ツールの待ちは並べて重ねる、推論の外の待ち時間まで数える</h2>
+  <p class="lede">12 月 14 日、OpenAI は ChatGPT の macOS アプリに PC 操作機能「Skydive」を追加し、既存のコンピュータ操作より「10 倍超」速いと発表した。同じ日に DeepSeek は V4.1-Flash-1214 を公開し、出力の長さは前版並みのまま、並列ツール呼び出しでタスク完了までの時間を縮めたと説明した。12 月 1 日に AWS が出したオープンウェイトモデル Ergo も、毎秒の出力トークン数と並べて「1 タスクあたり何分・何ドルか」を前面に出している。どれも、速さをモデル単体の生成速度ではなく、エージェントがタスクを終えるまでの時間で語っている点が共通する。エージェントの 1 タスクは、推論、ツール実行、通信、外部アプリの応答を何十回も行き来する。今号は、その行き来のどこを削ったかを、往復の回数、待ちの並べ方、推論の外の時間の 3 つに分けて見る。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>人からエージェントへの依頼は、チャット欄ではなくチケットの担当者欄から出せるようになった。Jira は担当者のドロップダウンで Rovo や GitHub Copilot のコーディングエージェントを選べ、Linear はエージェントを「委任先」として付けても担当者は人のまま残す</li>
-    <li>エージェントが人を待つ状態も、チケット上の状態として表される。Linear のエージェントセッションは awaitingInput を含む 6 状態を持ち、Factory のタスクは「Waiting on you」で人の返答や承認待ちを一覧の先頭に出す。LangChain の営業エージェントは、承認が必要な作業を担当者ごとのダッシュボードにチケットとして積む</li>
-    <li>長い作業では、エージェント自身が起票して作業を割る。Factory Workstreams ではタスクを作成・変更できるのはオーケストレーターだけで、配下のエージェントは読むだけに制限される。チケットがそのまま作業の状態と成果の記録になり、Factory はコストをチケット単位で集計する API まで用意した</li>
+    <li>往復の回数そのものを減らす設計が出てきた。Skydive はスクリーンショットを撮って送り返す往復をやめ、デスクトップ全体を動画として流し続ける。OpenAI の Responses API の WebSocket モードは、接続ごとに前回の状態をサーバー側に保持し、毎回履歴を送り直す手間を省いた</li>
+    <li>ツールの結果待ちは、順番に待たず並べて重ねる。DeepSeek V4.1-Flash-1214 は出力量を前版並みに保ったまま、並列ツール呼び出しで待ちの回数と時間を減らした。AWS も Ergo の評価を tok/s だけでなく「1 タスク 14.3 分・1.41 ドル」という単位で示している</li>
+    <li>推論が速くなるほど、遅いのは推論の外になる。AWS は「推論を 2 倍速くしても、エージェントが時間の半分をテスト待ちに使っていれば 2 倍速くはならない」と書き、Skydive も速度の上限は操作先のアプリの応答だと認めている。OpenAI は最速ティアでも持続接続がなければ通信の負担で効果が目減りすると注意している</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: 担当者欄にエージェントを入れる、ただし責任は人に残す</div>
+  <div class="section-title">📐 パターン 1: 往復の回数を減らす — 画面は流し続け、状態はサーバーに置く</div>
   <div class="theme-section">
-    <p>Jira と Linear は、どちらもエージェントへの依頼の入口を既存のチケット操作に重ねた。Jira では作業項目の担当者ドロップダウンから Rovo エージェントやサードパーティのエージェント（GitHub Copilot のコーディングエージェント、Figma のエージェント）を選ぶ。コメントでのメンションや、ボード上で作業項目が特定の列へ移ったときのワークフロー遷移からも起動でき、エージェントの返答は作業項目のコメントスレッドに残る。Linear は扱いを一段細かくした。課題の担当者は常に 1 人の人間で、エージェントは別欄の「委任先」として付く。ドキュメントには「担当者が作業の責任を持ち続け、エージェントはその代理として貢献する」とある。委任すると Linear が <code>AgentSession</code> を作り、課題の内容、コメント、チームのガイダンスを <code>promptContext</code> にまとめてエージェントへ webhook で渡す。</p><p>チャットではなくチケットを入口にする利点は、依頼の範囲と完了の条件が最初から書面になっていることにある。課題文、親課題、ラベル、過去のコメントがそのまま文脈になり、結果は誰が見ても同じ場所に残る。Linear が担当者と委任先を分けたのは、エージェントが失敗しても課題が宙に浮かないようにするためと読める（この解釈は推測。Linear は委任した課題が担当者の My issues に残り続けることを「可視性と制御を保つため」と説明している）。Jira もエージェントの動作を既存の権限・設定・監査証跡の内側に置き、コーディングエージェントのプルリクエストはレビューを経てから取り込む前提にしている。どちらも、エージェント用の新しい権限体系は作らず、人に対して使ってきた仕組みに載せた。</p>
+    <p>従来のコンピュータ操作エージェントは、スクリーンショットを撮ってモデルに送り、次の操作を受け取り、もう一度撮って結果を確かめる、という往復を繰り返していた。Skydive はこの往復をやめた。OpenAI によれば、デスクトップ全体をライブ映像としてモデルに送り続け、操作中も画面を見続けられるようにした。音声も音声トークンのストリームとして直接モデルに入る。OpenAI は推論スタックと、モデルと PC をつなぐソフトウェアを作り直したと説明しており、応答時間は既存のコンピュータ操作（GPT-6.1 Terra の Fast ティア）比で Default ティア 17 倍、Fastest ティア 26 倍短い。OSWorld 2.1 では 1 タスクの所要時間が約 11 分から約 2 分になり、精度は同程度だという。API 側でも同じ考え方の仕組みがある。Responses API の WebSocket モードは持続接続を張り、前回のレスポンス、ツール定義、描画済みトークンを接続単位のメモリに保持する。クライアントは <code>previous_response_id</code> と新しい入力だけを送ればよい。</p><p>この方向に進んだのは、エージェントの 1 タスクが短いリクエストを何十回も繰り返すためだ。1 回の往復にかかる固定費（接続の確立、履歴の再送と再処理、画面の撮り直し）は、回数を掛けると推論時間と同じくらいの重さになる。OpenAI はエンジニアリング記事で、推論が遅かった頃は API 側の負担が目立たなかったが、推論が速くなるにつれて見えてきたと書いている。各リクエストを独立に扱い、ほとんど変わっていない会話状態を毎回処理し直していたことが構造的な問題だった。速いモデルを入れても、往復の回数と 1 回あたりの固定費が変わらなければタスク全体はあまり速くならない。</p>
     <div class="example">
-      <div class="product">Linear（エージェントへの委任）</div>
-      <div class="approach">担当者は常に人間 1 人とし、エージェントは「委任先」として別欄に付ける。委任すると AgentSession が作られ、課題・コメント・ガイダンスが promptContext として渡される</div>
-      <div class="detail">委任した課題は担当者の My issues に残り、カスタムビューや Insights を委任先で絞り込めば、エージェントにどれだけ仕事が流れたかを測れる。エージェントは課金対象の席に数えず、管理機能にもアクセスできない。ワークスペース単位とチーム単位のガイダンスを Markdown で書け、両方ある場合はチームの指示が優先される</div>
-      <a href="https://linear.app/docs/assigning-issues">📄 一次ソース</a>
+      <div class="product">OpenAI Skydive（ChatGPT macOS アプリの PC 操作）</div>
+      <div class="approach">スクリーンショットの往復をやめ、デスクトップ全体をライブ映像としてモデルに流し続ける。音声も音声トークンとして直接入力する</div>
+      <div class="detail">比較対象は GPT-6.1 Terra の Fast ティアによる既存のコンピュータ操作で、応答時間は Default ティア 17 倍、Fastest ティア 26 倍短い。OSWorld 2.1 の 1 タスクは約 11 分から約 2 分になった。メッセージ送信やファイルの完全削除の前には数秒止まり、マウスを動かせば人の操作が優先される。速さと安全策の両方を、同じリアルタイム制御の仕組みに載せた例として代表的。数値はすべて OpenAI 自身の測定</div>
+      <a href="https://openai.com/index/meet-skydive/">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Atlassian Agents in Jira（オープンベータ）</div>
-      <div class="approach">担当者ドロップダウンで Rovo エージェントや GitHub Copilot コーディングエージェントを選び、メンションやワークフロー遷移からも起動する</div>
-      <div class="detail">エージェントとのやり取りは作業項目のコメントスレッドに残り、何が提案され、何が採用され、その理由は何かがチームの記録になる。エージェントは Jira の既存の権限・設定・監査証跡の内側で動き、コーディングエージェントはレビュー用のプルリクエストを出す</div>
-      <a href="https://jirareleases.atlassian.com/announcements/put-ai-teammates-to-work-right-inside-jira">📄 一次ソース</a>
+      <div class="product">OpenAI Responses API の WebSocket モード（Codex で採用）</div>
+      <div class="approach">持続接続の中で前回のレスポンス状態をメモリに保持し、続きの依頼では新しい入力だけを処理する</div>
+      <div class="detail">OpenAI は API を使うエージェントのループが端から端まで 40% 速くなったと報告している。Codex はトラフィックの大半を WebSocket へ移した。パートナーの数字として、Vercel AI SDK で最大 40%、Cline の複数ファイル作業で 39%、Cursor 上の OpenAI モデルで最大 30% の短縮が挙がっている。安全分類器やバリデーターが新しい入力だけを処理すればよくなった点も、往復ごとの固定費を削った要因として説明されている</div>
+      <a href="https://openai.com/index/speeding-up-agentic-workflows-with-websockets/">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 社内でエージェントに仕事を振る仕組みを作るなら、専用のチャット画面を作る前に、既存のチケットシステムの担当欄から依頼できるかを検討する。その際は、エージェントを担当者にするのではなく、担当者の人間を残して委任先として付ける形にすると、失敗したときに誰が拾うかが最初から決まる。</div>
+    <div class="takeaway"><strong>示唆:</strong> エージェントが遅いと感じたら、モデルを替える前に 1 タスクあたりの往復回数と 1 回ごとの固定費を数えるとよい。毎回全履歴を送り直す実装なら、持続接続とサーバー側の状態保持に切り替えるほうが効くことが多い。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: 止まったエージェントは、チケットで人に返す</div>
+  <div class="section-title">📐 パターン 2: 待ちは並べて重ね、速さはタスク単位で測る</div>
   <div class="theme-section">
-    <p>エージェントから人への方向でも、チケットが使われ始めた。LangChain の社内営業エージェントは、見込み客の調査やアカウントの監視を常時続けるが、メールや LinkedIn メッセージの送信には人の承認が要る。承認待ちの作業は、エージェントがチケットとして起票する。記事には「各営業担当には、エージェントが自分を待って止まっているタスクを一覧できるダッシュボードがある」とある。Linear は同じ状態をプラットフォームの API に組み込んだ。エージェントセッションは <code>pending</code>、<code>active</code>、<code>error</code>、<code>awaitingInput</code>、<code>complete</code>、<code>stale</code> の 6 状態を持ち、ユーザーに見える。セッション作成の webhook を受けたエージェントが 10 秒以内に活動を返さなければ、応答なしとして扱われる。10 月 8 日の更新では、委任された課題でセッションが人の対応を待っているとき、担当者がいなくても状態バッジが出るように修正された。</p><p>チャットで承認を求める方式は、人がそのチャットを開いていなければ気づかれない。常時動くエージェントが複数になると、どこで誰が止まっているかを人が探して回ることになる。チケットにすれば、待ち状態は「誰の、どの作業か」がわかる行になり、既存の受信箱や担当者ビューで拾える。Chase はこの使い方を「非同期の human-in-the-loop を解く」と位置づけ、承認が必要な常時稼働エージェントに最も合うとしている。Linear が状態を製品側で自動管理し、応答しないセッションを <code>stale</code> として見せるのは、待ちと放置を区別するためだ。</p>
+    <p>DeepSeek は V4.1-Flash-1214 の更新で、総出力長は前版とほぼ同じまま、並列ツール呼び出しでツール結果を待つ回数と時間を大きく減らし、端から端までのタスク時間を縮めたと説明している。互いに依存しないファイル読み込みや検索を 1 ターンでまとめて発行すれば、待ち時間は全呼び出しの合計ではなく、最も遅い 1 本の長さで済む。API のモデル名は <code>deepseek-flash</code> のままで料金も変わらないため、既存の利用者はコードを変えずにこの挙動を受け取る。DeepSeek は性能と経過時間のトレードオフが、コーディングと長期タスクで大きく改善したとしている。</p><p>速さを示す単位も変わってきた。AWS は Ergo を、Bedrock 上で毎秒 400 トークン超、Turbo モード（限定プレビュー）で毎秒 2,200 トークンと紹介する一方で、自社の AI SWE 評価では 1 タスク平均 14.3 分・1.41 ドルで、Kimi K3.1 Pro より 50% 速く約 10% 安いと書いた。tok/s は 1 本の生成の速さを測る数字で、ツール呼び出しの回数や、遠回りして余計に出力した量は反映しない。生成は遅くても少ない手数で終えるモデルが、タスク単位では勝つことがある。並列ツール呼び出しも、出力量を増やさずに経過時間だけを削るので、tok/s には表れずタスク時間には表れる改善だ。比較の物差しをタスクの所要時間とコストに置き直すと、こうした差が見えるようになる。</p>
     <div class="example">
-      <div class="product">LangChain 社内 GTM エージェント</div>
-      <div class="approach">承認が必要な送信作業を、エージェントが担当営業あてのチケットとして起票し、担当者ごとのダッシュボードに積む</div>
-      <div class="detail">Chase は依頼の向き（人→エージェント、エージェント→人、エージェント→エージェント）ごとに、チケットが伝えるもの（範囲と完了条件、ブロッカーと承認、作業分解）と解く問題（評価と仕様、非同期の人の介入、長期の状態）を整理している。数値の効果は記事に示されていない</div>
-      <a href="https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents">📄 一次ソース</a>
+      <div class="product">DeepSeek V4.1-Flash-1214</div>
+      <div class="approach">総出力長を前版並みに保ったまま、並列ツール呼び出しで結果待ちの回数と時間を減らし、タスク完了までの時間を短縮する</div>
+      <div class="detail">Web・アプリ・API を同時に新版へ切り替え、API のモデル名と料金は据え置いた。Terminal Bench 4.1 は 61.1、OSWorld V2.1 は 83.3（ネット検索で答えを引けないようにしたオフライン 82 問のサブセット）。CUA は DeepSeek Harness、Codex、Claude Code、OpenCode から呼び出せる。速度改善を生成速度ではなく、ツールの待ち方を変えることで実現した例</div>
+      <a href="https://api-docs.deepseek.com/news/news261214">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Linear エージェントプラットフォーム（AgentSession）</div>
-      <div class="approach">セッションに awaitingInput を含む 6 状態を持たせ、最後に送られた活動から Linear が自動で状態を管理する</div>
-      <div class="detail">エージェントは webhook 受信から 5 秒以内に応答を返し、10 秒以内に活動を送らないと応答なしになる。ユーザーが既存セッションに追記すると prompted イベントが届き、エージェントは会話履歴に足して続行する。作業中のダッシュボードやプルリクエストは externalUrls でセッションに紐づける</div>
-      <a href="https://linear.app/developers/agent-interaction">📄 一次ソース</a>
+      <div class="product">Amazon Ergo（AWS のオープンウェイトモデル）</div>
+      <div class="approach">生成速度（毎秒 400 トークン超、Turbo で 2,200）と並べて、1 タスクあたりの所要時間とコストで評価を示す</div>
+      <div class="detail">Amazon の公式ページは AI SWE での平均を 1 タスク 14.3 分・1.41 ドルとし、Kimi K3.1 Pro 比で 50% 速く約 10% 安いとする。AWS ブログは Opus 5.5 比で 3.5 倍速く 10 分の 1 のコストとも書く。いずれも自社の holdback 評価による数字で、第三者の再現はまだない</div>
+      <a href="https://www.aboutamazon.com/amazon-ergo">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 常時動くエージェントに承認ステップを入れるなら、承認依頼をチャット通知ではなく、担当者と状態を持つ記録として残す。「人を待っている」と「応答がない」を別の状態として区別しておくと、止まった作業を放置と見分けて拾える。</div>
+    <div class="takeaway"><strong>示唆:</strong> モデルやティアを比べるときは、tok/s より自社の代表タスクを流したときの所要時間とコストを並べるべきだ。自前のハーネスでは、互いに依存しないツール呼び出しを 1 ターンにまとめて並列に実行できるかを先に確かめるとよい。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: 長い作業はエージェント自身が起票して割る</div>
+  <div class="section-title">📐 パターン 3: 推論が速くなるほど、遅いのは推論の外になる</div>
   <div class="theme-section">
-    <p>Factory の Workstreams は、大きな目標を受け取ったオーケストレーターが領域ごとにエージェントを起動し、作業を振り分ける仕組みだ。オーケストレーターは自分では作業せず、成果物ごとにタスクを起票してからエージェントに渡す。タスクは <code>todo</code>、<code>in_progress</code>、<code>in_review</code>、<code>done</code>、<code>canceled</code> の状態とメモ、関連するエージェント・プルリクエスト・ファイル・元になった Linear や Jira の課題へのリンクを持ち、ワークストリームの共有フォルダにタスクごとのフォルダとして保存される。配下のエージェントはタスクを読んで一覧できるが、作成・変更・削除はオーケストレーターだけに許されている。エージェントのどれかが人の返答や承認を待つと、タスクは状態にかかわらず「Waiting on you」の欄に表示される。</p><p>書き込みを 1 か所に絞る設計は、7 月 30 日号で扱った「マルチエージェントは書き込みを一本化する」という合意と同じ考え方だ。配下のエージェントは互いの会話を見ないため、作業の全体像はタスク一覧にしか残らない。全員が自由に書き換えられると、状態の不整合がそのまま計画の破綻になる。Chase の記事は、Factory のこの使い方を「人間向けではなく主にエージェントの仕組みのためのチケット」と紹介し、長期の状態とエージェント同士の連絡を解くものと整理している。チケットが作業の単位になると、費用もその単位で数えられる。Factory の Analytics API は、Linear や Jira の課題ごとにクレジット消費を集計する <code>/tickets</code> をプライベートプレビューで提供している。</p>
+    <p>AWS は re:Invent のまとめ記事で、ソフトウェアエンジニアリングのエージェントはモデル呼び出しのほかにコードのビルド、テスト、ファイルの読み書き、他アプリとのやり取りをしていると書いた。そのうえで「推論を 2 倍速くしても、エージェントが時間の半分をテスト待ちに使っているなら、エージェントは 2 倍速くならない」と指摘している。同じ記事は、入力の処理を Trainium3、応答の生成を新しい推論用チップの Trn3SR システムに分担させる構成と、モデル呼び出しの周りの CPU 処理に向けた Graviton5 インスタンスを並べて紹介している。速度の上限が推論の外にあることは、OpenAI 自身も認めている。Skydive の発表では、アプリやサイトの読み込み・描画が遅い場合や、アプリ側が操作速度を制限している場合は、それが速度の上限になると書いている。Ultrafast モードのドキュメントも、持続接続がなければ通信の負担で速さの効果が目減りすると警告し、ツール呼び出しを続けて行うエージェントには WebSocket を強く勧めている。</p><p>最速ティアを買えば済む話ではない、というのが各社に共通する見方だ。Ultrafast は OpenAI の API で最も速いサービスティアで、ドキュメントは「速さが高いコストに見合うときに使う」としている。Skydive の Fastest ティアは Pro 500 プランで週 2.7 時間しか使えず、Default ティアの 25 時間と比べると約 10 分の 1 だ。生成を速くするほど 1 時間あたりのコストは上がるが、タスク時間のうち生成が占める割合が小さければ、払った分ほど速くはならない。どこに投資するかを決めるには、タスク時間を推論、ツール実行、通信、外部の応答に分けて測る必要がある（この結論は上記の各社の記述から読み取ったもので、各社が明示した設計原則ではない）。</p>
     <div class="example">
-      <div class="product">Factory Workstreams（Tasks）</div>
-      <div class="approach">オーケストレーターが成果物ごとにタスクを起票し、状態・メモ・リンクを更新する。配下のエージェントは読み取りのみ</div>
-      <div class="detail">人の対応が必要なもの（計画の承認、質問への回答、プルリクエストのレビュー）は in_review に移り、ボードの列はエージェントだけが動かすため人はドラッグで状態を変えられない。タスクの変更は、オーケストレーターへのチャットで依頼する</div>
-      <a href="https://docs.factory.com/workstreams/tasks">📄 一次ソース</a>
+      <div class="product">AWS（re:Invent 2026 のエージェント向けインフラ）</div>
+      <div class="approach">エージェントの所要時間をシステム全体で捉え、入力処理と生成を別チップに分担させる Trn3SR と、ビルドやテスト向けの Graviton5 を同じ文脈で提示する</div>
+      <div class="detail">「推論を 2 倍速くしても、時間の半分がテスト待ちなら 2 倍速くはならない」という説明は、モデル提供者自身がボトルネックの移動を認めた点で代表的。Trn3SR は Trainium3 が入力を処理し、Trn3SR システムが応答生成を加速する分担構成で、Ergo の Turbo モード（毎秒 2,200 トークン、限定プレビュー・料金未定）もこの上で動く</div>
+      <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> エージェントに長い作業を分割させるなら、作業一覧の書き込み権を 1 つのオーケストレーターに絞り、他のエージェントには読み取りだけを許す。各タスクに元の課題とプルリクエストへのリンクを持たせておけば、進捗の確認と費用の集計を同じ単位で行える。</div>
+    <div class="example">
+      <div class="product">OpenAI Ultrafast モード（API のサービスティア）</div>
+      <div class="approach">最速ティアを service_tier で選ばせつつ、エージェント用途では持続接続との併用を前提にする</div>
+      <div class="detail">対応モデルは GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol で、レート制限は Standard・Fast と別枠。ドキュメントは「ツール呼び出しを立て続けに行うエージェント用途では特に WebSocket を強く勧める」「持続接続がないと通信の負担で遅延短縮の効果が目減りする」と書く。生成速度を売る製品のドキュメント自身が、推論の外の時間に注意を促している</div>
+      <a href="https://developers.openai.com/api/docs/guides/ultrafast-mode">📄 一次ソース</a>
+    </div>
+    <div class="takeaway"><strong>示唆:</strong> 高速ティアや高速モデルに払う前に、代表タスク 1 本のトレースを推論・ツール実行・通信・外部応答に分けて合計してみるべきだ。推論の割合が半分を切っているなら、先に削るのはテスト時間や往復の回数のほうになる。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    チケットはエージェントのために作られた仕組みではないが、誰が・何を・どこまでやったかを残すという役目は、相手が人でもエージェントでも変わらない。3 社に共通しているのは、エージェントのために新しい管理画面を作らず、人の仕事を回してきた記録の上にエージェントを載せた点だ。採用するときに最初に決めるべきは、モデルの選定ではなく、チケットの書き込み権と最終的な責任を誰に持たせるかだろう。
+    10 倍、17 倍、2,200 トークンと大きな数字が並んだ 2 週間だったが、発表を読むと各社が実際に削ったのは往復の回数と待ち方で、生成そのものを速くした話は一部にとどまる。エージェントの遅さは、手数の多いワークフローの遅さでもある。モデルの速度表を見比べる前に、自分のエージェントのトレースを 1 本開いて、時間がどこで使われているかを確かめたい。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://linear.app/changelog/2026-06-11-coding-sessions">Linear Coding sessions — 課題を担当させるとクラウドでコーディングが始まる</a><span class="quick-summary">課題を Linear に割り当てると、Claude Code か Codex を使うコーディングセッションがクラウドで始まり、課題の履歴や顧客要望を文脈にして差分を出す。新規のバグ報告を先に調べさせるトリアージ設定もあり、Linear は社内で受けたバグ報告の約 30% をほぼ最初の試行で解決していると書いている。</span></div>
-  <div class="quick-link"><a href="https://linear.app/changelog/2026-12-03-linear-documents">Linear Documents と Automations — dry run で事前確認、MCP 接続はチーム単位で制限</a><span class="quick-summary">Linear Agent や MCP 経由の自前エージェントがドキュメントを編集でき、Automations（旧 Loops）は実行前に dry run で挙動を確認できるようになった。チケットの上でエージェントを動かすときに、触れるデータをチーム単位で絞る設定が加わった。</span></div>
-  <div class="quick-link"><a href="https://docs.factory.com/api-reference/analytics">Factory Analytics API — エージェントのコストをチケット単位で集計</a><span class="quick-summary">セッション、プルリクエスト、Linear・Jira の課題、プロジェクトごとにクレジット消費を割り当てて返す API で、チケット単位の集計はプライベートプレビュー。チケットを作業の単位にすると、12 月 5 日号で扱った効果測定もその単位で行えるようになる。</span></div>
+  <div class="quick-link"><a href="https://developers.openai.com/api/docs/guides/websocket-mode">OpenAI、Responses API の WebSocket モードのガイド</a><span class="quick-summary">1 本の持続接続で response.create を繰り返し、previous_response_id で会話を続ける使い方と、圧縮後の続け方や複数会話の扱いをまとめた公式ガイド。今号の 1 つ目のセクションで扱った「往復の固定費を減らす」を自分の実装で試すときの出発点になる。</span></div>
+  <div class="quick-link"><a href="https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新">DeepSeek、API ドキュメントの更新履歴に V4.1-Flash-1214 の項目（中国語）</a><span class="quick-summary">1214 版の変更点、ベンチマークの注記（コーディング系は Claude Code フレームワークで計測、OSWorld はオフライン 82 問）、CUA の対応バックエンドを一覧できる。並列ツール呼び出しの効果を自社タスクで確かめる前に、公表値の測り方を押さえておく資料として使える。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-12</span><div class="body"><a href="ai-trends/2026-12-12.html">エージェントへの仕事の渡し方は「チャット」から「チケット」へ — 担当者欄に入れても責任は人に残す、止まったらチケットで人に返す、長い作業は自分で起票して割る</a><span class="sub">人からエージェントへの依頼は、チャット欄ではなくチケットの担当者欄から出せるようになった。Jira は担当者のドロップダウンで Rovo や GitHub Copilot のコーディングエージェントを選べ、Linear はエージェントを「委任先」として付けても担当者は人のまま残す</span></div></div>
   <div class="archive-item"><span class="week">2026-12-10</span><div class="body"><a href="ai-trends/2026-12-10.html">エージェントのツール面は「MCP か CLI か」から「置き場所で使い分ける」へ — CLI はエージェントが読む前提で出力を変える、クラウドは MCP・手元は CLI、どちらが軽いかは測ってから決める</a><span class="sub">既存の CLI が「エージェントが読む」前提の出力モードを持ち始めた。DuckDB はエージェントの環境変数を検出すると表を軽量な Markdown に変え、切り詰めを明示し、エラーを JSON で返す。Cloudflare の cf は JSON を標準出力、進捗を標準エラーに分け、全 API コマンドに dry-run を付けた</span></div></div>
   <div class="archive-item"><span class="week">2026-12-08</span><div class="body"><a href="ai-trends/2026-12-08.html">自社エージェントのトレースで小型オープンモデルを鍛える — 学習させるのは手順ではなく最終出力、採点器は人と突き合わせてから使う、観測基盤をそのまま学習パイプラインにする</a><span class="sub">学習させる対象は「エージェントが辿った手順」より「最終出力」の方が効いた。LangChain では教師モデルの軌跡で SFT するとツール呼び出しが 1 問あたり 5 回から 14.5 回に増え、最終回答だけを比べる DPO を本番に採用した。Arize も途中の検証・修正ステップを教師データから外し、1 回で答えさせる形にした</span></div></div>
   <div class="archive-item"><span class="week">2026-12-05</span><div class="body"><a href="ai-trends/2026-12-05.html">コーディングエージェントの効果測定は「受け入れた行数」から「マージされた成果への帰属」へ — 単位は PR にする、帰属は書いた時点で記録する、マージの後まで追う</a><span class="sub">数える単位が「受け入れた提案」から「マージされた PR」に移った。GitHub は 12 月 4 日から、cloud agent が作った PR を起動したユーザーに帰属させてユーザー別に返す。Claude Code は少なくとも 1 行を Claude Code で書いたマージ済み PR を数え、全体に占める割合を出す</span></div></div>
@@ -228,7 +234,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-12.json">data/ai-trends/2026-12-12.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-15.json">data/ai-trends/2026-12-15.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
