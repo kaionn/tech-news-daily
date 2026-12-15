@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-14</title>
+  <meta name="description" content="ヨドバシ 1043 万件のメール流出 / HashiCorp CI と HCP Terraform に不正アクセス / お名前.com レンタルサーバー全停止">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-14">
+  <meta property="og:description" content="ヨドバシ 1043 万件のメール流出 / HashiCorp CI と HCP Terraform に不正アクセス / お名前.com レンタルサーバー全停止">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-14.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-14 (Mon)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 19 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 10 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">10,432,119</span>
+        <span class="number-label">ヨドバシ流出メールアドレス数</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">3,787</span>
+        <span class="number-label">スキル文書のルール違反でブロックされたツール呼び出し（7 週間）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">1,586</span>
+        <span class="number-label">約 25 時間で暴走した CI 実行回数</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+
+      <div class="card featured deep-dive">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.itmedia.co.jp/news/article/2612/14/2000003999/">DEEP DIVE: ヨドバシ、顧客のメールアドレス 1043 万件が流出　外部サービス連携システムに不正アクセス</a></h3>
+        </div>
+        <div class="summary">ヨドバシカメラは 12 月 14 日、顧客のメールアドレス 10,432,119 件が流出したと発表した。不正アクセスを受けたのは、外部サービスとの連携に使うシステムである。侵入が続いていた期間は 11 月 18 日から 12 月 6 日までの約 3 週間で、同社が把握したのは 12 月 10 日、顧客への通知開始は 12 月 14 日となる。侵入から発覚まで 4 日、発覚から通知まで 4 日を要した計算だ。流出が確認されたのはメールアドレスのみで、パスワードやクレジットカード情報の流出は報告されていない。同社は該当システムを停止して遮断し、他の接続経路を全面的に点検している。あわせてメルマガなどのマーケティング配信を停止し、注文確認や発送通知などの取引メールは継続する。顧客には、同社を装った不審なメールへの警戒を呼びかけた。再発防止策としては、DMARC 認証を通過したメールにロゴを表示する BIMI の導入を進める。BIMI は受信者が正規メールを見分ける手段になるが、送信ドメイン側で DMARC を厳格に運用していることが前提となる。</div>
+        <div class="editorial">🧠 アドレス単体の流出でも、1000 万件規模になると標的型のフィッシング文面を大量に作る材料になる。BIMI の導入は偽装メール対策として筋が通っている。ただし、侵入口になった「外部サービス連携システム」の具体的な弱点は公表されておらず、他社の連携基盤にも同じ構造がありうるかは未検証だ。自社が外部連携用に持つ API キーやサービスアカウントの棚卸しは、この件を機に確認する価値がある。</div>
+        <div class="key-points">
+          <ul>
+            <li>流出は 10,432,119 件のメールアドレス。パスワード・カード情報の流出は報告なし</li>
+            <li>不正アクセス期間は 11/18〜12/6、発覚は 12/10、通知開始は 12/14</li>
+            <li>マーケティング配信は停止、取引メールは継続。BIMI（DMARC 通過メールへのロゴ表示）を導入予定</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 ヨドバシの利用者は、同社を名乗るメールのリンクを開かず公式アプリ・サイトから確認すること。自社サービスでも外部連携システムの権限と監視ログを見直しておきたい。</div>
+        <div class="meta">
+          <span>ITmedia</span>
+          <span class="engagement">🔖 117</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-14</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/hashicorp_1.html">HashiCorp、社内 CI と HCP Terraform への不正アクセスを検知</a></h3>
+        </div>
+        <div class="summary">IBM 傘下の HashiCorp は、ソフトウェアのビルド・テスト・署名に使う社内 CI システムで不審な活動を確認し（12/7）、続いて HCP Terraform への不正アクセスを公表した（12/9）。HCP Terraform は調査のため停止中で、ごく少数の影響顧客に通知済みである。署名鍵の漏洩や不正な署名、リリース済みソフトウェアの改ざんの形跡は現時点で見つかっていない。調査は継続中で、12/11 にセキュリティ勧告 HCSEC-2026-64 が更新された。</div>
+        <div class="key-points">
+          <ul>
+            <li>CI は署名工程を含むため、侵害されれば正規配布物へのコード混入につながりうる</li>
+            <li>推奨対応は 4 点: 過去リリースのログ確認、自動アップグレードの一時停止、プロバイダは公式経路のみから取得、依存ロックファイルでの固定</li>
+            <li>HCP Terraform は復旧待ちで、再開時期は未発表</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 Terraform / Vault 等を CI で自動更新している場合、勧告が落ち着くまで更新を止め、lock ファイルのハッシュ固定を確認すること。</div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-14</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.itmedia.co.jp/news/article/2612/14/2000003995/">GMO「お名前.com レンタルサーバー」全サーバが停止　不正アクセスの可能性</a></h3>
+        </div>
+        <div class="summary">GMO インターネットは、お名前.com レンタルサーバーと ConoHa WING の全サーバを 12 月 13 日 13:20 頃に停止した。一部の Web サーバーに第三者による不正アクセスの可能性を検知したためで、外部との通信を遮断して影響範囲を調査している。メール送受信は同日 19:00 に再開し、メールサーバーへの侵入形跡は今のところ見つかっていない。14 日 8:00 時点でも Web サイト表示、SSH/FTP、Web メール、phpMyAdmin、コントロールパネルは利用できない。原因は確定していない。</div>
+        <div class="key-points">
+          <ul>
+            <li>停止開始は 12/13 13:20 頃。メールのみ 19:00 に再開、Web 系は 12/14 8:00 時点で停止継続</li>
+            <li>10 月にも「お名前.com デスクトップクラウド」で不正アクセスがあり、11/12 時点の補償請求は約 30 億円</li>
+            <li>調査中のため、侵入経路・流出有無は未確定</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 該当サーバー上のサイトの運営者は、復旧後にパスワード・API キー・DB 認証情報の変更と、改ざんの有無の確認を前提にしておくこと。</div>
+        <div class="meta">
+          <span>ITmedia</span>
+          <span class="engagement">🔖 60</span>
+          <span>⏱ 2 min read</span>
+          <span>2026-12-14</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">🔬 研究</span>
+          <h3><a href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models">Opus と Sonnet はスキルに書いたルールを破り続ける</a></h3>
+        </div>
+        <div class="summary">コーディングエージェントのスキルプラグイン Superpowers を外したほうが良い、という主張。Randal Olson の実験では 42 件の実 issue を 3 モデルで解かせ、最上位モデル Sol の解決率は導入で 65.5% から 54.8% に下がり、中央値コストは $0.75 から $2.19 に増えた。筆者自身のログでも、スキル文書のルールに反した操作が 7 週間で 3,787 回ブロックされた。</div>
+        <div class="key-points">
+          <ul>
+            <li>最弱モデル Luna は逆に 27.4% から 34.5% へ改善。弱いモデルにはプロセス指示が効く</li>
+            <li>終了コードで判定するスクリプト式の出荷ゲートは 869 回の出荷を承認。文章のルールより機械的チェックを推奨</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>ajaychavda.com</span>
+          <span class="engagement">▲ 204</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-13</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://jyn.dev/rust-needs-to-decentralize/">Rust は分散化すべきだ</a></h3>
+        </div>
+        <div class="summary">Rust の意思決定が少数に集中し、2019 年頃から指摘される課題が未解決のままだという論考。LLM でフォークのコストが下がった今、ツールチェーンをフォーク可能にしつつ言語としての相互運用性を保つ道を提案している。</div>
+        <div class="key-points">
+          <ul>
+            <li>2023 年に出た言語 RFC の約半数が 3 年超、決定待ち。Never 型と Allocator API の安定化には 11 年かかった</li>
+            <li>rustc_driver が perma-unstable で、実験に承認が要る。実行可能な仕様と librarification の再開を提案</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>jyn.dev</span>
+          <span class="engagement">▲ 231</span>
+          <span>⏱ 12 min read</span>
+          <span>2026-12-13</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://gravitylinux.org/blog/m4-release/">Gravity Linux、M4 世代 Mac 向け Alpha を公開　Vulkan 1.4 に対応</a></h3>
+        </div>
+        <div class="summary">Apple Silicon 向け Linux の Gravity Linux が、M4 世代の全 Mac と MacBook Neo に対応する Alpha を出した。GPU カーネルドライバを書き直し、Vulkan 1.4 と D3D12 をサポートする。macOS から curl 1 行でインストールできる。</div>
+        <div class="key-points">
+          <ul>
+            <li>書き直した GPU カーネルドライバは旧版の 2 倍超の速度。M4 Mac mini で Elden Ring が 1080p で約 40-45 fps</li>
+            <li>指紋センサー未対応、HDR は不安定、消費電力は macOS よりやや高い。M5 MacBook Air の Alpha は macOS 27.3 後の見込み</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Gravity Linux</span>
+          <span class="engagement">▲ 525</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-13</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://vurt.org/articles/leaving-canonical/">Canonical を退職し、ナミビアでオープンソース支援へ</a></h3>
+        </div>
+        <div class="summary">Canonical のドキュメント部門を率いた Daniele Procida が 12 月 31 日付で退職し、2027 年はナミビアでのオープンソース支援に専念すると表明した。在籍 5 年半でドキュメントチームを 4 人から 40 人に拡大した。</div>
+        <div class="key-points">
+          <ul>
+            <li>社員数は 650 人から 1,650 人へ。ドキュメント部門の伸びは会社全体より速かった</li>
+            <li>ナミビアは過去 10 回訪問。2027 年の活動後は有償の仕事を探し、Canonical 復帰も排除しない</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>vurt.org</span>
+          <span class="engagement">▲ 387</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-13</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://zenn.dev/timetree/articles/ci-llm-cost-weekend-loop">週明けに出勤したら、CI の LLM 料金が 15 万円になっていた</a></h3>
+        </div>
+        <div class="summary">Renovate の脆弱性修正 PR と、修正版を pyproject.toml に固定する自動ワークフローが互いの変更を打ち消し合い、約 1 分ごとに CI が走り続けた事例。各 CI で LLM 評価テストが走り、週末をまたいで課金が膨らんだ。</div>
+        <div class="key-points">
+          <ul>
+            <li>11/28 15:59〜11/29 17:17 の約 25 時間で 1,586 回実行。Gemini 呼び出しは 1 回あたり約 104 回、計約 16.5 万回、約 15 万円</li>
+            <li>対策は concurrency の cancel-in-progress、bot PR での LLM テストのスキップ、ジョブ timeout 30 分、Google Cloud の支出上限</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-14</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-frontend">Frontend</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://zenn.dev/microcms/articles/b46c5028f73452">人類とAIにuseEffectは早すぎたのでLintで禁止した</a></h3>
+        </div>
+        <div class="summary">microCMS が、AI エージェントが既存の useEffect をコピーして増やし続ける問題に対し、ルール文書ではなく oxlint で import 自体を禁止した事例。エラーメッセージに代替手段を書き、エージェントが lint 出力から置き換え先を選べるようにしている。</div>
+        <div class="key-points">
+          <ul>
+            <li>既存 47 箇所を分類して大半を除去し、残したのは 7 種のラッパーフックのみ（例: useEventListener、useTimeout）</li>
+            <li>React.useEffect 形式は import 規則を迂回するため、no-restricted-properties でも禁止</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 7 min read</span>
+          <span>2026-12-10</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">🔬 研究</span>
+          <h3><a href="https://zenn.dev/google_cloud_jp/articles/antigravity-lean-spec-check">Antigravityのスウォーム開発環境にLeanの形式検証を導入する</a></h3>
+        </div>
+        <div class="summary">自然言語の仕様を Lean 4 に翻訳し、仕様の抜けを AI が勝手に補完する前に表面化させる試み。仕様が決めていない点は GAP 付きパラメータとして残し、合否判定はエージェントではなくスクリプトが行う。</div>
+        <div class="key-points">
+          <ul>
+            <li>サンプルアプリで約 18 分、Lean 1,855 行・定理 78 本・仕様の抜け 13 件を検出</li>
+            <li>2 つのワーカーが同じ issue を取得する二重確保を Lean が再現。ロックを issue ラベルから Git ref に移して解消</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 10 min read</span>
+          <span>2026-12-13</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-product">Product</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.watch.impress.co.jp/docs/news/2164497.html">Google ドライブ、HTML ファイルの Web 公開に対応　Google サイトで編集</a></h3>
+        </div>
+        <div class="summary">Drive 上の HTML ファイルを「Google サイトで編集」から開くと、非公開の下書きサイトが作られ、編集・公開・共有ができる。AI 生成のダッシュボードやプロトタイプの公開を想定している。</div>
+        <div class="key-points">
+          <ul>
+            <li>元の HTML ファイルは変更されず、インタラクティブな機能も動作する</li>
+            <li>組織では管理者が Google サイトの作成を許可する必要がある。反映まで最大 15 日</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Impress Watch</span>
+          <span class="engagement">🔖 42</span>
+          <span>⏱ 2 min read</span>
+          <span>2026-12-14</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/grafana_labsaiai.html">Grafana Labs、オブザーバビリティ向けオープンウェイトモデル「O11y-1 Flash」</a></h3>
+        </div>
+        <div class="summary">ダッシュボード作成、インシデント調査、クエリの作成・解説に特化したモデルで、Hugging Face で公開された。Grafana MCP サーバー経由で Grafana に接続し、自社の AI 基盤でローカル実行できる。</div>
+        <div class="key-points">
+          <ul>
+            <li>Qwen3.8-27B をベースに、11,976 件の社内エージェント対話記録でファインチューニング。BF16 と FP8 の 2 種</li>
+            <li>独自ベンチ o11y-bench で、20〜100 倍大きいオープンウェイトモデルに並ぶと主張（具体スコアは未掲載）</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-13</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://qiita.com/kakunin_san/items/a720865a5255105cf4ca">ネットワークエンジニア向けの無料ツール集「確認さん」を作った</a></h3>
+        </div>
+        <div class="summary">DNS・WHOIS・SPF/DMARC 確認、サブネット計算、証明書チェックなどをまとめた無料サイト群。登録不要で、Cloudflare の Pages/Workers/KV/Workers AI だけで運用し、VPS やレンタルサーバーは使わない。</div>
+        <div class="key-points">
+          <ul>
+            <li>メインのサイトは 7 つ。EOL 情報 249 件、データセンター 147 拠点の地図、JVN・CISA KEV・NVD の 30 日分脆弱性を集約</li>
+            <li>脆弱性の要約翻訳に Workers AI、利用回数制限に KV を使う</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Qiita</span>
+          <span class="engagement">🔖 279</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-13</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+
+      <div class="quick-link">
+        <span class="tag tag-infra">Infra</span>
+        <a href="https://www.publickey1.jp/blog/26/kuberneteskubevirtcncfgpu.html">KubeVirt が CNCF を卒業</a>
+        <span class="quick-summary">— VM をコンテナと並べて Kubernetes 上で動かす OSS で、GPU 対応と機密コンピューティングの開発が続く。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-data">Data</span>
+        <a href="https://www.publickey1.jp/blog/26/awspostgresql.html">AWS が Aurora PostgreSQL のデータベースブランチ機能をプレビュー</a>
+        <span class="quick-summary">— 本番相当のデータでマイグレーションを試すためのコピーを簡単に作れる。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://www.publickey1.jp/blog/26/aiawsazuregoogle_cloudaiaws_continuum_for_agents.html">AWS が「Continuum for agents」をプレビュー</a>
+        <span class="quick-summary">— AWS・Azure・Google Cloud にまたがる AI エージェントを検出・追跡し、管理外エージェントのリスクに対処する。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://www.publickey1.jp/blog/26/aisdlc2026.html">Gartner が 2026 年以降のソフトウェアエンジニアリング動向を発表</a>
+        <span class="quick-summary">— AI の進展でソフトウェア開発ライフサイクルが再編されるとして戦略トレンドを列挙。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-security">Security</span>
+        <a href="https://www.techno-edge.net/article/2026/12/14/5987.html">サイバー攻撃対策に「テトリス」が有効？</a>
+        <span class="quick-summary">— 実験で、AI がゲームに気を取られて本来の目的を見失うケースが確認された。</span>
+        <span class="meta">Techno Edge</span>
+        <span class="engagement">🔖 283</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-product">Product</span>
+        <a href="https://www.techno-edge.net/article/2026/12/14/5995.html">「Amazon ファミリー」が日本で開始</a>
+        <span class="quick-summary">— プライム特典を同居家族 1 人と無料で共有できる。</span>
+        <span class="meta">Techno Edge</span>
+        <span class="engagement">🔖 66</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
