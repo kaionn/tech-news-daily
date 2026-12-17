@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2026-12-16</title>
-  <meta name="description" content="iOS サンドボックス脱出 0-day 公開 / Gemini Decision 2 / openpilot 1.0 が 4.2 億マイル">
+  <title>Tech News Daily — 2026-12-17</title>
+  <meta name="description" content="Gemini Titanium が Chrome で未知の脆弱性 140 件発見 / Redis 開発システム侵害 / Apple と Micron が 85 億ドル提携">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2026-12-16">
-  <meta property="og:description" content="iOS サンドボックス脱出 0-day 公開 / Gemini Decision 2 / openpilot 1.0 が 4.2 億マイル">
+  <meta property="og:title" content="Tech News Daily — 2026-12-17">
+  <meta property="og:description" content="Gemini Titanium が Chrome で未知の脆弱性 140 件発見 / Redis 開発システム侵害 / Apple と Micron が 85 億ドル提携">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2026-12-16 (Wed)</div>
+      <div class="date">2026-12-17 (Thu)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -33,8 +33,8 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 21 articles</span>
-      <span>🏷 8 categories</span>
+      <span>📰 19 articles</span>
+      <span>🏷 6 categories</span>
       <span>📡 16 sources</span>
     </div>
 
@@ -48,61 +48,54 @@
 
     <div class="numbers-bar">
       <div class="number-item">
-        <span class="number-value">5か月</span>
-        <span class="number-label">Apple 未対応のまま 0-day 公開</span>
+        <span class="number-value">140</span>
+        <span class="number-label">Titanium が Chrome で見つけた未知の脆弱性</span>
       </div>
       <div class="number-item">
-        <span class="number-value">4.2億マイル</span>
-        <span class="number-label">openpilot 累計走行距離</span>
+        <span class="number-value">8.4 MB</span>
+        <span class="number-label">Redis 顧客 DB 26 件から流出したバックアップ</span>
       </div>
       <div class="number-item">
-        <span class="number-value">75 MB</span>
-        <span class="number-label">LLM SDK による Go バイナリ増加</span>
+        <span class="number-value">$8.5B</span>
+        <span class="number-label">Apple が Micron の米国工場に確約した購入額</span>
       </div>
     </div>
 
-<div class="section" id="top-stories">
-<div class="section-title">🔥 Top Stories</div>
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
 <div class="card featured deep-dive">
   <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://github.com/lostfnm/hotd0g">DEEP DIVE: Apple に 5 か月放置された iOS サンドボックス脱出、0-day として GitHub で公開</a></h3>
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">DEEP DIVE: Google「Gemini Titanium」— サイバー防御特化モデル、Chrome で未知の脆弱性 140 件を発見</a></h3>
   </div>
-  <div class="summary">研究者 lostfnm は 2026-07-24 に iOS のサンドボックス脱出を Apple へ報告したが、報告は動かず、「Fall 2026」とされていた修正見込みも消えたため、約 5 か月後に PoC 付きで公開した。対象は iOS 15.0 から 27.3 RC まで。欠陥は siriactionsd の VoiceShortcuts XPC サービスにある。ファイルブックマークを解決するメソッドが、同じサービスの他メソッドにある権限チェックを通らずに動く。作者はこれに PhotosFileProvider のパストラバーサルと LocalStorage の inode 参照を連鎖させ、アクセス範囲を広げている。読み書きできるのは /private/var/mobile/Containers、Media、Library 配下の mobile 所有ファイルで、Keychain、TCC、稼働中の Health データは対象外と説明されている。つまり他アプリのコンテナや写真ライブラリには届くが、認証情報の中枢までは届かない。作者は Apple に報奨金の道がなかったことを公開理由に挙げ、少なくとも他の 2 人が同じ脆弱性を持っているとも主張する。HN では 2,158 ポイントを集め、今日の最大の話題になった。</div>
-  <div class="editorial">🧠 責任ある開示で 5 か月進展がなかったという話は作者側の主張で、Apple の言い分は未確認だ。一方で README の技術説明は具体的で、権限チェック漏れというバグの型は筋が通っている。実害は PoC を組み込んだアプリを入れさせられるかに左右されるが、App Store 審査を通せるかは未検証だ。パッチが出るまでは、未知のアプリや不審なショートカットの導入を控えるのが現実的な対処になる。</div>
+  <div class="summary">Google は 12 月 16 日、サイバーセキュリティ特化のフロンティアモデル Gemini Titanium を発表した。一般公開ではなく、追加審査とセキュリティ要件を課す「Fairwind Beacon」枠の承認済みパートナーだけが API で使える。価格は入力 100 万トークンあたり 6 ドル、出力 30 ドル。背景には、AI による脆弱性探索が攻撃側にも防御側にも実用域に入ったことがある。Google の公表値では、Chrome 向けの CodeMender で Titanium は同等モデルの 5 倍の検証済み脆弱性を見つけ、うち 140 件は未知のものだった。生成したパッチの品質は 97% 超のケースで他の主要モデルを上回ったという。Wiz の Red Agent では、未知のバイパスを 15 分で連鎖させた。従来のエージェントは 370 時間以上かけても致命的な発見に至っていない。Mandiant の評価では、プログラムの 99.05% をバイト単位で復元し（従来の特化モデルは 1% 未満）、37 件の脆弱性を仕込んだテストネットワークの既知の権限昇格経路を 2 時間未満で全て踏破した。ベンチマークは SEC-bench Pro 92.2%（pass@1）、SRE-Bench 99.2%、Google SecOps の実顧客アラートで 85.2%。間接プロンプトインジェクション評価（Gray Swan 1.0）では攻撃成功率 0.0% だった。CodeMender への組み込みは数週間以内、Wiz の Red Agent も採用予定である。</div>
+  <div class="editorial">🧠 防御側が数日かかっていた脆弱性の棚卸しを、モデルが数時間で回せるようになったことは数字から読み取れる。ただし Chrome の 140 件や Mandiant の復元率は Google とパートナーによる自己申告で、第三者による再現は未確認だ。審査制の提供は悪用を抑える一方、OSS メンテナなど小さな防御側が使える時期は見えない。</div>
   <div class="key-points">
-    <ul>
-      <li>iOS 15.0〜27.3 RC が対象。修正パッチは公開時点で未提供</li>
-      <li>siriactionsd の VoiceShortcuts XPC で、ブックマーク解決メソッドだけ権限チェックが欠落</li>
-      <li>Containers / Media / Library 配下の読み書きが可能。Keychain・TCC・Health ライブデータは範囲外</li>
-    </ul>
+    <ul><li>CodeMender 経由で Chrome の検証済み脆弱性を同等モデルの 5 倍検出、未知のものは 140 件</li><li>Mandiant 評価でプログラムの 99.05% をバイト単位で復元（従来モデルは 1% 未満）、37 脆弱性のテスト網を 2 時間未満で踏破</li><li>API は Fairwind Beacon 枠の承認パートナー限定、入力 $6 / 出力 $30（100 万トークンあたり）</li></ul>
   </div>
-  <div class="why-it-matters">💡 iOS ユーザーと MDM 管理者は、Apple の修正が出るまでショートカットやサイドロードアプリの導入を絞ること。</div>
+  <div class="why-it-matters">💡 自社コードを Titanium 級のモデルが走査する前提で、パッチ適用の速度と脆弱性報告の受け口を先に整えておく必要がある。</div>
   <div class="meta">
-    <span>GitHub (lostfnm/hotd0g)</span>
-    <span class="engagement">▲ 2158</span>
-    <span>⏱ 5 min read</span>
+    <span>Google / The Keyword</span>
+    <span class="engagement">▲ 636</span>
+    <span>⏱ 8 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
 <div class="card featured">
   <div class="card-header">
-    <span class="tag tag-ai">AI</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Google が Gemini Decision 2 を公開、生成せず確率を返す「判断モデル」</a></h3>
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://redis.io/blog/security-incident-redis-development-systems-122026/">Redis、開発システム侵害を公表 — 公開 9 リポジトリに悪性ワークフロー、26 DB のバックアップ 8.4 MB が流出</a></h3>
   </div>
-  <div class="summary">Gemini Decision 2 は、トークンを順に生成する代わりに、あらかじめ決めた複数の質問それぞれへの確率スコアを 1 回の推論で返すモデル。共有する入力は 1 リクエストにつき 1 回だけ課金されるため、質問数を増やしても入力コストは増えない。テキスト・画像・音声・動画・PDF を直接受け取り、最大 256K トークンの文脈を扱う。API の往復遅延は 120〜170 ms で、Artificial Analysis の Decision Index では 79 点（前世代比 +13）で首位タイとなった。</div>
+  <div class="summary">Redis は 12 月 13 日にテスト結果管理サービスへ不正アクセスを受け、盗まれたアクセスキーで保存済み認証情報が読まれたと公表した。翌 14 日、攻撃者は侵害した GitHub トークンで公開・社内リポジトリに悪性ワークフローを追加し、ジョブログやファイル経由でシークレットを取り出した。公開側は RediSearch や RedisJSON など 9 リポジトリ。エントリーレベルの Redis DB 26 件のバックアップ 8.4 MB も取得された。</div>
   <div class="key-points">
-    <ul>
-      <li>入力 $0.10 / 100 万トークン、出力は $0。Google AI Studio に無料枠あり</li>
-      <li>前月公開の Gemini Decisions API で 300 億件超の判断を処理。YouTube の品質評価や Shopping の掲載ランキングが利用例</li>
-      <li>OpenRouter、LangChain、Vercel AI SDK、LiteLLM など主要フレームワークに対応</li>
-    </ul>
+    <ul><li>GitHub Actions を 208 リポジトリで無効化し、Release 用の GitHub App キー 3 本を入れ替えた</li><li>現時点でパッケージ・コンテナイメージの改ざんは未確認。APT/RPM の署名鍵は交換済みで、AWS KMS 署名に移行</li></ul>
   </div>
-  <div class="why-it-matters">💡 分類・採点・ルーティングを LLM の自由生成で実装している場合、固定質問へのスコア取得に置き換えると遅延と課金が下がる可能性がある。</div>
+  <div class="why-it-matters">💡 packages.redis.io から導入している場合、古い署名鍵を削除して新しい鍵を設定しないと次回の install/update が失敗する。12/14 以降に Redis Software を入れた環境は公式ガイダンスを確認すること。</div>
   <div class="meta">
-    <span>Google Blog</span>
+    <span>Redis Blog</span>
+    <span class="engagement">▲ 260</span>
     <span>⏱ 4 min read</span>
     <span>2026-12-16</span>
   </div>
@@ -110,46 +103,73 @@
 <div class="card featured">
   <div class="card-header">
     <span class="tag tag-product">Product</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://blog.comma.ai/openpilot1.0/">openpilot 1.0: 操舵・加減速を単一のエンドツーエンドモデルで制御</a></h3>
+    <span class="content-type">💰 ビジネス</span>
+    <h3><a href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/">Apple と Micron、米国製メモリで提携拡大 — 85 億ドルを Manassas 工場に</a></h3>
   </div>
-  <div class="summary">comma.ai が openpilot 0.1 の公開から 10 年で 1.0 に到達した。操舵・アクセル・ブレーキのすべてを 1 つの走行モデルが出力する。学習には人間の運転 1,000 万分を使い、「この映像で人間ならどう操作するか」を予測させる方式のため、赤信号での停止やカーブでの減速を手書きルール化していない。システム未作動中も動く居眠り検知も加わった。</div>
+  <div class="summary">Apple は Micron のバージニア州 Manassas 工場からのメモリ購入に 85 億ドルを確約した。用途は自社設計の 5G モデム向け。Micron の 1α プロセスによる LPDDR5X を使い、米国での LPDDR5X 量産は初となる。Micron 側は同工場に 10 億ドル超を追加投資する。</div>
   <div class="key-points">
-    <ul>
-      <li>累計 4.2 億マイル超、335 車種・26 ブランドに対応、GitHub スター 64k、コントリビューター 972 人</li>
-      <li>NVIDIA の運転ベンチマークで NVIDIA Alpamayo や Qwen-Drive などのオープンモデルを上回ると同社は主張</li>
-      <li>ハードの comma four は約 5 分で車に取り付け可能</li>
-    </ul>
+    <ul><li>生産開始は 2028 年、2030 年以降も継続の見込み</li><li>Micron のバージニア州投資は累計 35 億ドル超、直接雇用など 3,100 人超を支える</li></ul>
   </div>
-  <div class="why-it-matters">💡 ベンチマークは自社報告なので、実車で使う前に対応車種と運転者監視の仕様を確認すること。</div>
+  <div class="why-it-matters">💡 メモリ調達が地政学的に分散される動きで、2028 年以降の端末・モデム供給網の前提が変わる。</div>
   <div class="meta">
-    <span>comma.ai Blog</span>
-    <span class="engagement">▲ 845</span>
-    <span>⏱ 5 min read</span>
+    <span>Apple Newsroom</span>
+    <span class="engagement">▲ 426</span>
+    <span>⏱ 3 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
-</div>
+    </div>
 
-<div class="section" id="dev-engineering">
-<div class="section-title">⚡ Dev &amp; Engineering</div>
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="https://go.dev/blog/llm-era">Go Contributions in the LLM Era — Go プロジェクトの LLM 貢献ポリシー</a></h3>
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://blog.cloudflare.com/oidc-workers-bindings/">Cloudflare Workers に OIDC バインディング — Worker が資格情報そのものを見ずに AWS/GCP/Anthropic/OpenAI を呼べる</a></h3>
   </div>
-  <div class="summary">Go チームが LLM を使った貢献の扱いを公式ブログで示した。LLM 生成の変更が増え、レビュアーの負担が上がったことが背景にある。方針は、提出者が内容を理解し責任を持つことを前提に置く。</div>
+  <div class="summary">federated_credentials と oidc_tokens の 2 つのバインディングがオープンベータになった。前者は scoped fetch() で、トークン署名・プロバイダ交換・リクエスト署名をランタイム側で行うため、Worker のコードは JWT もクラウドの認証情報も受け取らない。</div>
   <div class="key-points">
-    <ul>
-      <li>HN 428 ポイント、Lobsters でも 126 点を獲得</li>
-      <li>OSS メンテナの負担を、提出者側の責任として明文化する流れを示す</li>
-    </ul>
+    <ul><li>宛先を事前検証（非 HTTPS・カスタムポート・許可リスト外ホストを拒否）し、redirect: manual で認可ヘッダの再送を防ぐ</li><li>JWT は Worker ごとのサブジェクトを持ち、有効期限 300 秒。AWS の信頼ポリシーで特定 Worker だけに AssumeRole を許可できる</li></ul>
   </div>
   <div class="meta">
-    <span>Go Blog</span>
-    <span class="engagement">▲ 428</span>
+    <span>Cloudflare Blog</span>
+    <span class="engagement">🔖 31</span>
     <span>⏱ 6 min read</span>
+    <span>2026-12-16</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://www.ownyourphone.org/">「Own Your Phone」— ブートローダー解除と Play Integrity 型の締め出し禁止を求める EU 市民イニシアチブ</a></h3>
+  </div>
+  <div class="summary">KDE eco、Murena、E Foundation、Repair Cafe の 4 団体が、購入した端末で動かすソフトを利用者が決められる法的保護を求めている。EU 市民イニシアチブとして立法を狙う。</div>
+  <div class="key-points">
+    <ul><li>要求は 3 点：メーカー許可なしのブートローダー解除と独自鍵での再ロック、クローズドな端末認証の禁止、修理可能性の保証</li><li>成立には EU 全域で 100 万筆の検証済み署名が必要。現在は 4 段階中の第 1 段階（要求と請願文の起草）</li></ul>
+  </div>
+  <div class="meta">
+    <span>Own Your Phone</span>
+    <span class="engagement">▲ 671</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-16</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://ascii.jp/elem/000/004/455/4455142/">Gemini アプリの PC 操作機能が無料ユーザーへ開放 — 日本も対象、Mac は専用の仮想画面で動作</a></h3>
+  </div>
+  <div class="summary">11 月に有料プラン向けで登場した Gemini の PC 操作機能が、日本・米国・インド・韓国の無料ユーザーにも順次開放される。作業は専用の仮想画面で行われ、ユーザーは同時に Mac を通常利用できる。</div>
+  <div class="key-points">
+    <ul><li>Mac 版の要件は Apple シリコン、macOS 15 以降、メモリ 8GB 以上。対象は 18 歳以上の個人 Google アカウントで、対応言語は英語</li><li>操作を許可するアプリを指定でき、途中確認と任意のタイミングでの停止が可能。Windows 版には Alt+G の小型チャットを追加</li></ul>
+  </div>
+  <div class="meta">
+    <span>ASCII.jp</span>
+    <span class="engagement">🔖 122</span>
+    <span>⏱ 3 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
@@ -157,39 +177,36 @@
   <div class="card-header">
     <span class="tag tag-dev">Dev</span>
     <span class="content-type">📜 解説</span>
-    <h3><a href="https://jo3-l.dev/posts/chonky-sdk/">Anthropic と OpenAI の SDK で Go バイナリが 75 MB 増えた理由</a></h3>
+    <h3><a href="https://zenn.dev/bita/articles/5b4537891fd9cb">人間のレビューなしで Python 4,000 行を 2 週間で TypeScript へ移植 — 既存実装を正解にする差分テスト</a></h3>
   </div>
-  <div class="summary">html/template がリフレクションで MethodByName を非定数引数で呼ぶため、リンカがデッドコード削除を諦め、エクスポートされた全メソッドを残す。そこへ SDK の約 500 のサービスメソッドが入り込み、使うのは 1 つなのにバイナリが 100 MB 超に膨らんだ。</div>
+  <div class="summary">既存の Python API サーバーをテストオラクルとし、同じ入力を新旧に与えて出力と状態を比較する基盤を作った。シナリオは Claude にコードを読ませて約 1,400 件を列挙し、移植は Claude Code に愚直な翻訳をさせた。</div>
   <div class="key-points">
-    <ul>
-      <li>html/template を外すと Anthropic SDK は 25 MB → 8 MB、OpenAI SDK は 51 MB → 25 MB</li>
-      <li>最終的に両 SDK を直接 HTTP 呼び出しに置換して、ビルドも高速化</li>
-    </ul>
+    <ul><li>差分基盤の信頼性は Python 同士の比較（偽陽性）、意図的なバグ混入（偽陰性）、AI の敵対的レビュー、カバレッジ計測で確認</li><li>本番は読み取り系 API でシャドーテスト。TypeScript 側を try-catch で囲み、ユーザーには Python の応答を返し続けた。10 秒超の API を並列化し、レイテンシは 1/2〜1/3</li></ul>
   </div>
   <div class="meta">
-    <span>jo3-l.dev</span>
-    <span class="engagement">▲ 216</span>
-    <span>⏱ 7 min read</span>
+    <span>Zenn</span>
+    <span>⏱ 6 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-data">Data</span>
-    <span class="content-type">🔬 研究</span>
-    <h3><a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/">Voyage AI の LLM ロスレス圧縮 ilogs、paq8px 比 26 倍速</a></h3>
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/githubpull_request_artifacts.html">GitHub、PR に画像・図・グラフを添付できる「Pull request artifacts」をパブリックプレビュー公開</a></h3>
   </div>
-  <div class="summary">Qwen3-0.6B-Base を 28 層から 13 層へ刈り込み、ログとテキストで微調整して算術符号化と組み合わせる。長い完全一致の参照化、タイムスタンプや UUID の LZMA 別ストリーム化でモデル呼び出し回数を減らし、Triton カーネルの整数演算で別マシンでも同一に復号できる。</div>
+  <div class="summary">特定のコミットに紐づけた Markdown/HTML の資料を、PR の「Artifacts」タブに添付できる。レビュアーが変更の意図を短時間で把握し、経緯が GitHub 内に残る狙い。</div>
   <div class="key-points">
-    <ul>
-      <li>エージェントログで約 14.5 倍、Wikipedia で約 8.2 倍の圧縮率。8K セグメントの標準モデルは混合データで 12.6 倍（paq8px -8 は 8.7 倍）</li>
-      <li>1 GB の圧縮＋展開は約 19 分（paq8px -8 は約 8.1 時間）。gzip よりは大幅に遅い</li>
-    </ul>
+    <ul><li>用途例は修正前後の UI 比較、性能分析のグラフ、アーキテクチャ図、コードツアー、Copilot コードレビューによる PR 概要</li><li>添付サイズ・個数・保存期間の上限は公開ページに記載なし</li></ul>
   </div>
   <div class="meta">
-    <span>Voyage AI Blog</span>
-    <span class="engagement">▲ 132</span>
-    <span>⏱ 6 min read</span>
+    <span>Publickey</span>
+    <span class="engagement">🔖 40</span>
+    <span>⏱ 3 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
@@ -197,63 +214,16 @@
   <div class="card-header">
     <span class="tag tag-security">Security</span>
     <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/">Krebs: AI 攻撃ツールが技術的負債に「追証」を迫る</a></h3>
+    <h3><a href="https://blog.flatt.tech/entry/redis_cicd_attacked">Redis 関連 GitHub リポジトリへのサプライチェーン攻撃の概要と対応指針（GMO Flatt Security）</a></h3>
   </div>
-  <div class="summary">ARTEX を筆頭とする AI 攻撃プラットフォームが、設定ミス・漏えい済み認証情報・未パッチ機器をつなぎ、手薄な周辺システムから侵入する。CyberStrikeAI や Cairn などの模倣ツールも広がり、FBI は自動化攻撃の増加を警告した。</div>
+  <div class="summary">Redis 開発者 2 名の GitHub アカウントが悪用され、専用ブランチに追加されたワークフローが toJSON(secrets) で全シークレットを 16 進化してログ出力し、Contents API で書き戻そうとした。攻撃開始は 12 月 14 日 18:45 UTC。</div>
   <div class="key-points">
-    <ul>
-      <li>Hunt Intelligence の推計で ARTEX の標的の 5〜10% が侵害され、30 日で約 12,000 の関連 IP を追跡</li>
-      <li>Infrawatch は Microsoft のパッチ公開から 13 時間で米政府サーバー 81 台に Web シェルを確認</li>
-    </ul>
+    <ul><li>悪性ワークフローの push は計 27 回。Actions 実行記録は 1 件しか残らず、run_number 5 から 4 回分の削除が推定される</li><li>自動更新の保留、digest や Cargo.lock の記録と照合、cargo build --locked / terraform init -lockfile=readonly、長期トークンの OIDC・Trusted Publishing 移行を推奨</li></ul>
   </div>
   <div class="meta">
-    <span>Krebs on Security</span>
-    <span class="engagement">▲ 202</span>
-    <span>⏱ 6 min read</span>
-    <span>2026-12-16</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-infra">Infra</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://docs.fly.io/sprites/sprites-2/overview">Fly.io が Sprites 2 を公開: 永続 Linux 環境をフォーク可能に</a></h3>
-  </div>
-  <div class="summary">Sprite はアイドル時にスリープし、リクエストで起動する永続 Linux 環境。Sprites 2 ではチェックポイントを複数の独立した Sprite にフォークでき、サービスごとの公開 URL、任意のコンテナイメージ（NixOS 等）にも対応する。フォークで複製されるのはディスクのみで、メモリと実行中プロセスは含まれない。</div>
-  <div class="key-points">
-    <ul>
-      <li>標準 8 vCPU / 8 GB / 100 GB、最大 16 vCPU / 32 GB。課金は CPU $0.0385/時、メモリ $0.021875/GB 時</li>
-      <li>リージョンは Virginia のみ、Sprites 1 からの自動移行ツールはなく SOC 2 の対象外</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Fly.io Docs</span>
-    <span class="engagement">▲ 148</span>
+    <span>GMO Flatt Security Blog</span>
+    <span class="engagement">🔖 29</span>
     <span>⏱ 8 min read</span>
-    <span>2026-12-16</span>
-  </div>
-</div>
-</div>
-
-<div class="section" id="jp-community">
-<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
-    <span class="content-type">👀 注目</span>
-    <h3><a href="https://www.itmedia.co.jp/news/article/2612/16/2000004051/">コード未経験の税理士が AI で自作した業務ツール、待っていたのは月 100 時間の保守</a></h3>
-  </div>
-  <div class="summary">鈴木昌道氏は Claude Code で仕訳データ作成システムを約 1 か月で作り、6 月末に職員へ公開した。その後は不具合が続き、7 月だけで変更履歴が 81 本に達した。人手不足のため手作業には戻さず運用を続けている。</div>
-  <div class="key-points">
-    <ul>
-      <li>保守に月 100 時間（見出しの数値）</li>
-      <li>はてブ 129 users</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>ITmedia</span>
-    <span class="engagement">🔖 129</span>
-    <span>⏱ 5 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
@@ -261,150 +231,103 @@
   <div class="card-header">
     <span class="tag tag-ai">AI</span>
     <span class="content-type">👀 注目</span>
-    <h3><a href="https://zenn.dev/ryh_nkmr/articles/3b86c0bc90c06a">決済画面のリニューアルで、コミットの 95.3% が AI との共著になった話</a></h3>
+    <h3><a href="https://tjo.hatenablog.com/entry/2026/12/16/180000">AI エージェント時代を生き延びるために自分がやっていること（データサイエンティスト TJO 氏）</a></h3>
   </div>
-  <div class="summary">決済画面の移行で、既存実装を正解として差分を洗い出し、テストを分類して自動化し、複数エージェントで不具合に対応した。AI が自分で検証できる環境の整備が前提になったという。</div>
+  <div class="summary">2025 年秋から AI エージェントを日常利用し、新規ドキュメントの 9 割超が AI 作成になりつつあるという実践記。7 年前の非効率なコードで回していた検索トレンド分析を刷新できたと述べる。</div>
   <div class="key-points">
-    <ul>
-      <li>PR を小さく保ち、検証対象を明確にして品質を担保</li>
-      <li>並列作業中の Git 操作に注意が必要という学びも記載</li>
-    </ul>
+    <ul><li>コンテクスト不足による誤りは減ったが、スプレッドシートの数値の読み間違いは残る。厳密な分析の丸投げは時期尚早という立場</li><li>AI に仮説を出させ、事後の検証実験で確かめる運用を提案。医療のように誤りが致命的な分野には適用できないとする</li></ul>
   </div>
   <div class="meta">
-    <span>Zenn</span>
-    <span>⏱ 8 min read</span>
+    <span>渋谷駅前で働くデータサイエンティストのブログ</span>
+    <span class="engagement">🔖 84</span>
+    <span>⏱ 7 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-infra">Infra</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="https://www.publickey1.jp/blog/26/risc-visoiec.html">RISC-V ISA が ISO/IEC 国際標準として正式承認</a></h3>
-  </div>
-  <div class="summary">RISC-V の命令セットが ISO/IEC 26791-1（非特権）と 26791-2（特権）として承認された。投票は 1 国 1 票で、両文書とも賛成 100%、コメントなしだった。標準化により政府調達や長寿命システムでの採用が進み、仕様の分裂やベンダーロックインも抑えられるとされる。</div>
-  <div class="key-points">
-    <ul>
-      <li>規格番号は ISO/IEC 26791-1 / 26791-2</li>
-      <li>賛成 100%、コメントなしで承認</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Publickey</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-16</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-frontend">Frontend</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html">Web サイトをアプリ化する「Web Install API」が Chrome / Edge で利用可能に</a></h3>
-  </div>
-  <div class="summary">Web Install API を使うと、サイトに 1 ボタンの「インストール」を置いてスタンドアロンアプリとして導入させられる。Chrome と Edge で利用可能になった。</div>
-  <div class="key-points">
-    <ul>
-      <li>Chrome / Edge で利用可能（Publickey 2026-12-14）</li>
-      <li>PWA の導入導線を、ブラウザのメニュー任せにせず自前の UI に置ける</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Publickey</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-16</span>
-  </div>
-</div>
-</div>
+    </div>
 
-<div class="section" id="code-tools">
-<div class="section-title">🛠 Code &amp; Tools</div>
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
 <div class="card">
   <div class="card-header">
     <span class="tag tag-oss">OSS</span>
     <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://github.com/tenderlove/zruby">ZRuby: Zig 製の Ruby 実装（tenderlove）</a></h3>
+    <h3><a href="https://github.com/saadkamal/opensky">Opensky — OpenAI Skydive の OSS 代替となるデスクトップ AI エージェント</a></h3>
   </div>
-  <div class="summary">Prism パーサと MMTk GC を使い、Ruby 4.1 の相当部分が動く。大規模アプリでの速度を狙い、まれな機能は捨てる方針をとる。レジスタ VM、green thread、Ractor、実験的 C 拡張対応を持つが、現時点では CRuby より遅い。</div>
+  <div class="summary">macOS・Windows・Linux 向けで、音声またはテキストでアプリ起動、クリック、スクロール、入力を操作する。Ollama と Whisper でオフライン動作でき、ChatGPT（Codex）、Gemini Live、OpenRouter、OpenAI 互換 API にも接続する。</div>
   <div class="key-points">
-    <ul>
-      <li>btest は既知の失敗 7 件、ruby/spec 約 3,790 ファイル中約 2,970 が CI で実行</li>
-      <li>今後は最適化コンパイラ、AOT / 投機的 JIT を計画</li>
-    </ul>
+    <ul><li>MIT ライセンス。ビルドには Node.js 24 と npm が必要</li><li>保存ワークフロー、番号指定のコントロール選択、操作の承認プロンプトを備える</li></ul>
   </div>
   <div class="meta">
     <span>GitHub</span>
-    <span class="engagement">⭐ 327</span>
-    <span>⏱ 4 min read</span>
+    <span class="engagement">⭐ 3.0k</span>
+    <span>⏱ 3 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-ai">AI</span>
-    <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://github.com/cleett/amda">AMDA: ROCm なしで CUDA バイナリを AMD GPU 上で実行（Rust 製）</a></h3>
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/kra8/articles/bc8685bed4e014">Laravel Rust が登場 — 個人開発サービスを段階的にリプレイスした記録</a></h3>
   </div>
-  <div class="summary">CUDA 12/13.5、cuBLAS、NCCL、NVML 互換の shim を提供し、Linux の /dev/kfd を直接叩く。HIP や ROCr の層を通らず、PTX を Rust 製 JIT で AMD の ISA に変換する。CDNA（MI300X 等）と RDNA2 以降が対象。</div>
+  <div class="summary">2026 年 12 月に発表された Rust 版 Laravel を使い、約 150 エンドポイントのうち管理画面向け約 30 を本番切り替えした。新旧 API を独立稼働させ、完了した部分からクライアントの接続先を切り替える。</div>
   <div class="key-points">
-    <ul>
-      <li>コアランタイムは 10.04 MiB（ROCm スタックは 10〜25 GB）</li>
-      <li>自己申告で MI300X の llama.cpp デコードが ROCm 比 1.28 倍。コミット 39 件の初期段階</li>
-    </ul>
+    <ul><li>Sanctum 互換のトークン処理を Rust で実装し、再ログインを回避。共有 MySQL のマイグレーションは PHP 側に残した</li><li>安定版は 2027 年 1 月頃の予定。リソース消費や運用コストの変化は全面移行後に検証予定</li></ul>
   </div>
   <div class="meta">
-    <span>GitHub</span>
-    <span class="engagement">⭐ 136</span>
-    <span>⏱ 4 min read</span>
+    <span>Zenn</span>
+    <span>⏱ 6 min read</span>
     <span>2026-12-16</span>
   </div>
 </div>
-</div>
+    </div>
 
-<div class="section" id="quick-links">
-<div class="section-title">🔗 Quick Links</div>
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
 <div class="quick-link">
-  <span class="tag tag-dev">Dev</span>
-  <a href="https://github.com/rfgplk/fibmalloc">Fibmalloc, the new fastest general-purpose memory allocator</a>
-  <span class="quick-summary">— 汎用メモリアロケータとして最速を謳う新プロジェクト。</span>
-  <span class="meta">GitHub · <span class="engagement">▲ 173</span></span>
+  <span class="tag tag-security">Security</span>
+  <a href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/">iOS で「許可しない」をタップしてもアプリがカメラにアクセスできた（CVE-2026-86990）</a>
+  <span class="quick-summary">— CMCapture のカメラ権限バイパスの報告</span>
+  <span class="meta">dbg.re</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-ai">AI</span>
-  <a href="https://openintelligence.foundation/protect-open-models/">We call upon Congress to protect open source and open-weight A.I.</a>
-  <span class="quick-summary">— オープンウェイトモデルの保護を米議会に求める声明。</span>
-  <span class="meta">Open Intelligence Foundation · <span class="engagement">▲ 771</span></span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-product">Product</span>
-  <a href="https://www.youtube.com/watch?v=1Lka-hNXP74">Rtings discovers TV firmware mentioning their name, used to cheat during testing</a>
-  <span class="quick-summary">— TV ファームウェアにレビュー媒体名が含まれ、テスト時の挙動を変えていた件の動画。</span>
-  <span class="meta">YouTube · <span class="engagement">▲ 635</span></span>
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.allstate.com/serviceupdate">Allstate が AI ツールによるほぼ継続的な攻撃を受けていると告知</a>
+  <span class="quick-summary">— サービス告知ページで説明</span>
+  <span class="meta">Allstate</span>
 </div>
 <div class="quick-link">
   <span class="tag tag-oss">OSS</span>
-  <a href="https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End">The Apparent End Of The Road For Oracle VirtualBox</a>
-  <span class="quick-summary">— Oracle VirtualBox の開発が終わりに近づいているとの報道。</span>
+  <a href="https://lists.x.org/archives/xorg-announce/2026-December/003775.html">Xorg-Server 26.1.0 リリース</a>
+  <span class="quick-summary">— X.Org のアナウンスメーリングリストに掲載</span>
+  <span class="meta">X.Org</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End">Oracle VirtualBox に事実上の終幕の兆し</a>
+  <span class="quick-summary">— Phoronix が開発の停滞を報じる</span>
   <span class="meta">Phoronix</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-oss">OSS</span>
-  <a href="https://www.freebsd.org/releases/15.2R/relnotes/">FreeBSD 15.2 リリースノート</a>
-  <span class="quick-summary">— FreeBSD 15.2 が公開された。</span>
-  <span class="meta">FreeBSD</span>
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html">HashiCorp の HCP Terraform がサービス停止から回復、提供ソフトウェアに問題なしと発表</a>
+  <span class="quick-summary">— 12/14 号で扱った不正アクセスの続報</span>
+  <span class="meta">Publickey</span>
 </div>
 <div class="quick-link">
   <span class="tag tag-ai">AI</span>
-  <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Lyria 4: Evolving music generation into co-production</a>
-  <span class="quick-summary">— Google DeepMind の音楽生成モデル Lyria 4 を公開。</span>
-  <span class="meta">Google DeepMind · <span class="engagement">▲ 112</span></span>
+  <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google が Gemini Live 1 と Gemini Live Duplex 1 を発表</a>
+  <span class="quick-summary">— 音声対話系の新モデル</span>
+  <span class="meta">Google</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-dev">Dev</span>
-  <a href="https://type.jp/et/feature/32323/">コードを 1 行も書かず、レビューも AI に任せる。まつもとゆきひろが開発ループから外れた理由</a>
-  <span class="quick-summary">— Ruby の作者が自ら開発ループを外れた理由を語るインタビュー。</span>
-  <span class="meta">type 転職 · <span class="engagement">🔖 44</span></span>
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.php.net/archive/2026.php">PHP が重大な脆弱性を修正するセキュリティリリースを予告</a>
+  <span class="quick-summary">— php.net のアーカイブページに告知</span>
+  <span class="meta">PHP.net</span>
 </div>
-</div>
+    </div>
 
     <footer>
       <p>Generated by Claude Code routine</p>
