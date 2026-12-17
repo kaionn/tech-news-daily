@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="12 月 14 日、OpenAI は ChatGPT の macOS アプリに PC 操作機能「Skydive」を追加し、既存のコンピュータ操作より「10 倍超」速いと発表した。同じ日に DeepSeek は V4.1-Flash-121…">
+<meta name="description" content="Fly.io は持続型 Linux 環境 Sprites の新版 Sprites 2 を公開し、目玉に「チェックポイントからのフォーク」を据えた。1 つのチェックポイントから最大 1 万の独立した環境を生やせる。Vercel は 12 月…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="エージェントの速さは「モデルの tok/s」から「タスクの所要時間」へ — 画面は往復させず流す、ツールの待ちは並べて重ねる、推論の外の待ち時間まで数える | AI プロダクト動向">
-<meta property="og:description" content="12 月 14 日、OpenAI は ChatGPT の macOS アプリに PC 操作機能「Skydive」を追加し、既存のコンピュータ操作より「10 倍超」速いと発表した。同じ日に DeepSeek は V4.1-Flash-121…">
+<meta property="og:title" content="エージェントの実行環境は「使い捨て」から「分岐させて使う」へ — 一度整えた環境から複製する、何を写すかを先に決める、分岐の判断をエージェントに渡す | AI プロダクト動向">
+<meta property="og:description" content="Fly.io は持続型 Linux 環境 Sprites の新版 Sprites 2 を公開し、目玉に「チェックポイントからのフォーク」を据えた。1 つのチェックポイントから最大 1 万の独立した環境を生やせる。Vercel は 12 月…">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-15 発行（読了 10 分）</p>
+  <p class="date">2026-12-17 発行（読了 10 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,92 +85,94 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AGENT-LATENCY</span></span>
-  <h2>エージェントの速さは「モデルの tok/s」から「タスクの所要時間」へ — 画面は往復させず流す、ツールの待ちは並べて重ねる、推論の外の待ち時間まで数える</h2>
-  <p class="lede">12 月 14 日、OpenAI は ChatGPT の macOS アプリに PC 操作機能「Skydive」を追加し、既存のコンピュータ操作より「10 倍超」速いと発表した。同じ日に DeepSeek は V4.1-Flash-1214 を公開し、出力の長さは前版並みのまま、並列ツール呼び出しでタスク完了までの時間を縮めたと説明した。12 月 1 日に AWS が出したオープンウェイトモデル Ergo も、毎秒の出力トークン数と並べて「1 タスクあたり何分・何ドルか」を前面に出している。どれも、速さをモデル単体の生成速度ではなく、エージェントがタスクを終えるまでの時間で語っている点が共通する。エージェントの 1 タスクは、推論、ツール実行、通信、外部アプリの応答を何十回も行き来する。今号は、その行き来のどこを削ったかを、往復の回数、待ちの並べ方、推論の外の時間の 3 つに分けて見る。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">SANDBOX-FORKING</span></span>
+  <h2>エージェントの実行環境は「使い捨て」から「分岐させて使う」へ — 一度整えた環境から複製する、何を写すかを先に決める、分岐の判断をエージェントに渡す</h2>
+  <p class="lede">Fly.io は持続型 Linux 環境 Sprites の新版 Sprites 2 を公開し、目玉に「チェックポイントからのフォーク」を据えた。1 つのチェックポイントから最大 1 万の独立した環境を生やせる。Vercel は 12 月 4 日、Sandbox に付けるストレージ Drives に名前付きスナップショットを追加し、複数のサンドボックスへの同時マウントと、書き込み可能なドライブへのフォークを可能にした。12 月には arXiv にも、エージェント用 microVM のフォークを速くする研究が 2 本（Shale、Yucca）出ている。サンドボックスは 8 月の時点では「どこで隔離して実行するか」の話だった。いまはそれに加えて、整えた状態を保存し、そこから何本にも分けて試す土台として設計され始めている。今号は、複製の起点、複製する範囲、分岐を決める主体の 3 つに分けて見る。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>往復の回数そのものを減らす設計が出てきた。Skydive はスクリーンショットを撮って送り返す往復をやめ、デスクトップ全体を動画として流し続ける。OpenAI の Responses API の WebSocket モードは、接続ごとに前回の状態をサーバー側に保持し、毎回履歴を送り直す手間を省いた</li>
-    <li>ツールの結果待ちは、順番に待たず並べて重ねる。DeepSeek V4.1-Flash-1214 は出力量を前版並みに保ったまま、並列ツール呼び出しで待ちの回数と時間を減らした。AWS も Ergo の評価を tok/s だけでなく「1 タスク 14.3 分・1.41 ドル」という単位で示している</li>
-    <li>推論が速くなるほど、遅いのは推論の外になる。AWS は「推論を 2 倍速くしても、エージェントが時間の半分をテスト待ちに使っていれば 2 倍速くはならない」と書き、Skydive も速度の上限は操作先のアプリの応答だと認めている。OpenAI は最速ティアでも持続接続がなければ通信の負担で効果が目減りすると注意している</li>
+    <li>準備に時間のかかる環境は、一度だけ作って保存し、試行ごとにそこから複製する。Sprites 2 は 1 チェックポイントから最大 1 万フォーク、Upstash Box は同じ依頼を 3 つの複製に並走させ、テストに通った案を採る手順を公開した</li>
+    <li>複製する範囲は製品ごとに違う。Sprites 2 と Vercel Sandbox のフォークはディスク（保存済みの状態）だけを写し、メモリと実行中のプロセスは写さない。DB やサービスの実行時状態まで残したいなら、メモリごと写す方式を選ぶか起動し直す手順を用意する必要がある</li>
+    <li>いつ分岐するかをエージェント自身に決めさせる実装も出てきた。TanStack AI はスナップショットの保存とフォークをモデルが呼べるツールにしたが、フォーク先の ID はホスト側で決め、書き込み中の保存は排他制御で弾く</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: 往復の回数を減らす — 画面は流し続け、状態はサーバーに置く</div>
+  <div class="section-title">📐 パターン 1: 一度整えた環境を保存し、試行ごとに複製する</div>
   <div class="theme-section">
-    <p>従来のコンピュータ操作エージェントは、スクリーンショットを撮ってモデルに送り、次の操作を受け取り、もう一度撮って結果を確かめる、という往復を繰り返していた。Skydive はこの往復をやめた。OpenAI によれば、デスクトップ全体をライブ映像としてモデルに送り続け、操作中も画面を見続けられるようにした。音声も音声トークンのストリームとして直接モデルに入る。OpenAI は推論スタックと、モデルと PC をつなぐソフトウェアを作り直したと説明しており、応答時間は既存のコンピュータ操作（GPT-6.1 Terra の Fast ティア）比で Default ティア 17 倍、Fastest ティア 26 倍短い。OSWorld 2.1 では 1 タスクの所要時間が約 11 分から約 2 分になり、精度は同程度だという。API 側でも同じ考え方の仕組みがある。Responses API の WebSocket モードは持続接続を張り、前回のレスポンス、ツール定義、描画済みトークンを接続単位のメモリに保持する。クライアントは <code>previous_response_id</code> と新しい入力だけを送ればよい。</p><p>この方向に進んだのは、エージェントの 1 タスクが短いリクエストを何十回も繰り返すためだ。1 回の往復にかかる固定費（接続の確立、履歴の再送と再処理、画面の撮り直し）は、回数を掛けると推論時間と同じくらいの重さになる。OpenAI はエンジニアリング記事で、推論が遅かった頃は API 側の負担が目立たなかったが、推論が速くなるにつれて見えてきたと書いている。各リクエストを独立に扱い、ほとんど変わっていない会話状態を毎回処理し直していたことが構造的な問題だった。速いモデルを入れても、往復の回数と 1 回あたりの固定費が変わらなければタスク全体はあまり速くならない。</p>
+    <p>基本の形は「シード環境を 1 つ作り、依存のインストールやリポジトリの取得を済ませてからチェックポイントを取り、作業ごとにそこからフォークする」というものだ。Fly.io の Sprites 2 のドキュメントはフォークを中心機能に置き、1 つのチェックポイントから最大 1 万の稼働中フォークを作れるとしている。各 Sprite が保持するチェックポイントは直近 100 個まで、フォークの世代は祖先 8 代までという上限がある。Upstash は 10 月の記事で、Upstash Box のシード環境にリポジトリとエージェント設定を入れてスナップショットを取り、<code>Box.fromSnapshot</code> でタスクごとに環境を起動する手順を公開した。3 タスクを並列で処理し、シードの作成から最後の環境を消すまで約 41 秒かかった。同じ依頼を 3 つの環境に投げる best-of-N の例では、元のテストが通ること、後から書き込んだ受け入れテストが通ること、テストファイルを変更していることを満たした案から、差分が最小のものを選んでいる。</p><p>各社がこの形に寄っているのは、エージェントの試行は毎回同じ準備から始まるためだ。クローン、依存の解決、ビルドを試行ごとにやり直すと、モデルの推論より環境の準備のほうが長くかかる。Tensorlake に転載された RL 環境の記事は、8,000 回のロールアウトで、環境を毎回作り直すと約 20 時間かかる準備時間がスナップショットからのフォークで約 4.4 時間に縮んだと報告している。複数案を並べて比べる、失敗したら保存した時点からやり直す、といった使い方は、複製が安くなって初めて現実的になる。</p>
     <div class="example">
-      <div class="product">OpenAI Skydive（ChatGPT macOS アプリの PC 操作）</div>
-      <div class="approach">スクリーンショットの往復をやめ、デスクトップ全体をライブ映像としてモデルに流し続ける。音声も音声トークンとして直接入力する</div>
-      <div class="detail">比較対象は GPT-6.1 Terra の Fast ティアによる既存のコンピュータ操作で、応答時間は Default ティア 17 倍、Fastest ティア 26 倍短い。OSWorld 2.1 の 1 タスクは約 11 分から約 2 分になった。メッセージ送信やファイルの完全削除の前には数秒止まり、マウスを動かせば人の操作が優先される。速さと安全策の両方を、同じリアルタイム制御の仕組みに載せた例として代表的。数値はすべて OpenAI 自身の測定</div>
-      <a href="https://openai.com/index/meet-skydive/">📄 一次ソース</a>
+      <div class="product">Fly.io Sprites 2</div>
+      <div class="approach">チェックポイントを 1 回取り、そこから多数の独立した Sprite をフォークする使い方を中心に据える</div>
+      <div class="detail">1 チェックポイントあたり最大 1 万の稼働中フォーク、チェックポイントは直近 100 個、フォークは祖先 8 代まで。チェックポイント・復元・フォークの操作は毎分 30 回まで。同時に稼働できる Sprite は既定で 10 台なので、大量のフォークには有料プランの上限引き上げが要る。スリープ中の Sprite には保存データ分しか課金されず、チェックポイントはコールドストレージ（月 1GiB あたり 0.02 ドル）として課金される。SOC 2 の対象にはまだ入っていない</div>
+      <a href="https://docs.fly.io/sprites/sprites-2/overview">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">OpenAI Responses API の WebSocket モード（Codex で採用）</div>
-      <div class="approach">持続接続の中で前回のレスポンス状態をメモリに保持し、続きの依頼では新しい入力だけを処理する</div>
-      <div class="detail">OpenAI は API を使うエージェントのループが端から端まで 40% 速くなったと報告している。Codex はトラフィックの大半を WebSocket へ移した。パートナーの数字として、Vercel AI SDK で最大 40%、Cline の複数ファイル作業で 39%、Cursor 上の OpenAI モデルで最大 30% の短縮が挙がっている。安全分類器やバリデーターが新しい入力だけを処理すればよくなった点も、往復ごとの固定費を削った要因として説明されている</div>
-      <a href="https://openai.com/index/speeding-up-agentic-workflows-with-websockets/">📄 一次ソース</a>
+      <div class="product">Upstash Box（Claude Code を並列実行する手順）</div>
+      <div class="approach">リポジトリとエージェント設定を入れたシード環境をスナップショット化し、タスクごと・試行ごとに複製して並走させる</div>
+      <div class="detail">GitHub トークンはスナップショットに含めず、各環境の起動時に渡す。best-of-3 では元のテスト、後から入れた受け入れテスト、テストファイルの変更の 3 条件で案を絞り、差分の行数（63・80・60 行）は同点時の決め手にとどめた。合格の判定を環境の外の決まった検査に置いている点で、複製を「比べるための仕組み」として使う例になっている</div>
+      <a href="https://upstash.com/blog/run-coding-agents-in-parallel-with-upstash-box">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> エージェントが遅いと感じたら、モデルを替える前に 1 タスクあたりの往復回数と 1 回ごとの固定費を数えるとよい。毎回全履歴を送り直す実装なら、持続接続とサーバー側の状態保持に切り替えるほうが効くことが多い。</div>
+    <div class="takeaway"><strong>示唆:</strong> エージェントの 1 試行のうち環境の準備が何割を占めるかを先に測るとよい。準備が推論より長いなら、シード環境のスナップショットと複製に切り替える効果が大きい。秘密情報はスナップショットに焼き込まず、複製の起動時に渡す。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: 待ちは並べて重ね、速さはタスク単位で測る</div>
+  <div class="section-title">📐 パターン 2: 何を写すか — ディスクだけか、メモリと実行中のプロセスまでか</div>
   <div class="theme-section">
-    <p>DeepSeek は V4.1-Flash-1214 の更新で、総出力長は前版とほぼ同じまま、並列ツール呼び出しでツール結果を待つ回数と時間を大きく減らし、端から端までのタスク時間を縮めたと説明している。互いに依存しないファイル読み込みや検索を 1 ターンでまとめて発行すれば、待ち時間は全呼び出しの合計ではなく、最も遅い 1 本の長さで済む。API のモデル名は <code>deepseek-flash</code> のままで料金も変わらないため、既存の利用者はコードを変えずにこの挙動を受け取る。DeepSeek は性能と経過時間のトレードオフが、コーディングと長期タスクで大きく改善したとしている。</p><p>速さを示す単位も変わってきた。AWS は Ergo を、Bedrock 上で毎秒 400 トークン超、Turbo モード（限定プレビュー）で毎秒 2,200 トークンと紹介する一方で、自社の AI SWE 評価では 1 タスク平均 14.3 分・1.41 ドルで、Kimi K3.1 Pro より 50% 速く約 10% 安いと書いた。tok/s は 1 本の生成の速さを測る数字で、ツール呼び出しの回数や、遠回りして余計に出力した量は反映しない。生成は遅くても少ない手数で終えるモデルが、タスク単位では勝つことがある。並列ツール呼び出しも、出力量を増やさずに経過時間だけを削るので、tok/s には表れずタスク時間には表れる改善だ。比較の物差しをタスクの所要時間とコストに置き直すと、こうした差が見えるようになる。</p>
+    <p>「フォーク」という同じ言葉でも、写す範囲は製品ごとに違う。Sprites 2 のフォークはディスクを写し、メモリと実行中のプロセスは写さないため、各フォークでプロセスを起動し直す必要がある。Vercel Sandbox のフォークも、元が稼働中でも「メモリ上の現在の状態ではなく、最後に保存した状態」から始まる。Vercel はさらに 12 月 4 日、サンドボックスとは別に持つストレージ Drives に名前付きスナップショットを加えた。作成時点の内容に固定された読み取り専用のスナップショットで、複数のサンドボックスに同時にマウントでき、書き込み可能な新しいドライブへフォークもできる。これは、サンドボックス全体のファイルシステムを保存する Sandbox スナップショットとは別の機能だ。一方、boxd は比較ページで、自社のフォークは稼働中の VM のメモリ・ディスク・実行中プロセスを copy-on-write で写し、200 ミリ秒未満で終わると説明している（測定方法の記載はない、競合比較ページ上の自社の主張）。</p><p>どこまで写すべきかは、エージェントの進捗がどこにたまるかで決まる。10 月の arXiv 論文「Returning to Development States」は、Daytona のフルスナップショットを使って途中状態から分岐し直す探索を試し、効いたのは主にリポジトリの外、つまり DB や起動済みのサービスといった実行時状態に進捗がある場合だったと報告している（査読前のプレプリント）。コードの変更だけなら git の差分で再現できるので、ディスクのフォークで足りる。複数のサービスを立ち上げてデータを流し込んだ状態は差分 1 つでは戻せない。メモリごと写すコストを下げる研究も続いており、12 月の Shale はレイヤー化したルートファイルシステムとゲストメモリをまとめて仮想化し、一斉フォークの遅延を最大 15.4 倍縮めたとしている。</p>
     <div class="example">
-      <div class="product">DeepSeek V4.1-Flash-1214</div>
-      <div class="approach">総出力長を前版並みに保ったまま、並列ツール呼び出しで結果待ちの回数と時間を減らし、タスク完了までの時間を短縮する</div>
-      <div class="detail">Web・アプリ・API を同時に新版へ切り替え、API のモデル名と料金は据え置いた。Terminal Bench 4.1 は 61.1、OSWorld V2.1 は 83.3（ネット検索で答えを引けないようにしたオフライン 82 問のサブセット）。CUA は DeepSeek Harness、Codex、Claude Code、OpenCode から呼び出せる。速度改善を生成速度ではなく、ツールの待ち方を変えることで実現した例</div>
-      <a href="https://api-docs.deepseek.com/news/news261214">📄 一次ソース</a>
+      <div class="product">Vercel Sandbox のフォークと Drives の名前付きスナップショット</div>
+      <div class="approach">サンドボックスの複製は保存済みの状態から作り、長く残したいデータは Drives に分けて、読み取り専用で共有するか書き込み可能に分岐させる</div>
+      <div class="detail">7 月に追加された Sandbox.fork() は設定と環境変数を引き継ぐが、ドライブのマウントは明示的に渡し直す必要がある。12 月 4 日の名前付きスナップショットは、それまでマウントしたサンドボックスが終わると消えていたドライブのスナップショットを、削除するまで残せるようにした（使用量分をドライブのストレージとして課金）。複製の対象を「作業環境」と「残すデータ」の 2 つに分けた設計の例</div>
+      <a href="https://vercel.com/changelog/vercel-drives-now-supports-named-snapshots">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Amazon Ergo（AWS のオープンウェイトモデル）</div>
-      <div class="approach">生成速度（毎秒 400 トークン超、Turbo で 2,200）と並べて、1 タスクあたりの所要時間とコストで評価を示す</div>
-      <div class="detail">Amazon の公式ページは AI SWE での平均を 1 タスク 14.3 分・1.41 ドルとし、Kimi K3.1 Pro 比で 50% 速く約 10% 安いとする。AWS ブログは Opus 5.5 比で 3.5 倍速く 10 分の 1 のコストとも書く。いずれも自社の holdback 評価による数字で、第三者の再現はまだない</div>
-      <a href="https://www.aboutamazon.com/amazon-ergo">📄 一次ソース</a>
+      <div class="product">arXiv: Returning to Development States（コーディングエージェントのフルスナップショット探索）</div>
+      <div class="approach">Daytona のフルスナップショットから途中状態を復元・分岐する Go-Explore 型の探索で、失敗後のやり直しを最初からではなく途中から行う</div>
+      <div class="detail">効果が出たのは DB やサービスなどリポジトリの外に進捗がある場合で、単一の差分から再構築できない複数サービスにまたがる長期タスクで最も有用だと結論している。どこまで写すかを、写すコストではなくタスクの性質で決めるべきだという根拠になる。2026 年 10 月投稿のプレプリントで査読前</div>
+      <a href="https://arxiv.org/abs/2610.13841">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> モデルやティアを比べるときは、tok/s より自社の代表タスクを流したときの所要時間とコストを並べるべきだ。自前のハーネスでは、互いに依存しないツール呼び出しを 1 ターンにまとめて並列に実行できるかを先に確かめるとよい。</div>
+    <div class="takeaway"><strong>示唆:</strong> フォーク機能を選ぶ前に、自分のエージェントの進捗がファイルにたまるのか、DB や起動中のプロセスにたまるのかを確かめる。ファイルだけならディスクのフォークで足り、実行時状態まで要るならメモリごと写す方式か、フォーク後に状態を再構築する起動手順が必要になる。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: 推論が速くなるほど、遅いのは推論の外になる</div>
+  <div class="section-title">📐 パターン 3: 分岐の判断をエージェントに渡し、境界はホストが握る</div>
   <div class="theme-section">
-    <p>AWS は re:Invent のまとめ記事で、ソフトウェアエンジニアリングのエージェントはモデル呼び出しのほかにコードのビルド、テスト、ファイルの読み書き、他アプリとのやり取りをしていると書いた。そのうえで「推論を 2 倍速くしても、エージェントが時間の半分をテスト待ちに使っているなら、エージェントは 2 倍速くならない」と指摘している。同じ記事は、入力の処理を Trainium3、応答の生成を新しい推論用チップの Trn3SR システムに分担させる構成と、モデル呼び出しの周りの CPU 処理に向けた Graviton5 インスタンスを並べて紹介している。速度の上限が推論の外にあることは、OpenAI 自身も認めている。Skydive の発表では、アプリやサイトの読み込み・描画が遅い場合や、アプリ側が操作速度を制限している場合は、それが速度の上限になると書いている。Ultrafast モードのドキュメントも、持続接続がなければ通信の負担で速さの効果が目減りすると警告し、ツール呼び出しを続けて行うエージェントには WebSocket を強く勧めている。</p><p>最速ティアを買えば済む話ではない、というのが各社に共通する見方だ。Ultrafast は OpenAI の API で最も速いサービスティアで、ドキュメントは「速さが高いコストに見合うときに使う」としている。Skydive の Fastest ティアは Pro 500 プランで週 2.7 時間しか使えず、Default ティアの 25 時間と比べると約 10 分の 1 だ。生成を速くするほど 1 時間あたりのコストは上がるが、タスク時間のうち生成が占める割合が小さければ、払った分ほど速くはならない。どこに投資するかを決めるには、タスク時間を推論、ツール実行、通信、外部の応答に分けて測る必要がある（この結論は上記の各社の記述から読み取ったもので、各社が明示した設計原則ではない）。</p>
+    <p>TanStack AI は、スナップショットの保存とフォークをモデルが呼べるツールとして提供している。<code>createSnapshotTools</code> が返すのは、現在のサンドボックスを保存する <code>save_sandbox_snapshot</code>、チェックポイントを新しい空のスレッドに写す <code>fork_sandbox_snapshot</code>、チェックポイントのメタデータを返す <code>read_sandbox_snapshot_artifact</code> の 3 つだ。モデルが渡せるのは保存時のラベルとチェックポイント ID くらいで、フォーク先のスレッド ID はホスト側の <code>createThreadId()</code> が決める。保存は現在のスレッドの書き込みリースを取るため、同じ実行が別の仕組みでリースを持っていると <code>SANDBOX_SNAPSHOT_WRITER_CONFLICT</code> で失敗する。フォークが写すのは保存済みのチェックポイントで、書き込み途中のファイルは含まれない。</p><p>エージェントに分岐を任せると、「この方針は危うそうだから今の状態を残しておく」「2 案を並べて試す」といった判断を、作業の途中でモデル自身が下せるようになる。そのぶん、どこへ写すか、同時に何本走らせるか、書き込み中の状態をどう扱うかはホスト側で固定しておく必要がある。フォークの回数が増えると基盤の負担も増える。12 月 9 日投稿の Yucca は、意思決定のたびに分岐するエージェントでは 1 ノードに収まらなくなり、分散ファイルシステム経由の状態共有が重くなると指摘した。CXL メモリプール上でノードをまたいで microVM を直接フォークし、40〜90 ミリ秒で写せたと報告している（いずれも研究段階の試作）。</p>
     <div class="example">
-      <div class="product">AWS（re:Invent 2026 のエージェント向けインフラ）</div>
-      <div class="approach">エージェントの所要時間をシステム全体で捉え、入力処理と生成を別チップに分担させる Trn3SR と、ビルドやテスト向けの Graviton5 を同じ文脈で提示する</div>
-      <div class="detail">「推論を 2 倍速くしても、時間の半分がテスト待ちなら 2 倍速くはならない」という説明は、モデル提供者自身がボトルネックの移動を認めた点で代表的。Trn3SR は Trainium3 が入力を処理し、Trn3SR システムが応答生成を加速する分担構成で、Ergo の Turbo モード（毎秒 2,200 トークン、限定プレビュー・料金未定）もこの上で動く</div>
-      <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/">📄 一次ソース</a>
+      <div class="product">TanStack AI のスナップショットツール</div>
+      <div class="approach">保存とフォークをエージェントのツールにしつつ、フォーク先の ID の決定と書き込みの排他はホスト側に残す</div>
+      <div class="detail">ツールはサーバー側で動き、サンドボックス内のチャットからはホストへ橋渡しされる。フォーク成功後の onForked コールバックで、新しいスレッドに対して chat() を始めれば分岐先をすぐ走らせられる。保存は計画役のスレッドから行うか実行終了後に行うよう案内している。分岐の判断はモデルに渡し、名前空間と整合性はホストが握るという分担がツール定義そのものに表れている</div>
+      <a href="https://tanstack.com/ai/latest/docs/sandbox/portable-snapshots-tools">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">OpenAI Ultrafast モード（API のサービスティア）</div>
-      <div class="approach">最速ティアを service_tier で選ばせつつ、エージェント用途では持続接続との併用を前提にする</div>
-      <div class="detail">対応モデルは GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol で、レート制限は Standard・Fast と別枠。ドキュメントは「ツール呼び出しを立て続けに行うエージェント用途では特に WebSocket を強く勧める」「持続接続がないと通信の負担で遅延短縮の効果が目減りする」と書く。生成速度を売る製品のドキュメント自身が、推論の外の時間に注意を促している</div>
-      <a href="https://developers.openai.com/api/docs/guides/ultrafast-mode">📄 一次ソース</a>
+      <div class="product">arXiv: Yucca（Life in the Fast Lane）</div>
+      <div class="approach">CXL メモリプール上で microVM サンドボックスをノード間で直接フォークし、任意の意思決定点での分岐を 1 ノードの外まで広げる</div>
+      <div class="detail">実機の CXL 2.0 メモリプールでリモートフォークは 40〜90 ミリ秒。フォークは E2B＋分散ファイルシステム比で 12.1〜243.9 倍、Firecracker＋CXL 比で 2.5〜257.2 倍速く、8 種のエージェントワークロードの幾何平均では E2B＋分散ファイルシステム比 4.69 倍だった。著者らは、エージェント向けクラウドが「フォークをサービスとして」提供し始めたことを前提に、規模を広げたときの状態共有を課題に挙げている</div>
+      <a href="https://arxiv.org/abs/2612.14394">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 高速ティアや高速モデルに払う前に、代表タスク 1 本のトレースを推論・ツール実行・通信・外部応答に分けて合計してみるべきだ。推論の割合が半分を切っているなら、先に削るのはテスト時間や往復の回数のほうになる。</div>
+    <div class="takeaway"><strong>示唆:</strong> エージェントに保存やフォークのツールを渡すなら、モデルに選ばせる引数はラベルとチェックポイント程度に絞り、フォーク先、同時実行数、書き込みの排他はホストのコードで決める。フォークの回数が増える前に、課金と操作回数の上限（Sprites 2 なら毎分 30 回）を確認しておく。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    10 倍、17 倍、2,200 トークンと大きな数字が並んだ 2 週間だったが、発表を読むと各社が実際に削ったのは往復の回数と待ち方で、生成そのものを速くした話は一部にとどまる。エージェントの遅さは、手数の多いワークフローの遅さでもある。モデルの速度表を見比べる前に、自分のエージェントのトレースを 1 本開いて、時間がどこで使われているかを確かめたい。
+    サンドボックスの話題は、この数か月で「安全に閉じ込める」から「安く増やして比べる」に重心が移った。ただ、同じ「フォーク」でも、ディスクだけを写すのか、メモリや実行中のプロセスまで写すのかで、得られるものはかなり違う。どの製品を選ぶかを決める前に、自分のエージェントの進捗がファイルにたまるのか、実行時の状態にたまるのかを見ておきたい。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://developers.openai.com/api/docs/guides/websocket-mode">OpenAI、Responses API の WebSocket モードのガイド</a><span class="quick-summary">1 本の持続接続で response.create を繰り返し、previous_response_id で会話を続ける使い方と、圧縮後の続け方や複数会話の扱いをまとめた公式ガイド。今号の 1 つ目のセクションで扱った「往復の固定費を減らす」を自分の実装で試すときの出発点になる。</span></div>
-  <div class="quick-link"><a href="https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新">DeepSeek、API ドキュメントの更新履歴に V4.1-Flash-1214 の項目（中国語）</a><span class="quick-summary">1214 版の変更点、ベンチマークの注記（コーディング系は Claude Code フレームワークで計測、OSWorld はオフライン 82 問）、CUA の対応バックエンドを一覧できる。並列ツール呼び出しの効果を自社タスクで確かめる前に、公表値の測り方を押さえておく資料として使える。</span></div>
+  <div class="quick-link"><a href="https://vercel.com/changelog/vercel-sandbox-supports-forking">Vercel Sandbox がフォークに対応（7 月の changelog）</a><span class="quick-summary">Sandbox.fork() と CLI の sandbox fork で、既存サンドボックスの最新スナップショットと設定を引き継いだ複製を作れる。稼働中でもメモリ上の状態ではなく保存済みの状態から始まるという仕様が明記されており、今号 2 つ目のセクションの「何を写すか」を確かめる資料になる。</span></div>
+  <div class="quick-link"><a href="https://arxiv.org/abs/2612.20824">Shale: フォーク可能な microVM サンドボックスのためのメモリとレイヤー化ストレージの共同仮想化（arXiv）</a><span class="quick-summary">Linux/KVM と Firecracker 上で、レイヤー化したルートファイルシステムとゲストメモリを VMM とハイパーバイザーの境界でまとめて扱い、一斉フォークの遅延を最大 15.4 倍縮めたとする 12 月 13 日投稿の研究。メモリまで写すフォークのコストが今後どこまで下がるかを見通す材料になる。</span></div>
+  <div class="quick-link"><a href="https://www.tensorlake.ai/blog/community-snapshot-once-rollout-a-thousand-times">Snapshot Once, Rollout a Thousand Times（Tensorlake に転載された RL 環境の実践記事）</a><span class="quick-summary">コーディングエージェントの RL で、環境を 1 回作ってスナップショット化し、各ロールアウトをそこからフォークする構成を紹介している。8,000 回のロールアウトで環境の準備時間が約 20 時間から約 4.4 時間になったという数字は、今号 1 つ目のセクションの「準備を 1 回にまとめる」効果を学習用途で示したものだ。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-15</span><div class="body"><a href="ai-trends/2026-12-15.html">エージェントの速さは「モデルの tok/s」から「タスクの所要時間」へ — 画面は往復させず流す、ツールの待ちは並べて重ねる、推論の外の待ち時間まで数える</a><span class="sub">往復の回数そのものを減らす設計が出てきた。Skydive はスクリーンショットを撮って送り返す往復をやめ、デスクトップ全体を動画として流し続ける。OpenAI の Responses API の WebSocket モードは、接続ごとに前回の状態をサーバー側に保持し、毎回履歴を送り直す手間を省いた</span></div></div>
   <div class="archive-item"><span class="week">2026-12-12</span><div class="body"><a href="ai-trends/2026-12-12.html">エージェントへの仕事の渡し方は「チャット」から「チケット」へ — 担当者欄に入れても責任は人に残す、止まったらチケットで人に返す、長い作業は自分で起票して割る</a><span class="sub">人からエージェントへの依頼は、チャット欄ではなくチケットの担当者欄から出せるようになった。Jira は担当者のドロップダウンで Rovo や GitHub Copilot のコーディングエージェントを選べ、Linear はエージェントを「委任先」として付けても担当者は人のまま残す</span></div></div>
   <div class="archive-item"><span class="week">2026-12-10</span><div class="body"><a href="ai-trends/2026-12-10.html">エージェントのツール面は「MCP か CLI か」から「置き場所で使い分ける」へ — CLI はエージェントが読む前提で出力を変える、クラウドは MCP・手元は CLI、どちらが軽いかは測ってから決める</a><span class="sub">既存の CLI が「エージェントが読む」前提の出力モードを持ち始めた。DuckDB はエージェントの環境変数を検出すると表を軽量な Markdown に変え、切り詰めを明示し、エラーを JSON で返す。Cloudflare の cf は JSON を標準出力、進捗を標準エラーに分け、全 API コマンドに dry-run を付けた</span></div></div>
   <div class="archive-item"><span class="week">2026-12-08</span><div class="body"><a href="ai-trends/2026-12-08.html">自社エージェントのトレースで小型オープンモデルを鍛える — 学習させるのは手順ではなく最終出力、採点器は人と突き合わせてから使う、観測基盤をそのまま学習パイプラインにする</a><span class="sub">学習させる対象は「エージェントが辿った手順」より「最終出力」の方が効いた。LangChain では教師モデルの軌跡で SFT するとツール呼び出しが 1 問あたり 5 回から 14.5 回に増え、最終回答だけを比べる DPO を本番に採用した。Arize も途中の検証・修正ステップを教師データから外し、1 回で答えさせる形にした</span></div></div>
@@ -234,7 +236,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-15.json">data/ai-trends/2026-12-15.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-17.json">data/ai-trends/2026-12-17.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
