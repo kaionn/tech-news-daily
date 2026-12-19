@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-19</title>
+  <meta name="description" content="Gemini Helium 公開 / Anthropic の検証済み言語 Rattle / GPT-Live-1.2 の映像対応">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-19">
+  <meta property="og:description" content="Gemini Helium 公開 / Anthropic の検証済み言語 Rattle / GPT-Live-1.2 の映像対応">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-19.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-19 (Sat)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 21 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 21 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">$1.50</span>
+        <span class="number-label">Gemini Helium の入力 100 万トークン単価（Hydrogen 比で 1 タスク費用 $2.42→$1.25）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">850 万人</span>
+        <span class="number-label">HMRC 侵害で氏名・住所が盗まれたが通知されていない人数</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">14x</span>
+        <span class="number-label">Immich v4.0 の未変更ライブラリ再スキャン高速化</span>
+      </div>
+    </div>
+
+<div class="section" id="top-stories">
+<div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">DEEP DIVE: Gemini Helium 公開 — 100 万トークン、入力 $1.50 / 出力 $7.50 で前世代 Hydrogen を速度と費用で上回る</a></h3>
+  </div>
+  <div class="summary">Google が 12 月 18 日、高速・低コスト寄りのモデル Gemini Helium を公開した。用途は並列サブエージェントや日常タスクで、コンテキストは 100 万トークン、API 価格は入力 100 万トークンあたり $1.50、出力 $7.50。前世代の Hydrogen と比べると、Artificial Analysis Intelligence Index v5.1 は 50 から 55（xhigh）に上がり、Code Arena WebDev は 1,699 から 1,755 Elo、HLE-Diamond は 58.8% から 64.7%、256k〜1M トークン領域の GraphWalks は 58.5% から 86.8% に伸びた。効率面では、既定の思考設定で Hydrogen の最高スコアに並びながら出力トークンを 40% 以上減らし、ライブコーディングの推定コストは medium 思考で 20〜30% 下がるという。Arena の Agent Arena Index では中央値の所要時間が 43% 短く、1 タスクあたり費用は $2.42 から $1.25 になった。API には遅延に敏感なルーティング向けの minimal 思考レベルが加わる。提供先は Gemini API、AI Studio、Antigravity、Gemini アプリ（無料ユーザーは自動選択）、有料プランの AI Mode。</div>
+  <div class="editorial">🧠 効率の主張は「同じスコアで出力 40% 減」という形で、単価表だけでは見えない実コストに踏み込んでいる点が実務的だ。ただし SWE-sweep の解決率は 9.1〜18.9% と絶対値が低く、コーディングで任せられる範囲は未検証だ。実測では自社タスクでのトークン消費を見るのが確実で、ベンチマーク差の 5 ポイントを鵜呑みにしないほうがよい。</div>
+  <div class="key-points">
+    <ul>
+      <li>Intelligence Index v5.1 は 55（Hydrogen は 50）。出力トークンを 40% 以上減らして Hydrogen の最高スコアに到達</li>
+      <li>Agent Arena Index は 1,284（Hydrogen は 1,265）、中央値の所要時間 43% 減、1 タスク費用 $1.25（Hydrogen は $2.42）</li>
+      <li>Gray Swan の間接プロンプトインジェクション試験の攻撃成功率は 1.3%（Hydrogen は 3.7%）</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 サブエージェントを多数並べる構成なら、単価 $1.50 / $7.50 と minimal 思考でルーティング層のコストを見直せる。ただし数値は Google 自身の報告で、第三者検証はこれから。</div>
+  <div class="meta">
+    <span>Google</span>
+    <span class="engagement">▲ 575</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://github.com/anthropics/rattle">Anthropic「Rattle」— x86 バイトまで正しさを機械検証する Rust 風の依存型言語を研究プレビューとして公開</a></h3>
+  </div>
+  <div class="summary">Anthropic が公開した Rattle は、構文・型・標準ライブラリが Rust に準じ、関数に requires / ensures の契約を付けて、ソースから実行される x86 バイト列までの正しさを証明できる研究用言語。証明支援系 AnTT も同梱する。検証済み zlib は libdeflate の約 1.5 倍の速度で展開し、Mathlib の 23 万超の定理を AnTT で再検査したと報告している。リポジトリは「メンテせず、コントリビューションも受け付けない」と明記し、監査も受けていない。</div>
+  <div class="key-points">
+    <ul>
+      <li>目標は Rust 比 10 倍高速なデバッグビルドと、増分ビルド 100ms 未満（実測ではなく目標値）</li>
+      <li>Linux が 4 プロセッサのモデル上で起動からシェルまで動作。ただし証明は「検証済み」でなく「テスト済み」の x86/Linux モデルまで</li>
+      <li>ライセンスは Apache-2.0。現状の対象は glibc なしの x86-64 Linux のみ</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 本番導入の対象ではなく、AI が書いたコードを契約で縛り検証する方向性の実装例として読む価値がある。Lobsters では検証済みパーサーに 3 件のバグ報告も出ている。</div>
+  <div class="meta">
+    <span>GitHub (Anthropic)</span>
+    <span class="engagement">▲ 535</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://openai.com/index/introducing-gpt-live-1-2/">OpenAI「GPT-Live-1.2」— 音声と映像を同時に処理するフルデュプレクス対応、API でも利用可能</a></h3>
+  </div>
+  <div class="summary">GPT-Live-1.2 は、カメラ映像や共有した画面を連続的に処理しながら聞き、話すフルデュプレクス型の音声モデル。ChatGPT の Plus 以上では既定の音声モデルになり、iOS / Android でライブ映像と画面共有が使える。API では新パラメータ speech_eagerness で応答の速さを調整できる。従来の Advanced Voice は廃止された。公式は 5 つの映像ベンチマーク中 4 つで他モデルと同等以上としているが、スコア表は本文から読み取れない。</div>
+  <div class="key-points">
+    <ul>
+      <li>音声 15 種を追加し ChatGPT は 41 種・11 言語、API は 10 種を追加し 40 種</li>
+      <li>HubSpot は CRM エージェントへの委任 80 件中 79 件が正しく振り分けられたと報告、Sable はブラウザ操作のタイミング精度 94%</li>
+      <li>素早い動きの見落とし、小さな文字の誤読、ユーザーが飛ばした手順を「完了」と述べる誤りが既知の制約</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 音声エージェントを作る場合、speech_eagerness で割り込みのしやすさを調整できる。料金と遅延は公式ページに記載がなく、導入前に別途確認が必要。</div>
+  <div class="meta">
+    <span>OpenAI</span>
+    <span class="engagement">▲ 374</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+</div>
+<div class="section" id="dev-engineering">
+<div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">💰 ビジネス</span>
+    <h3><a href="https://www.cockroachlabs.com/blog/source-code-protection/">CockroachDB の新リリースは非公開リポジトリで開発へ — ソース非公開化と外部コントリビューション受付終了</a></h3>
+  </div>
+  <div class="summary">Cockroach Labs は、CockroachDB と Pebble の新しいリリースを非公開リポジトリで開発すると発表した。既存の公開リポジトリは残るが更新されない。理由として、AI ツールでコードの解析・複製が速くなり、公開ソースが脆弱性悪用のリスクと模倣の対象になることを挙げている。ライセンスは CockroachDB Software License のままで、顧客の権利は変わらない。</div>
+  <div class="key-points">
+    <ul>
+      <li>2019 年の BSL、2024 年の独自ライセンスを経て、今回ソース自体を非公開化</li>
+      <li>errors・apd・redact・datadriven など非中核の Go ライブラリは引き続き保守</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Cockroach Labs</span>
+    <span class="engagement">▲ 159</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://therecord.media/british-tax-agency-hacked-and-never-told-victims">英国歳入関税庁 HMRC の侵害 — 既知の WebLogic 脆弱性を放置、850 万人に通知せず</a></h3>
+  </div>
+  <div class="summary">HMRC は 2023 年 3 月に第三者から Oracle WebLogic の CVE-2017-10271 を指摘されたが、データセンター移行を理由にリスクを受容して未パッチのままにした。その後に侵入され、コールセンター記録から氏名・住所・通話日時が盗まれた。英 ICO が譴責した。</div>
+  <div class="key-points">
+    <ul>
+      <li>2024 年 1 月に NCSC の通知で侵害を把握し、2 月にパッチを開始、完了は 12 月。社内ルールは高リスクを 30 日以内</li>
+      <li>影響を受けた約 850 万人への通知はなし。ICO は通知を法的義務とまでは認定していない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>The Record</span>
+    <span class="engagement">▲ 317</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/">GitHub Apps が Actions の OIDC トークンを認証情報として受け入れ — 秘密鍵なしでアプリトークンを取得（パブリックプレビュー）</a></h3>
+  </div>
+  <div class="summary">GitHub App に workload federation ポリシーを設定すると、Actions ワークフローは OIDC トークンを短命のインストールアクセストークンに交換できる。これまで必要だった秘密鍵の Actions secrets への保管とローテーションが不要になる。</div>
+  <div class="key-points">
+    <ul>
+      <li>actions/create-github-app-token v3.5.0 以降で private-key を省略し id-token: write を付与</li>
+      <li>1 アプリにつきポリシーは最大 10 件、1 ポリシーは 1 リポジトリ・1 ワークフローファイル・1 ブランチを信頼</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub Changelog</span>
+    <span class="engagement">🔖 8</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://lwn.net/SubscriberLink/1113183/274435b7696666a2/">Git 3.0 は 2027 年 4 月に 2.99（LTS）と同時リリース予定 — SHA-256 が既定に</a></h3>
+  </div>
+  <div class="summary">Junio C. Hamano 氏が 12 月 15 日に v2.98.0 の 2 つ目のリリース候補を公開し、2.x 最後の 2.99 を 2027 年 4 月に出す計画を示した。Git 3.0 も同時期に出る。</div>
+  <div class="key-points">
+    <ul>
+      <li>WITH_BREAKING_CHANGES で SHA-256 既定化、reftable、ネストした bare リポジトリのフック拒否、whatchanged / pack-redundant 削除</li>
+      <li>SHA-1 と SHA-256 のリポジトリ間は push/pull 不可で、公式の変換手段もまだない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>LWN.net</span>
+    <span class="engagement">Lobsters 18</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959">libjpeg-turbo の将来は「非常に不透明」— AI 由来のバグ報告が 10 倍以上に増え、無償の保守が限界</a></h3>
+  </div>
+  <div class="summary">メンテナーは、AI による報告増加でレビュー負荷が上がり、PR とセキュリティアドバイザリの公開受付を停止したと説明した。無償で 6 か月に約 300 時間を投じたが、基金は月 25 時間分ほどしか補充されない。</div>
+  <div class="key-points">
+    <ul>
+      <li>機能凍結は少なくとも 2028 年まで。3.2.1 は 2026 年 10 月下旬</li>
+      <li>AI ツールはライセンス・著作権の不確実性と予算不足で使えないと説明</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub Discussions</span>
+    <span class="engagement">▲ 239</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/">LiteRT がデスクトップ向け 3 アクセラレータに対応 — Gemma 4 が RTX 5080 で最大 1.6 倍速</a></h3>
+  </div>
+  <div class="summary">NVIDIA TensorRT RTX、Apple Core AI、Intel OpenVINO の 3 バックエンドを同一 API で使える。RTX 5080 では Gemma 4 26B-A4B のデコードが 108.2 から 159.8 tokens/s に上がった。</div>
+  <div class="key-points">
+    <ul>
+      <li>prefill は llama.cpp 比 1.6 倍の 7,157 tokens/s、初回トークンまで 15.1 秒から 9.0 秒</li>
+      <li>比較は各社実行のベンチマークで、多くは MTP ドラフターなし。Intel 側の基準は LiteRT の GPU 実装</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Google Developers Blog</span>
+    <span class="engagement">▲ 160</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+</div>
+<div class="section" id="jp-community">
+<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/atamaplus/articles/04f7cca0ef37b0">Claude Code Projects にすべての作業を移し、ターミナルで Claude Code を起動しなくなった</a></h3>
+  </div>
+  <div class="summary">Team プランの Projects を約 2 週間使った体験記。指示・メモリ・ファイル・リポジトリをプロジェクト単位でまとめ、コーディネーターがスレッドを振り分ける。セッション間の引き継ぎに push が要らない点を評価している。</div>
+  <div class="key-points">
+    <ul>
+      <li>クラウドのスレッドは .claude/settings.json の hooks・権限ルール・env と .mcp.json を読み込まない</li>
+      <li>PC 上のスレッドはサンドボックス外で動き、プロジェクトのメモリも読まない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span class="engagement">🔖 58</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://zenn.dev/noetra_techblog/articles/8636c4606ff271">Noetra-110B の開発 — 14T トークンで事前学習した国産の 111B dense モデルと 256k 長コンテキスト対応</a></h3>
+  </div>
+  <div class="summary">Gemma 3 ベースの dense 構成で、事前学習の最終 12.5% では日本語を 40% に引き上げた。4k で学習し、64k の継続学習と YaRN で 262,144 トークンまで拡張した。</div>
+  <div class="key-points">
+    <ul>
+      <li>総合スコア 0.61（Noetra-226B は 0.63）で、Qwen3-235B-A22B-Thinking-2507 を上回る</li>
+      <li>投機的デコード DFlash2 で並列度 1 のとき最大 2.60 倍。128 並列では EAGLE-3 がベースラインを下回る</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn (Noetra)</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://engineers.ntt.com/entry/202612-cognium-world-model/entry">AI エージェントが知ったかぶりをしないよう、運用対象の世界モデル「Cognium」を作った（NTT docomo Business）</a></h3>
+  </div>
+  <div class="summary">ネットワーク・クラウド運用の自動化向けに、収集データから環境モデルを作り、原因・What-if・推奨操作に答える層。事実は出典・時刻・信頼度付きの追記のみで記録し、計算は LLM を使わず Rust で決定的に行う。データが古い・欠けるときは「正常」でなく「判定不能」と返す。</div>
+  <div class="key-points">
+    <ul>
+      <li>IS-IS ルーター 8 台の検証環境で、インターフェース障害 1 件のシミュレーションは約 0.1 秒</li>
+      <li>GKE 3 クラスタ（Pod 436・Service 348）で、30 日超未使用の namespace が合計 3,375 millicores の CPU を要求</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>NTT Tech Blog</span>
+    <span class="engagement">🔖 21</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.family.co.jp/info/info_20261218.html">「ファミマネットワークプリント」アプリに不正アクセス、印刷データ 36 万 5,303 件が漏えいのおそれ</a></h3>
+  </div>
+  <div class="summary">Sharp Marketing Japan のプラットフォーム上で動くアプリが対象。11 月 30 日から 12 月 16 日にアップロードされたデータの印刷番号とプレビュー画像（複数ページは 1 枚目）が取得された可能性がある。</div>
+  <div class="key-points">
+    <ul>
+      <li>12 月 16 日に異常アクセスを検知して制限、17 日に情報取得を確認しサービスを停止。原因は調査中</li>
+      <li>氏名・住所・メール・決済情報は保持していない。アプリは停止中で、二次被害は未確認</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>ファミリーマート</span>
+    <span class="engagement">🔖 4</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+</div>
+<div class="section" id="code-tools">
+<div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://immich.app/blog/v4.0.0-release">Immich v4.0 — パスキー、Apprise 通知、Postgres 19 既定化。破壊的変更 18 件</a></h3>
+  </div>
+  <div class="summary">セルフホスト写真管理の Immich が v3.4.3 から v4.0.0 へ。パスキーログイン、200 超のサービスへ通知できる Apprise 連携、IMMICH_CONFIG_ 環境変数による全設定の指定が加わった。</div>
+  <div class="key-points">
+    <ul>
+      <li>Rust 製の新ウォーカーで、変更のないライブラリの再スキャンが最大 14 倍速</li>
+      <li>Postgres イメージを pg19 へ入れ替える必要あり。共有リンクの既定ではアップロード不可、空パスワードは拒否</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Immich</span>
+    <span class="engagement">▲ 90</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://github.com/V3sr/chonk.cpp">chonk.cpp — llama.cpp パッチで 95B MoE の Mistral 5 Nano を RTX 3090 1 枚・107.9 tok/s で動かす</a></h3>
+  </div>
+  <div class="summary">エキスパート重み約 44.6 GiB を固定メモリに置き、GPU には使用頻度の高いエキスパートだけをキャッシュする。ルーター結果を使い、別 CUDA ストリームで不足分を先読みする。</div>
+  <div class="key-points">
+    <ul>
+      <li>素の構成の 28.00 tok/s から、最終構成で 93.09（cold）・99.41（warm）tok/s</li>
+      <li>Q8_0 の平均 KLD は 0.00211。MIT ライセンス。計測は Ryzen 9 9950X3D2・DDR5 64GB・Windows 11</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub (V3sr)</span>
+    <span class="engagement">▲ 166</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+</div>
+<div class="section" id="quick-links">
+<div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.publickey1.jp/blog/26/risc-visoiec.html">RISC-V 命令セットが ISO/IEC 国際標準に</a>
+  <span class="quick-summary">— ISO/IEC 26791-1/-2 が加盟国投票で 100% 承認。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong">Discord の負荷遮断設計「Shed the Load」</a>
+  <span class="quick-summary">— 障害時にどのトラフィックを捨てるかの設計を解説。</span>
+  <span class="meta">Discord Blog</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://seriot.ch/security/macos_securityd_system.html">macOS の securityd が System キーチェーンのマスター鍵を任意プロセスへ渡す</a>
+  <span class="quick-summary">— 調査記事。</span>
+  <span class="meta">seriot.ch</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://www.phoronix.com/news/VirtualBox-Fork-Likely">元 VirtualBox 開発者が fork の作成を検討</a>
+  <span class="quick-summary">— Phoronix が伝える。</span>
+  <span class="meta">Phoronix</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://dev.meta.ai/models/muse-glimmer">Meta「Muse Glimmer 1.5」公開</a>
+  <span class="quick-summary">— 開発者向けモデルページが公開された。</span>
+  <span class="meta">Meta</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://zenn.dev/karamage/books/bd6fad78f81c42">エンジニアのLean入門ガイド — AIが書いたコードの正しさを確かめる</a>
+  <span class="quick-summary">— Zenn の本。Rattle と同じく形式検証の入口として読める。</span>
+  <span class="meta">Zenn</span>
+</div>
+</div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
