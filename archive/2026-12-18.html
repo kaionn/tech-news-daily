@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-18</title>
+  <meta name="description" content="Mistral 5 Nano/Flash 公開 / Claude Conjectures 生物学仮説カタログ / Linux kTLS Dirty Wrap 権限昇格">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-18">
+  <meta property="og:description" content="Mistral 5 Nano/Flash 公開 / Claude Conjectures 生物学仮説カタログ / Linux kTLS Dirty Wrap 権限昇格">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-18.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-18 (Fri)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 20 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 18 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">422B</span>
+        <span class="number-label">Mistral 5 Flash の総パラメータ（稼働 24B）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">$100M</span>
+        <span class="number-label">Claude Conjectures の検証助成の上限</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">15 秒</span>
+        <span class="number-label">1Password 拡張からカード 3 枚の下 4 桁を推測</span>
+      </div>
+    </div>
+
+    <div class="weekly-keywords">
+      <div class="section-title">📊 今週のキーワード</div>
+      <div class="keyword-chips">
+        <span class="keyword-chip">サプライチェーン侵害</span>
+        <span class="keyword-chip">オープンウェイト MoE</span>
+        <span class="keyword-chip">AI 開発ガバナンス</span>
+      </div>
+      <div class="keyword-summary">Redis と HashiCorp の開発基盤侵害が続き、利用者側の認証情報管理が問われた週。一方で Gemini Titanium・Gemini Decision 2・Mistral 5 とモデル公開が相次ぎ、デジタル庁の指針や Claude Code の運用論のように、AI 開発をどう統制するかの議論が具体化した。</div>
+    </div>
+
+<div class="section" id="top-stories">
+<div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://mistral.ai/news/mistral-5/">DEEP DIVE: Mistral 5 Nano / Flash プレビュー公開 — 422B MoE のオープンウェイト、入力は 100 万トークン $0.21</a></h3>
+  </div>
+  <div class="summary">Mistral AI が 12 月 17 日、第 5 世代モデルの Nano と Flash をプレビューとして公開した。どちらも Mixture-of-Experts 構成で、Nano は総パラメータ 95B のうち 7B が稼働し、Hopper 世代 GPU 1 枚で動かせる。Flash は 422B のうち 24B が稼働する。推論時に使うのは一部のエキスパートだけなので、総サイズに対して計算コストと価格が低く抑えられる。Mistral の報告では Flash の Artificial Analysis Intelligence Index は 40.4 で、オープンウェイト上位 5 枠のうち 2 枠を Flash と Nano が占める。社内のコーディング評価（マージ済み PR 200 件）では Devstral 2 が 6%、Mistral Large 4 が 60%、Flash が 77% を解き、Nano も Large 4 を上回りつつ 15 倍以上速い。API 価格は 100 万トークンあたり、Flash が入力 $0.21・出力 $0.60、Nano が入力 $0.105・出力 $0.30。重みは Hugging Face で配布され、OpenRouter 経由でも使える。ライセンスは修正 MIT 系の「Mistral Ecosystem Open-Weight 5」で、売上規模の大きい企業やモデルのホスティング事業者には制限がかかる。事前学習は NVIDIA と Nemotron Coalition が分担し、事後学習を Mistral が担当した。</div>
+  <div class="editorial">🧠 Large 4 比の数値は社内評価で、第三者の再現はまだない。ライセンスの「大企業」の線引きも記述が薄く、商用導入の前に条項を読む必要がある。ただし 7B 稼働の Nano が Large 4 を超えるという主張が事実なら、小型 MoE の自社ホストが現実的な選択肢になる。未検証だが、焦点は Intelligence Index 40.4 とクローズド最上位との差を、この単価が埋めるかどうかだ。</div>
+  <div class="key-points">
+    <ul>
+      <li>Flash は 422B 総/24B 稼働、Nano は 95B 総/7B 稼働の MoE。Nano は Hopper GPU 1 枚で動作</li>
+      <li>社内評価（PR 200 件）の解決率は Large 4 が 60%、Flash が 77%。Surge AI の盲検では Kimi K3.1 に 68% の勝率</li>
+      <li>重みは Hugging Face、API は Mistral と OpenRouter。大企業・ホスティング事業者にはライセンス上の制限あり</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 コード支援をセルフホストするか API で済ませるか、Flash の単価（入力 $0.21）で試算をやり直す価値がある。ただしベンチマークは Mistral 自身の報告で、コンテキスト長は未記載。</div>
+  <div class="meta">
+    <span>Mistral AI</span>
+    <span class="engagement">▲ 836</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://www.anthropic.com/conjectures">Anthropic「Claude Conjectures」— Claude エージェント数千体が出した生物学の仮説カタログと最大 $1 億の助成</a></h3>
+  </div>
+  <div class="summary">Anthropic が 12 月 17 日、Claude エージェントのチームが公開ゲノム・タンパク質構造データから見つけた「未検証の仮説」を集めた Conjectures を公開した。約 2 か月、数千体のエージェントが動き、数万件の候補を生成し、そのうち数百件を選んで掲載している。例は、3 文字ではなく 8 文字単位で読まれる遺伝暗号、ヒトの脳で働く未知の遺伝子、サメの嗅覚受容体の新ファミリーなど。Anthropic 自身の研究室では 4 件に予備的な裏付けを得ており、RNA 誘導型 DNA 切断酵素の新ファミリー FRIDGE も含まれる。検証したい研究者には、1 件あたり現金 $120,000 と Claude クレジット $100,000 を出す助成（総額最大 $1 億）を用意した。</div>
+  <div class="key-points">
+    <ul>
+      <li>エージェントは最大 64,000 文字の生 DNA を読む「genome gazing」と、数十億のタンパク質を引ける DB mgdb を使用</li>
+      <li>助成は 1 仮説 1 件。応募は学術・非営利所属で Claude Enterprise/Team が必要。審査は 1 月第 1 週開始</li>
+      <li>タンパク質形状比較ツール VIA-align は OSS として公開</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 AI が出した仮説の価値は実験で確かめるまで確定しない。大量生成と検証コスト配分の設計が、研究用エージェントの実務上の論点になる。</div>
+  <div class="meta">
+    <span>Anthropic</span>
+    <span class="engagement">▲ 436</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://seclists.org/oss-sec/2026/q4/1214">Linux kTLS の「Dirty Wrap」(CVE-2026-145930) — v4.20 以降の全カーネルで一般ユーザーが root に、公開エクスプロイトあり</a></h3>
+  </div>
+  <div class="summary">kTLS が TLS レコードを組み立てる際、send() でコピーしたバッファと splice() で追加したページ（読み取り専用ファイルのページキャッシュを含む）を同じリングに載せる。前回呼び出しのカーソルが検証されないため、続く send() が直前の splice 済みエントリを延長すると、コピーがリングを一周して splice 元ファイルのページキャッシュへ書き込まれる。これで読み取り専用ファイルを書き換え、権限昇格できる。v4.20（2018 年 12 月）から v7.4-rc6 までが対象で、修正は 12 月 14 日に stable へ入った。</div>
+  <div class="key-points">
+    <ul>
+      <li>修正済み stable は 6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 / 7.3.9。RHEL 8.10 の 4.18 系にもバックポート済みの脆弱コードがある</li>
+      <li>公開エクスプロイトは主要 6 ディストリの既定構成で動作。v6.5 以降は決定的、それ以前はレースを約 1 秒で勝てる</li>
+      <li>緩和策は tls モジュールのロード禁止だが、Ubuntu 22.04/24.04 や AWS 上の SLES 16.1 は自動ロードするため blacklist だけでは不十分</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 コンテナ共有ホストでは、コンテナからホスト root まで到達しうる。カーネル更新を優先し、更新できない環境は tls と bonding のロード禁止を確認する。</div>
+  <div class="meta">
+    <span>oss-security</span>
+    <span class="engagement">Lobsters 47</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+</div>
+<div class="section" id="dev-engineering">
+<div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.terra.security/blog/1leak-1password-autofill-leak">1Password 拡張のオートフィルから、閲覧中のページが氏名・メール・カード下 4 桁を推測可能だった</a></h3>
+  </div>
+  <div class="summary">オートフィルのメニューは closed shadow root に描画され、ページの JS から中身は読めない。しかしページは自前の input に推測文字を入れ、メニューの高さが変わるかで一致を判定でき、1 文字ずつ総当たりで中身を復元できる。入力欄とメニューは拡張機能向けのクリックジャッキング技術で隠される。</div>
+  <div class="key-points">
+    <ul>
+      <li>約 15 秒でカード 3 枚の先頭 4 桁・末尾 4 桁、30 秒未満でメール全文を回収</li>
+      <li>カード番号は 8.12.48.25、氏名は 8.12.50.20 で修正。メールは既定設定のままだと 8.12.50.20 でも漏れる</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 拡張機能を 8.12.50.20 以降へ更新し、設定の「Show emails and usernames in autofill suggestions」を無効化する。</div>
+  <div class="meta">
+    <span>Terra Security</span>
+    <span class="engagement">▲ 272</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://forest.watch.impress.co.jp/docs/news/2165864.html">PHP が 15 件の脆弱性を修正 — Critical 5 件、CVSS 4.0 基本値は最高 9.3</a></h3>
+  </div>
+  <div class="summary">8.6.1 / 8.5.14 / 8.4.29 / 8.3.38 / 8.2.37 が公開された。マルチバイト文字コード環境でのコマンドインジェクション、mod_php 経由のメモリ破損、OPcache の JIT 中のメモリ破損による RCE の可能性、mysqlnd（gb18030 接続）での SQL インジェクションなどを含む。</div>
+  <div class="key-points">
+    <ul>
+      <li>内訳は Critical 5 件・High 3 件・Moderate 7 件。最高値は CVE-2026-151070 の 9.3</li>
+      <li>Critical の悪用には既定と異なる構成が必要。PHP 8.2 のセキュリティサポートは 2026-12-31 に終了</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Shift_JIS や gb18030 など非 UTF-8 の接続・エスケープを使う PHP アプリは優先して更新する。8.2 利用者は終了前に移行先を決める。</div>
+  <div class="meta">
+    <span>窓の杜</span>
+    <span class="engagement">🔖 9</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://go.dev/doc/go1.28">Go 1.28 リリースノート草稿 — ビルド約 20% 高速化、複合リテラルの型省略、SIMD パッケージ</a></h3>
+  </div>
+  <div class="summary">リリースは 2027 年 2 月予定で、現在公開されているのは草稿。「early export」やジェネリクスのコンパイル処理削減により、ビルドが約 20% 速くなりオブジェクトファイルが約 20% 小さくなる。言語面では代入文脈で複合リテラルの型を省略でき、string(97) のような整数→文字列変換が不正になる。</div>
+  <div class="key-points">
+    <ul>
+      <li>simd / simd/archsimd を追加（amd64・arm64・wasm）、sync.Counter でシャード化カウンタを提供</li>
+      <li>sum.golang.org の検証に ML-DSA-44 署名が必須化。macOS 13 は 1.28 が最終サポート</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 string(int) を使っているコードはコンパイルエラーになりうるので、go vet の stringintconv で事前に洗い出しておく。</div>
+  <div class="meta">
+    <span>go.dev</span>
+    <span class="engagement">▲ 159</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://www.seroundtable.com/google-search-login-30-results-42783.html">Google 検索、未ログインで 31 位以降を見ようとするとサインイン要求 — 順位トラッカーに影響</a></h3>
+  </div>
+  <div class="summary">12 月 16 日から、ログインしていない状態で検索結果 4 ページ目以降を開くと「人間であることを確認するためサインイン」のプロンプトが出る。1〜3 ページ（30 件）までは従来通り。モバイル版は対象外とされる。Google の公式コメントは出ていない。</div>
+  <div class="key-points">
+    <ul>
+      <li>Accuranker は 31〜100 位を直近の全件取得から複製するため、データが日ごとに古くなる</li>
+      <li>Semrush は 12 月 17 日に 15 データベースで Organic Research の収集を再開。SerpApi も一部リクエストが断続的に失敗</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 スクレイピングに頼る順位計測・SERP 取得を使う場合、30 位までを前提にした設計か、公式 API への切り替えを検討する。</div>
+  <div class="meta">
+    <span>SERoundtable</span>
+    <span class="engagement">▲ 319</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Claude Code のベストプラクティスを再考 — 「プロンプトより設定」、不可逆操作は deny ルールで固定</a></h3>
+  </div>
+  <div class="summary">最適化の対象をプロンプトから設定へ移す提案。守らせたい制約はモデル・harness・環境で保証し、CLAUDE.md にはコードから読み取れない情報（テストコマンドなど）だけを残す。auto mode では広い allow ルールが分類器を迂回するので削除を勧めている。</div>
+  <div class="key-points">
+    <ul>
+      <li>1,053 人の有償テスターに危険コマンドを混ぜた実験で、気づいたのは約 14%、auto mode は 89% を遮断</li>
+      <li>テストは人が先に書き、deny ルールで保護。Stop hook で check.sh を走らせ、失敗なら修正に戻す</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 「一度の失敗を取り消せるか」で、モデル任せにする操作と deny ルールにする操作を分ける。クラウドスレッドは repo の settings.json を読まないので CI で補う。</div>
+  <div class="meta">
+    <span>claude.dev</span>
+    <span class="engagement">🔖 98</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+</div>
+<div class="section" id="jp-community">
+<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://www.techno-edge.net/article/2026/12/17/6049.html">デジタル庁「AI駆動開発実践ガイドブック」— 確定したテストは AI に触らせない、失敗 2 回で人間に戻す</a></h3>
+  </div>
+  <div class="summary">デジタル庁が 12 月 17 日に公表した、政府情報システムを AI で開発する際の指針（DS-930）。基本原則は安全第一・人間中心・品質志向・継続改善の 4 つで、Claude Code・Gemini CLI・Codex CLI を例示しつつ、各組織の承認を前提とする。</div>
+  <div class="key-points">
+    <ul>
+      <li>テストの期待結果は人間が決め、確定後は AI に変更させない</li>
+      <li>同じ修正方針で 2 回失敗したら 3 回目は試さず人間が判断する「停止ルール」。設定ファイルは 200 行未満が目安</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Claude Code の権限設定例まで載っているため、行政案件でなくても AI 開発ルールの雛形として使える。</div>
+  <div class="meta">
+    <span>テクノエッジ</span>
+    <span class="engagement">🔖 65</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/webrailwayweb.html">Railway、静的サイトのホスティングを無料に — 新サービス「Railway Websites」</a></h3>
+  </div>
+  <div class="summary">HTML/CSS/JS の静的サイトを Railway の CDN で公開でき、帯域やリクエスト数に関係なく無料とされる。Vite・Astro・Next.js・SvelteKit などのビルド結果を解析し、静的なら CDN、サーバーコードがあれば動的サイトとして配備する。</div>
+  <div class="key-points">
+    <ul>
+      <li>28 拠点のエッジに置いたベアメタルで、Rust と WebAssembly 製の独自 CDN を運用</li>
+      <li>ポスト量子暗号対応の TLS を既定で提供。動的サイトは計算を実行した分だけ課金</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 外部 CDN に依存せず送信料金も発生しないことが無料の根拠。具体的な帯域上限は記事に記載がないため、規約の確認が必要。</div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/aishift/articles/4cca1dab7c3ee6">HCP Terraform のインシデントを受けて、やっておいて良かったこと・やっておけば良かったこと</a></h3>
+  </div>
+  <div class="summary">HashiCorp が CI システムと HCP Terraform への不正アクセスを公表し、サービス停止から回復するまでの間に、利用者側で何をしていたかを振り返る実践記録。</div>
+  <div class="key-points">
+    <ul>
+      <li>Publickey の報道では、HashiCorp は調査完了後に提供ソフトウェアにも問題はないと発表</li>
+      <li>利用者側の設定・監視の強化が、HashiCorp の公表時から推奨されていた</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 IaC の実行基盤をマネージドに任せる場合でも、認証情報のローテーション手順を自前で持っておく。</div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://qiita.com/aktsmm/items/3e3ae684c67fb701a778">ローカル LLM 入門＆現在地（2026 冬）— 基礎用語からグラボ高騰、自宅実測まで</a></h3>
+  </div>
+  <div class="summary">ローカル LLM の用語整理から GPU 価格の高騰、自宅環境での実測値までをまとめた Qiita の記事。Mistral 5 Nano のように 1 GPU で動くモデルが出てきた今日、環境選びの出発点になる。</div>
+  <div class="key-points">
+    <ul>
+      <li>基礎用語の整理、グラボ高騰の状況、自宅実測の 3 部構成</li>
+      <li>はてブ 140 件で当日の注目記事</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 自宅 GPU を買う前に、実測値と自分のモデルサイズ（稼働パラメータ数）を突き合わせて判断できる。</div>
+  <div class="meta">
+    <span>Qiita</span>
+    <span class="engagement">🔖 140</span>
+    <span>⏱ 10 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+</div>
+<div class="section" id="code-tools">
+<div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://opencode.ai/changelog/v2.6.0">OpenCode v2.6.0 — Electron を捨て、Rust 製ランタイム「Rune」でデスクトップと Web UI を置き換え</a></h3>
+  </div>
+  <div class="summary">OpenCode Desktop と組み込み Web UI が、Electron と SolidJS から Rune に移行した。Chromium を起動しない構成で、最大 100 倍高速、最小で CPU 側 40 MB / GPU 側 90 MB（Windows タスクマネージャ値）、インストーラは最大 40% 小さい。</div>
+  <div class="key-points">
+    <ul>
+      <li>「100 倍」の測定対象は記載なし。更新は検証済みバイナリ差分で配信</li>
+      <li>Web UI は WebAssembly JSPI が必要で、Chrome/Edge 137+・Firefox 153+・Safari 27+ が条件</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Electron アプリのメモリ・配布サイズに悩むなら参考事例になる。数値は公式の主張で、独立した計測はまだ出ていない。</div>
+  <div class="meta">
+    <span>OpenCode</span>
+    <span class="engagement">▲ 766</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://blog.magnolia-ca.eu/hello/">Magnolia — 欧州運営の無料ポスト量子 CA、Merkle Tree Certificates を発行予定</a></h3>
+  </div>
+  <div class="summary">Geomys が運営する公開 CA で、ACME 経由でサインアップ不要に証明書を取得できる。従来の ML-DSA-44 チェーン＋Certificate Transparency は約 13.3 kB だが、MTC なら最小 2,300 バイトに収まる。</div>
+  <div class="key-points">
+    <ul>
+      <li>Chrome Canary でテスト証明書を信頼できる実験環境あり</li>
+      <li>一般提供日は未公表。収益は他 CA へのサービス提供で賄う計画</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 HTTPS のポスト量子移行で最大の障害は証明書サイズ。ACME クライアントの対応状況を追っておくとよい。</div>
+  <div class="meta">
+    <span>Magnolia CA</span>
+    <span class="engagement">▲ 97</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+</div>
+<div class="section" id="quick-links">
+<div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://www.phoronix.com/news/X.Org-Server-26.1">X.Org Server 26.1 リリース</a>
+  <span class="quick-summary">— 約 5 年ぶりのメジャーリリース。</span>
+  <span class="meta">Phoronix</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-product">Product</span>
+  <a href="https://forest.watch.impress.co.jp/docs/news/2165713.html">Chrome の Gemini スキルに新機能 3 つ</a>
+  <span class="quick-summary">— 参照ファイルの追加、チャットでのスキル作成、スキル自動適用が可能に。</span>
+  <span class="meta">窓の杜</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://tellme.tokyo/post/2026/12/16/rex/">Rex というターミナルが最高だった</a>
+  <span class="quick-summary">— はてブ 144 件を集めたターミナルの使用レポート。</span>
+  <span class="meta">tellme.tokyo</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.watch.impress.co.jp/docs/news/2165682.html">相次ぐ 5G SA 通信障害、原因は「2 つのバグと判断ミス」とドコモ</a>
+  <span class="quick-summary">— ドコモが一連の障害の原因を説明。</span>
+  <span class="meta">Impress Watch</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://artingh.com/posts/introducing-htc/index.html">Introducing HTC, The Haskell Typechecker</a>
+  <span class="quick-summary">— Haskell の型検査器を独立実装した紹介記事。</span>
+  <span class="meta">artingh.com</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://www.phoronix.com/news/VirtualBox-Fork-Likely">元 VirtualBox 開発者がフォークを検討</a>
+  <span class="quick-summary">— VirtualBox のフォーク作成が有力との報道。</span>
+  <span class="meta">Phoronix</span>
+</div>
+</div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
