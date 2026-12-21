@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-20</title>
+  <meta name="description" content="SBI 系 13 行の銀行アプリ全停止（Volt MX 脆弱性） / HCP Terraform が約 6 日ぶり復旧 / MIT + NO CLAUDE ライセンス登場">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-20">
+  <meta property="og:description" content="SBI 系 13 行の銀行アプリ全停止（Volt MX 脆弱性） / HCP Terraform が約 6 日ぶり復旧 / MIT + NO CLAUDE ライセンス登場">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-20.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-20 (Sun)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 18 articles</span>
+      <span>🏷 6 categories</span>
+      <span>📡 14 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">13 行</span>
+        <span class="number-label">Volt MX 脆弱性で停止した SBI 系銀行アプリ</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">約 6 日</span>
+        <span class="number-label">HCP Terraform の停止期間</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">4.5M</span>
+        <span class="number-label">ブラウザで動く音声合成 chibi-tts のパラメータ数</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+
+      <div class="card featured deep-dive">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.sbbit.jp/article/fj/189462">DEEP DIVE: SBI 系銀行アプリ、提供先 13 行すべてが停止 — 原因はアプリ基盤 Volt MX の脆弱性</a></h3>
+        </div>
+        <div class="summary">SBI NeoBanking Systems は 12 月 18 日、同社が提供する銀行アプリへの不正アクセスの原因が、アプリ開発基盤 Volt MX Development Platform の脆弱性だったと発表した。時系列は次のとおり。12 月 16 日に Volt MX の開発管理システム（管理コンソール）への不正アクセスを検知し、一部の銀行でシステムを停止した。12 月 17 日の第一報で、氏名・性別・生年月日・メールアドレス・口座番号・一部の振込先情報・取引メモの漏えいの可能性を公表した。18 日未明には複数のサーバー環境で不正アクセスの痕跡が見つかり、午前 8 時ごろに提携 13 行すべてのアプリが停止した。再開の時期は決まっていない。脆弱性は開発元の HCL America が、Volt MX を運用するソフトバンクへ報告したものだ。ただし SBI 側は 16 日から侵入の可能性を繰り返し伝えていたのに、ソフトバンクと HCL は脆弱性の公表まで「侵入はない」と回答していたという。山口銀行・もみじ銀行・北九州銀行では認証トークンの漏えいの可能性も報告され、愛媛銀行はメールアドレス・振込明細・アクセストークンの漏えいを公表した。ソフトバンクは 18 日 20 時 30 分から Volt MX の緊急メンテナンスに入り、安全確認後にサービスを再開する。</div>
+        <div class="editorial">🧠 管理コンソールが突破された事案では、被害範囲の確定に時間がかかる。基盤ベンダー、運用会社、銀行の 3 者で「侵入なし」の認識が食い違った点は、インシデント初動の連携に課題があったことを示す。ただし、双方の主張は報道ベースで、原因の詳細は未公開だ。複数行が同一基盤に依存する構造が、停止を 13 行へ一気に広げた。</div>
+        <div class="key-points">
+          <ul>
+            <li>12/16 に管理コンソールへの不正アクセスを検知、12/18 午前 8 時ごろに提携 13 行のアプリが全停止（再開日未定）</li>
+            <li>漏えいの可能性は氏名・生年月日・口座番号に加え、山口・もみじ・北九州・愛媛の各行で認証／アクセストークンまで及ぶ</li>
+            <li>ソフトバンクが 12/18 20:30 から Volt MX の緊急メンテナンスを実施</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 Volt MX 上のアプリを運用している場合は、管理コンソールの外部到達性とトークンの失効手順を今すぐ確認したい。</div>
+        <div class="meta">
+          <span>ビジネス+IT</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-19</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html">HashiCorp の HCP Terraform、約 6 日間の停止から復旧 — 署名鍵の漏えいや不正リリースはなし</a></h3>
+        </div>
+        <div class="summary">HashiCorp は 12 月 7 日に社内 CI システムで不正な挙動を検知し、12 月 9 日に HCP Terraform への不正アクセスを公表した。ソフトウェアのリリースと HCP Terraform は 9 日ごろから 15 日の復旧まで停止した。同社はソフトウェア署名鍵の漏えい、不正なリリース、リポジトリの完全性の毀損はいずれも確認されていないと説明している。侵入の手口や根本原因は記事では明らかにされていない。</div>
+        <div class="key-points">
+          <ul>
+            <li>クラウド・サービス間・ソース管理・内部暗号化の資格情報を全てローテーションし、ネットワーク分離を追加</li>
+            <li>HCP Terraform のホスティング／デプロイ基盤を再構築し、GitHub 上の bot を全て削除</li>
+            <li>停止期間は約 6 日（12/9 ごろ〜12/15）</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 HCP Terraform を CI に組み込んでいるチームは、停止中の代替手順（ローカル state 運用や承認の保留）が機能したか振り返っておきたい。</div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-16</span>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://github.com/the-shop/mitnc">「MIT + NO CLAUDE License」(MITNC-1.0) — Anthropic だけを除外する MIT 風ライセンスが HN で話題</a></h3>
+        </div>
+        <div class="summary">MITNC-1.0 は MIT 風の許諾を与えつつ、Anthropic, PBC（関連会社、同社のために動く人員、クローラ、学習・評価パイプライン、製品、社内研究モデルを含む）にだけ一切の権利を与えない独自ライセンスだ。ソフトウェアに加えて研究・文章・ベンチマークも対象で、EU DSM 指令 4 条 3 項を含むテキスト・データマイニングの権利も留保する。特定組織を排除するため OSI の Open Source Definition には適合せず、GitHub 上の表記は「Other」になる。README は動機として Anthropic の 12 月 18 日の発表を挙げるが、本ダイジェストでは発表内容を独自に確認できていない。</div>
+        <div class="key-points">
+          <ul>
+            <li>SPDX 識別子は <code>LicenseRef-MITNC-1.0</code>。上流の MIT / Apache-2.0 / BSD / GPL の表示は削除できない</li>
+            <li>リポジトリは 1.5k スター・40 フォーク・main に 1 コミット。自前サイト向けに Anthropic クローラを弾く robots.txt も案内</li>
+            <li>OSI 非承認のため、採用すると依存関係のライセンス監査で例外扱いになる</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 採用候補にするなら、法的有効性（特定企業の排除条項）と自社のライセンス監査ポリシーとの整合を、法務に確認してからにしたい。</div>
+        <div class="meta">
+          <span>GitHub</span>
+          <span class="engagement">▲ 1556</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-19</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/githubpull_request_artifacts.html">GitHub、PR に画像・図・グラフを添付できる「Pull request artifacts」をパブリックプレビュー公開</a></h3>
+        </div>
+        <div class="summary">12 月 15 日にパブリックプレビューとなった機能で、PR にコミットへ紐づく「Artifacts」タブが加わる。AI エージェントがコードを大量に生成するようになり、レビューが詰まる点への対応として位置づけられている。変更の根拠を 1 か所に残せるため、後から経緯を追う用途にも使える。</div>
+        <div class="key-points">
+          <ul>
+            <li>用途は UI のビフォーアフター画像、性能グラフ、アーキテクチャ図、コードツアー、Copilot code review の要約の 5 例</li>
+            <li>Artifacts タブはコミットに紐づき、変更の根拠を 1 か所に残せる</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-17</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-ip-category-labels/">AWS WAF、匿名化ソース向けの詳細な IP カテゴリラベルを追加</a></h3>
+        </div>
+        <div class="summary">AWS WAF が、住宅用プロキシ・オープンプロキシ・VPN・Tor ノードといった匿名化ソースからのリクエストに IP カテゴリのラベルを自動で付与する。提供元が特定できる場合はプロバイダ名のラベルも付く。Anonymous IP マネージドルールグループより粒度が細かく、対象 IP も広い。</div>
+        <div class="key-points">
+          <ul>
+            <li>ラベルを使ってカスタムルールを書ける（例: ログイン・決済パスで住宅用プロキシをレート制限、VPN には CAPTCHA）</li>
+            <li>中東（バーレーン）を除く WAF 提供の全リージョンで利用可能。ラベル生成の追加料金はなし</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>AWS What's New</span>
+          <span class="engagement">🔖 37</span>
+          <span>⏱ 2 min read</span>
+          <span>2026-12-19</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">🔬 研究</span>
+          <h3><a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/">Anthropic の検証済みパーサ Rattle で 3 つのバグ — 正しいプログラムを拒否する</a></h3>
+        </div>
+        <div class="summary">Anthropic が研究プレビューとして公開した Rattle の公開翌日に、著者が検証済みをうたうパーサで 3 件の不具合を報告した。いずれも、受理されるべきプログラムを拒否する誤りで、数トークン違いの対照プログラムで再現性を示している。HN ユーザーが Rattle コンパイラをビルドして 3 件すべてを再現したという。</div>
+        <div class="key-points">
+          <ul>
+            <li>(1) <code>#[allow(...)]</code> の直後が文字列・文字・バイトリテラルだと拒否（数値なら受理）。(2) <code>trait Shown: spec {}</code> を拒否。(3) bounds 後の <code>for "x86-64-v3"</code> を高階境界の開始と誤認</li>
+            <li>(3) は後続が <code>&lt;</code> かを確認すれば避けられた。記事に Anthropic 側の反応の記載はなし</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>modulovalue.com</span>
+          <span class="engagement">▲ 86</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-18</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-frontend">Frontend</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html">Web サイトをアプリ化する「Web Install API」が Chrome / Edge で利用可能に</a></h3>
+        </div>
+        <div class="summary">Web サイト自身がインストールボタンを設置できる API が、11 月中旬から Chrome と Edge などの Chromium 系で使えるようになった。これまで PWA のインストール手順はブラウザ実装に依存し、OS ごとに統一されていなかった。第三者のサイトやアプリストアから特定の Web アプリのインストールを開始することもできる。</div>
+        <div class="key-points">
+          <ul>
+            <li>最短は HTML に <code>&lt;install&gt;</code> 要素を置く方法。細かい制御は <code>navigator.install()</code></li>
+            <li>対応は Chromium 系のみで、Firefox と Safari は未対応</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-15</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html">「Claude の API 料金を払うな」— コスト対知能のフロンティアで比べる</a></h3>
+        </div>
+        <div class="summary">Artificial Analysis の Intelligence Index をタスク単位のコストに換算し、線形軸で描き直して各社のコスト対性能を比べた記事。12 月 15 日時点で Claude Fable 5.2 が帯に載るのは最高スコアを持つためだけで、Claude 系はタスクあたりのトークン消費が多く、単価以上に差が開くと論じる。著者自身が結論を「怪しい」と断っており、指標を変えれば順位も動く。</div>
+        <div class="key-points">
+          <ul>
+            <li>Fable 5.2 と GPT-6.3 Astra はトークン単価が同じ（入力 $40/M・出力 $8/M）。Fable 5.2 は +0.74 pt で価格 4.3 倍</li>
+            <li>GPT-6.3 Sol (max) は Sonnet 5.5 (high) より +20 pt 高く、コストは 38% 低い。Vals Index では Claude の順位が上がる</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>lukasschwab.me</span>
+          <span class="engagement">▲ 144</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-15</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://zenn.dev/yasuakiomokawa/articles/d0054769f4f69d">Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる</a></h3>
+        </div>
+        <div class="summary">認証サービスとそれを呼ぶアプリを同一アカウントの 2 つの Worker で運用し、公開ルートの共有 API キーで守っていた内部 API を、service binding と名前付き entrypoint だけで外部から遮断した事例。default export は公開ルートのリクエストも受けるため、内部 API は <code>WorkerEntrypoint</code> を継いだ別 class に移している。</div>
+        <div class="key-points">
+          <ul>
+            <li>使い捨て Worker で 9 通りの probe を送った結果、名前付き entrypoint に届いたのは binding 経由のみ（8 通りは default export が応答、Host 偽装 1 通りは 403）</li>
+            <li>docs に「届かない」と明記がないため、deploy 前テストと deploy 後 probe（JSON が返れば deploy 失敗）で継続確認する</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-18</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://dev.classmethod.jp/articles/why-shared-ai-skills-go-unused/">なぜチームで共有したスキル（SKILL.md）は使われないのか</a></h3>
+        </div>
+        <div class="summary">共有リポジトリにスキルを集めても使われない理由を、使う側と作る側に分けて整理した記事。使う側は、中身を読んでも AI の動きを予測できず、1 回試しても欠陥が見えず、2〜3 行の指示で足りるため他人のスキルを検証する割に合わない。作る側は、利用者の期待を穴なく覆う設計力と、モデル更新で約半年で静かに劣化する保守負担が壁になる。</div>
+        <div class="key-points">
+          <ul>
+            <li>社内リポジトリ公開 1 か月後に約 100 人へアンケートを送り、70 人は無回答</li>
+            <li>「特定業務 × 一連の工程」は共有スキルが最も成立しやすく、高度なスキルは個人用に育てる方針を提案</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>DevelopersIO</span>
+          <span class="engagement">🔖 210</span>
+          <span>⏱ 7 min read</span>
+          <span>2026-12-15</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://zenn.dev/karamage/books/bd6fad78f81c42">エンジニアの Lean 入門ガイド — AI が書いたコードの正しさを、どうやって確かめる？</a></h3>
+        </div>
+        <div class="summary">Lean 4 を現役エンジニア向けに紹介する Zenn の有料本（500 円、約 8 万 2 千字）。型検査を仕様の正しさの検証まで広げたものとして Lean を説明し、権限チェックで「allow と deny が衝突したら deny が常に勝つ」ことをルール数によらず証明するところまで進める。</div>
+        <div class="key-points">
+          <ul>
+            <li>テストケースを定理に変え、リスト全体への性質として証明する流れを扱う</li>
+            <li>「全アクセスを拒否しても証明が通ってしまう」落とし穴と、AI が書いた証明のレビュー観点を章立てで解説（第 1〜3 章は無料）</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn Books</span>
+          <span class="engagement">🔖 36</span>
+          <span>⏱ 20 min read</span>
+          <span>2026-12-18</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://nyosegawa.com/posts/chibi-tts-and-chibi-yomi/">chibi-tts / chibi-yomi — Web アプリに組み込める 10 MB の日本語音声合成</a></h3>
+        </div>
+        <div class="summary">音声合成 chibi-tts（4.5M パラメータ、int4 で 3.1 MB）と読み・アクセント推定 chibi-yomi（10.3M、6.8 MB）の組。形態素解析辞書なしで動き、初回 DL は約 10 MB。コードと重みは Apache-2.0。教師モデル Irodori-TTS の出力 16,144 発話で学習している。</div>
+        <div class="key-points">
+          <ul>
+            <li>Apple M5 の Chrome・1 スレッドで RTFx 57〜61。chibi-yomi は 1 文あたり約 10.1 ms</li>
+            <li>読みの精度は Haqumei と同等（JSUT 文の読み 83.5% 対 85.3%）で、漢字は劣る（97.4% 対 99.3%）。感情表現とゼロショット話者複製は非対応</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>nyosegawa.com</span>
+          <span class="engagement">🔖 146</span>
+          <span>⏱ 10 min read</span>
+          <span>2026-12-19</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://github.com/marcoarment/flame">FLAME — ポッドキャスト向けに調整した LAME 改造 MP3 エンコーダ</a></h3>
+        </div>
+        <div class="summary">Forecast が公開した LAME の改造版で、出力は標準の CBR MP3。レート歪み最適化で量子化の選択を探索し、48 フレーム先読みでビットリザーバの使い方を配分する。NEON による ARM 高速化も入る。ライセンスは LGPL v2 以降。</div>
+        <div class="key-points">
+          <ul>
+            <li>64 kbps で ViSQOL が FLAME 4.238 に対し標準 LAME 2.863。64 kbps が標準 LAME の 87 kbps 相当</li>
+            <li>128 kbps ステレオで実時間の 174.8 倍（標準 LAME は 110.0 倍）。271 抜粋・3,958 エンコードで評価</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>GitHub</span>
+          <span class="engagement">⭐ 635</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-18</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://quin.fyi/posts/what-code-looks-like.html">What code looks like when you're blind</a>
+        <span class="quick-summary">— 視覚に頼らずコードを読み書きする実体験の記録。</span>
+        <span class="meta">quin.fyi</span>
+        <span class="engagement">▲ 139</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-infra">Infra</span>
+        <a href="https://www.jeffgeerling.com/blog/2025/self-hosting-your-own-media-considered-harmful-updated/">Self-hosting your own media considered harmful according to YouTube</a>
+        <span class="quick-summary">— 自前ホスト運用が YouTube の規約上どう扱われるかを論じた更新記事。</span>
+        <span class="meta">jeffgeerling.com</span>
+        <span class="engagement">▲ 282</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://crowdhailer.me/2026-12-17/8-years-with-gleam/">8 years with Gleam</a>
+        <span class="quick-summary">— Gleam を 8 年使ってきた著者の振り返り。</span>
+        <span class="meta">crowdhailer.me</span>
+        <span class="engagement">▲ 56</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-oss">OSS</span>
+        <a href="https://changelog.complete.org/archives/45354-using-a-terminal-built-in-1983-showed-me-systemd-is-hooking-into-bash-to-silently-reveal-machine-information">Using a Terminal Built in 1983 Showed Me systemd Is Hooking Into bash To Silently Reveal Machine Information</a>
+        <span class="quick-summary">— 1983 年製端末の利用を通じ、systemd が bash に仕込む端末情報の送出に気づいた体験談。</span>
+        <span class="meta">The Changelog (complete.org)</span>
+        <span class="engagement">▲ 47</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://news.yahoo.co.jp/articles/f46df089bf0e8e596b100feee963f504c9ed4e98">AI コスト増大に悩む企業、月 90 万円で利用制限も</a>
+        <span class="quick-summary">— AI の利用料が膨らみ、企業が利用制限に踏み切る例を共同通信が報じた。</span>
+        <span class="meta">共同通信</span>
+        <span class="engagement">🔖 55</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
