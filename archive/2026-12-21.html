@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-21</title>
+  <meta name="description" content="TypeScript 7.1 Content Mappers / Gemini チャット題名の漏えい / Mistral 5 の構成">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-21">
+  <meta property="og:description" content="TypeScript 7.1 Content Mappers / Gemini チャット題名の漏えい / Mistral 5 の構成">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-21.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-21 (Mon)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 20 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 17 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">4.67 TiB/s</span>
+        <span class="number-label">3FS 本番クラスタの読み出しピーク</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">18.4MB</span>
+        <span class="number-label">Ruby 4.1 の railsbench メモリ削減量</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">$31,337</span>
+        <span class="number-label">Gemini 題名漏えいの報奨金</span>
+      </div>
+    </div>
+
+<div class="section" id="top-stories">
+<div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://colinhacks.com/essays/typescript-content-mappers">DEEP DIVE: TypeScript 7.1 の Content Mappers：.sql や .graphql を型付きで import できるコンパイラ組み込みプラグイン</a></h3>
+  </div>
+  <div class="summary">TypeScript 7.1 が、コンパイラ組み込みのプラグイン機構「Content Mappers」を導入した。Mapper は tsc とエディタが stdio 上の JSON-RPC で通信する外部実行ファイルで、tsconfig.json の contentMappers に登録する。package.json に起動コマンドと担当拡張子（.sql、.graphql など）を宣言しておくと、tsc は該当拡張子の import を見つけた時点でファイル内容を Mapper に送り、仮想的な TypeScript モジュールを受け取る。Mapper は診断をふつうの tsc エラーとして返せるほか、スパン対応を返すため、非 TS ファイル上でもホバー・定義ジャンプ・リネームが動く。実例として、Postgres・MySQL・SQLite・DuckDB の型付き SQL import を提供する Reylo、CSS Modules のクラス名に型を付ける css-modules-content-mapper、GraphQL オペレーションに型を付ける @gql.tada/content-mapper が挙がっている。従来はコード生成の watch プロセスや vue-tsc のようなラッパーコンパイラが担っていた領域だ。制約も明確で、型検査だけを担当し、マップ対象ファイルの JavaScript は出力されない。実行時には従来どおりバンドラープラグインか Node ローダーが要る。CLI で外部コードを走らせるには --runExternalCode フラグが必要で、VS Code ではワークスペース信頼の確認を通った場合だけ Mapper が動く。</div>
+  <div class="editorial">🧠 コード生成ウォッチャーが不要になる点は実利が大きい。一方で、任意の外部実行ファイルを tsc が起動する設計は、CI やクローンしたばかりのリポジトリでサプライチェーン攻撃の入口になりうる。--runExternalCode と VS Code の信頼ゲートがどこまで十分かは未検証だ。Mapper のエコシステムが実用水準に育つかは、Vue や Svelte のような大規模ユーザーが乗り換えるかで決まるだろう。</div>
+  <div class="key-points">
+    <ul><li>Mapper は tsc と JSON-RPC (stdio) で通信し、拡張子ごとに仮想 TS モジュールを返す</li><li>診断とスパン対応を返すため、非 TS ファイルでもホバー・定義ジャンプ・リネームが機能する</li><li>型検査専用で JS は出力しない。CLI 実行には --runExternalCode が必須</li></ul>
+  </div>
+  <div class="why-it-matters">💡 SQL や GraphQL の型生成を watch プロセスで回している場合、Mapper に置き換えると生成物のコミットと同期ずれの問題が消える。ただし実行時のバンドラー設定は別途必要。</div>
+  <div class="meta">
+    <span>colinhacks.com</span>
+    <span class="engagement">▲ 529</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://paul.koeck.dev/writeups/gemini-chat-titles">Gemini の通知サービスが他ユーザーのチャット題名を未認証で配信していた</a></h3>
+  </div>
+  <div class="summary">研究者 Paul Koeck は、Gemini の通知サービス Punctual で、ログインしていない利用者でも「watch」を開いて他人の会話のチャット題名更新を受信できることを見つけた。ユーザー ID もチャットリンクも Google アカウントも不要だった。watch のパスフィルタはユーザー ID を含む接頭辞に一致するが、イベントが public 扱いだったため、アクセスチェックを素通りした。各イベントにはユーザーごとの固定の仮名識別子、チャット題名（話題が推測できることが多い）、タスク状態が含まれていた。Koeck はスクリプトでイベント数を数えただけで、会話本文は読んでいない。</div>
+  <div class="key-points">
+    <ul><li>9/7 に報告、9/10 に受理、11/19 に修正完了、12/3 に報奨金 $31,337 が確定</li><li>11/28 の再テストでは watch 自体は受理されたがイベントは届かず、自分の更新だけが届く挙動に変わった</li></ul>
+  </div>
+  <div class="why-it-matters">💡 生成 AI のチャット題名はそれ自体が機微情報になる。リアルタイム通知基盤を作るときは、フィルタ条件ではなくイベント側の可視性属性を認可の根拠にする設計を避けたい。</div>
+  <div class="meta">
+    <span>paul.koeck.dev</span>
+    <span class="engagement">▲ 312</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html">Mistral 5 のアーキテクチャ解説：Flash 422B / Nano 95B のハイブリッド MoE</a></h3>
+  </div>
+  <div class="summary">Sebastian Raschka が Mistral 5 の 2 モデルの構成を整理した。Flash は総パラメータ 422B・トークンあたり約 24B active・52 ブロック、Nano は 95B・約 7B active・40 ブロックのハイブリッドモデルである。ソフトマックス層は GQA ではなく共有 KV ヘッド 1 つの MQA で、DeepSeek 由来のスパース選択（最大 2,048 位置）を併用する。線形アテンションの Gated DeltaProduct はデルタ則をトークンごとに 3 回適用し、Shortcut Latent MoE ではルーティング先エキスパートが attention 前の入力を受け取り attention と並列に走る。</div>
+  <div class="key-points">
+    <ul><li>AA Intelligence Index は Flash 40.38、Nano 35.64（DeepSeek V4.1 Flash は 40.64）</li><li>Coding Agent Index は Flash 43.07 に対し DeepSeek が 48.99</li><li>Nano は DGX Spark で約 22 tok/s、8K コンテキストでメモリ最大 56.2 GiB</li></ul>
+  </div>
+  <div class="why-it-matters">💡 ローカル運用では Nano の 56.2 GiB というメモリ要件が分岐点になる。コーディングエージェント用途では DeepSeek が先行している。</div>
+  <div class="meta">
+    <span>sebastianraschka.com</span>
+    <span class="engagement">▲ 299</span>
+    <span>⏱ 10 min read</span>
+    <span>2026-12-18</span>
+  </div>
+</div>
+</div>
+
+<div class="section" id="dev-engineering">
+<div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/">Ruby 4.1 は歴代で最もメモリ効率が良い版になった</a></h3>
+  </div>
+  <div class="summary">2026 年の RAM 不足を背景に、Ruby 4.1 はメモリ削減に注力した。railsbench（96MB）で Ruby 4.0 より 18.4MB 少なく、うち約 13MB は命令列の縮小によるものだ。</div>
+  <div class="key-points">
+    <ul><li>命令列を、ローカル変数状態のビットパック化と LEB128＋差分ジグザグ符号化したノード ID（平均約 1.06 バイト）で縮小</li><li>GC スロットサイズを 5 種から 12 種（32〜1024 バイト）に細分化して約 1.5MB 削減。コールドメソッドの呼び出しキャッシュ省略で約 0.2MB 削減</li></ul>
+  </div>
+  <div class="meta">
+    <span>Rails At Scale</span>
+    <span class="engagement">▲ 23</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug">17 年前からある macOS の install -C バグ：圧縮済みファイルが空に見える</a></h3>
+  </div>
+  <div class="summary">macOS の install -C は、内容が同一でもコピー元のファイルフラグを宛先へ複写する。宛先が HFS 圧縮されていると UF_COMPRESSED が消え、拡張属性内の圧縮データが読まれなくなり、ファイルが空に見える。</div>
+  <div class="key-points">
+    <ul><li>Astral が eMudhra CA 侵害の緩和で /etc/ssl/cert.pem を差し替えた後、GitHub の macOS 26.7.3 ランナーで git と libcurl が証明書エラーになった</li><li>フラグ複写は OS X 10.1（2001）、HFS 圧縮は 10.6（2009）からで、バグは約 17 年存在。回避策はバンドル未変更時に install を呼ばないこと</li></ul>
+  </div>
+  <div class="meta">
+    <span>yossarian.net</span>
+    <span class="engagement">▲ 122</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://github.com/deepseek-ai/3fs">DeepSeek の分散ファイルシステム 3FS：SSD と RDMA で 4.67 TiB/s</a></h3>
+  </div>
+  <div class="summary">3FS（Fire-Flyer File System）は MIT ライセンスの分散ファイルシステムで、AI の学習・推論向けに SSD と RDMA ネットワークを共有ストレージ層としてまとめる。レプリケーションは chain replication で強い一貫性を保つ。</div>
+  <div class="key-points">
+    <ul><li>240 ノードの本番クラスタで読み出しは平均 0.96 TiB/s・ピーク 4.67 TiB/s、書き込みはピーク 3.23 TiB/s</li><li>約 100 PiB を持つ 300 ノードの KVCache 構成で読み出し平均 6.3 TiB/s。FUSE と USRBIO の 2 種のインターフェース</li></ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">⭐ 11.2k</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://mike.daless.io/posts/2026/12/semantic-versioning-is-dead.html">「Semantic Versioning は死んだ」：AI 時代は日付ベース版数へ</a></h3>
+  </div>
+  <div class="summary">Nokogiri のメンテナーが、アップグレードがコスト高で先送りが安全だった前提は崩れたと主張する。セキュリティ脅威で先送りが危険になり、AI エージェントでアップグレードが安くなったためだ。</div>
+  <div class="key-points">
+    <ul><li>Nokogiri の CSS パーサ書き直しは、バグ修正が破壊的変更に当たるため未出荷。v1.19 は libxml2 v2.13 を同梱し、セキュリティ修正の多い v2.15 から 2 マイナー遅れ</li><li>提案は v2026.12.31 のような日付ベースの単調増加版数で、バックポートなし・マージ即リリース・エージェント向けリリースノート付き</li></ul>
+  </div>
+  <div class="meta">
+    <span>mike.daless.io</span>
+    <span class="engagement">🔖 31</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+</div>
+
+<div class="section" id="jp-community">
+<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/indigo_san/articles/dpop-instead-of-bearer">Authorization: Bearer をやめて DPoP を使おう</a></h3>
+  </div>
+  <div class="summary">DPoP は 2023 年に RFC 9449 として標準化された OAuth 2.0 拡張で、アクセストークンをクライアントが持つ秘密鍵に結び付ける。トークンだけを盗まれても使えなくなる。</div>
+  <div class="key-points">
+    <ul><li>クライアントが公開鍵入りの DPoP proof JWT に署名して送ると、認可サーバは鍵のハッシュ（cnf.jkt）を埋めたトークンを発行する</li><li>API 呼び出しごとに新しい proof を送り、timestamp・一意の jti・サーバ発行 nonce で再送を防ぐ。リフレッシュトークンも鍵に束縛される</li></ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span class="engagement">🔖 221</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/neko3cs/articles/formal-spec-verification-tools-comparison">仕様検証に使う形式言語を比較してみた（Z3 / Quint / Alloy / Lean 4 ほか全 17 種）</a></h3>
+  </div>
+  <div class="summary">証券会社の特定口座チェック業務を題材に、形式言語・検証ツール 17 種で同じ仕様を書いて比較した記事。確認したい性質ごとにツールを使い分けるのが結論だ。</div>
+  <div class="key-points">
+    <ul><li>14 種はローカル CLI で実際に実行。Ivy・B-Method・Isabelle/HOL は環境の都合で仕様記述のみ</li><li>まずルールの矛盾や抜け穴を探せる Z3 から始め、必要に応じて Quint や Lean 4 を足す進め方を提案。TLA+ は 5,600 状態を全探索</li></ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span class="engagement">🔖 136</span>
+    <span>⏱ 12 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html">「State of JavaScript 2026」発表：AI がコードを書く時代にフレームワーク選択の意味は薄れたか</a></h3>
+  </div>
+  <div class="summary">回答者は約 2,627 人で、前年の約 12,000 人から大きく減った。記事は、AI がコーディングする時代にフレームワークを選ぶ意味が薄れた表れかもしれないと推測する。</div>
+  <div class="key-points">
+    <ul><li>フロントエンドは React 87%、Vue.js 56%、Angular 48%、Svelte 31%。Next.js 60%、Astro 34%</li><li>テストは Jest 78%・Vitest 75%・Playwright 72%の 3 強、ビルドは webpack と Vite がともに 88%</li></ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span class="engagement">🔖 13</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">💰 ビジネス</span>
+    <h3><a href="https://www.itmedia.co.jp/news/article/2612/21/2000004214/">Meta、AI エージェント「Muse」との会話を広告に活用へ</a></h3>
+  </div>
+  <div class="summary">Meta は 12/18（現地時間）、Muse に「Interests Connector」を追加すると発表した。会話から興味・関心の要約を作り、Instagram や Facebook など同一アカウントのサービスと共有する。</div>
+  <div class="key-points">
+    <ul><li>会話全文は共有せず、センシティブな情報は除外する。広告パーソナライズへの利用は早ければ 2027 年 3 月 31 日から</li><li>既存ユーザーはオプトイン、新規ユーザーは初期状態で有効。無効化しても取得済みの情報は使われ続ける可能性がある</li></ul>
+  </div>
+  <div class="meta">
+    <span>ITmedia</span>
+    <span class="engagement">🔖 27</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+</div>
+
+<div class="section" id="code-tools">
+<div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://gigazine.net/news/20261220-onlook/">Onlook：AI エージェントと連携する無料・OSS のビジュアル UI 設計ツール</a></h3>
+  </div>
+  <div class="summary">実際に動くアプリをキャンバス上でリアルタイム表示しながら UI を設計できる。複数案の並置比較や、ローカルのフォント・画像を使った Web サイトやポスターの制作に対応する。</div>
+  <div class="key-points">
+    <ul><li>Windows（x64）と macOS で利用可能。現時点ではベータ版</li><li>ライセンスは Apache License 2.0。アイコンやブランドマークは対象外で、フォーク時は差し替えが必要</li></ul>
+  </div>
+  <div class="meta">
+    <span>GIGAZINE</span>
+    <span class="engagement">🔖 23</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://github.com/LEXUGE/robotic">robotic：既知の Anthropic 送信元ネットワークをブロックするリスト</a></h3>
+  </div>
+  <div class="summary">「Block known Anthropic source networks」を掲げる GitHub リポジトリが HN で 1,354 ポイントを集めた。READMEの詳細な方式は確認できていない。</div>
+  <div class="key-points">
+    <ul><li>約 600 スター、44 フォーク。コミットは 1 つ、open issue は 3 件</li><li>Anthropic のクローラ遮断を、自サイト側のネットワーク制御で行う選択肢</li></ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">▲ 1354</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-data">Data</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://luxir.org/">Luxir：Solr 原作者による全文・ベクトル・ファセット検索の OSS エンジン</a></h3>
+  </div>
+  <div class="summary">Apache Solr の原作者 Yonik Seeley が作るハイブリッド検索エンジン。ファセットとメトリクスをクエリと同じパスで計算する。</div>
+  <div class="key-points">
+    <ul><li>ネイティブコードで GC なし、SIMD 最適化。HTTP/JSON と gRPC の API を提供</li><li>Apache License 2.0。1.0 前でシングルノード、認証と TLS は未内蔵</li></ul>
+  </div>
+  <div class="meta">
+    <span>luxir.org</span>
+    <span class="engagement">▲ 95</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+</div>
+
+<div class="section" id="quick-links">
+<div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593">Compiler Explorer の 12/17〜12/19 の侵害に関する事後報告</a>
+  <span class="quick-summary">— Matt Godbolt による postmortem。</span>
+  <span class="meta">Patreon</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20">Nitrokey が FIDO Level 2 認証を取得</a>
+  <span class="quick-summary">— Nitrokey 3 のファームウェア v2.0 に合わせた発表。</span>
+  <span class="meta">Nitrokey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://linebender.org/blog/progress-since-fearless-simd-1-0/">Fearless SIMD 1.0 以降の進捗</a>
+  <span class="quick-summary">— Rust の安全な SIMD ライブラリの経過報告。</span>
+  <span class="meta">Linebender</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-frontend">Frontend</span>
+  <a href="https://areweoverelectronyet.com">Are we over Electron yet?</a>
+  <span class="quick-summary">— Electron からの移行状況を追うサイト。</span>
+  <span class="meta">areweoverelectronyet.com</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.publickey1.jp/blog/26/webrailwayweb.html">Railway、静的 Web サイトのホスティングを無料で提供へ</a>
+  <span class="quick-summary">— 「Railway Websites」をグローバル CDN 上で提供。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.publickey1.jp/blog/26/ipa_2.html">IPA、年末年始の長期休暇におけるセキュリティ対策を公表</a>
+  <span class="quick-summary">— 休暇前に対応方針と手順を決めておくよう企業に呼びかけ。</span>
+  <span class="meta">Publickey</span>
+</div>
+</div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
