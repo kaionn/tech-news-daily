@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="GitHub は 12 月 15 日、エージェントの仕事の確かめ方に関わる発表をまとめて出した。Copilot はクラウドのサンドボックス内でデスクトップアプリやブラウザを操作し、その様子をスクリーンショットや動画で共有できるようになった…">
+<meta name="description" content="Anthropic は 12 月 8 日、Slack のチャンネルにいる Claude に仕事を頼める Claude Tag を Team／Enterprise プランで GA にした。週に 2 万以上の組織が使っているという。LangC…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="エージェントの成果の受け取り方は「差分を読む」から「動いた証拠を見る」へ — 動かした記録を添えさせる、証拠の置き場所を PR に作る、人が作業環境に入って確かめる | AI プロダクト動向">
-<meta property="og:description" content="GitHub は 12 月 15 日、エージェントの仕事の確かめ方に関わる発表をまとめて出した。Copilot はクラウドのサンドボックス内でデスクトップアプリやブラウザを操作し、その様子をスクリーンショットや動画で共有できるようになった…">
+<meta property="og:title" content="チームのチャンネルに置くエージェントは「1 対 1 のチャット」とは別物として設計する — 誰の権限で動くかを決める、記憶は場所ごとに分ける、全員の前で答える前に依頼者に確かめる | AI プロダクト動向">
+<meta property="og:description" content="Anthropic は 12 月 8 日、Slack のチャンネルにいる Claude に仕事を頼める Claude Tag を Team／Enterprise プランで GA にした。週に 2 万以上の組織が使っているという。LangC…">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-19 発行（読了 9 分）</p>
+  <p class="date">2026-12-22 発行（読了 9 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,86 +85,94 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">AGENT-WORK-EVIDENCE</span></span>
-  <h2>エージェントの成果の受け取り方は「差分を読む」から「動いた証拠を見る」へ — 動かした記録を添えさせる、証拠の置き場所を PR に作る、人が作業環境に入って確かめる</h2>
-  <p class="lede">GitHub は 12 月 15 日、エージェントの仕事の確かめ方に関わる発表をまとめて出した。Copilot はクラウドのサンドボックス内でデスクトップアプリやブラウザを操作し、その様子をスクリーンショットや動画で共有できるようになった。プルリクエストには Markdown や HTML の検証資料を添付する Artifacts タブが付いた（パブリックプレビュー）。さらにエージェントの作業環境にはターミナル、ファイルブラウザ、ポート転送、Tailscale 接続が GA で入った。Cursor は 2 月の時点で、クラウドエージェントが動画・スクリーンショット・ログを PR に添える形に移り、マージ済み PR の 30% 超がクラウドのエージェント作だと書いている。エージェントが書く差分は増え続けるが、レビューする人の時間は増えない。各社は、差分を 1 行ずつ読む代わりに「動いたことの証拠」を受け取る形に変えようとしている。今号は、証拠を作る、置く、確かめに入る、の 3 つに分けて見る。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">SHARED-CHANNEL-AGENT</span></span>
+  <h2>チームのチャンネルに置くエージェントは「1 対 1 のチャット」とは別物として設計する — 誰の権限で動くかを決める、記憶は場所ごとに分ける、全員の前で答える前に依頼者に確かめる</h2>
+  <p class="lede">Anthropic は 12 月 8 日、Slack のチャンネルにいる Claude に仕事を頼める Claude Tag を Team／Enterprise プランで GA にした。週に 2 万以上の組織が使っているという。LangChain は 12 月 9 日に LangSmith Managed Agents を出し、14 日には自社の LangSmith Chat を Slack に常駐するエージェント「Engine」に作り直した経緯を公開した。19 日には常駐エージェントの設計パターン集も出している。Microsoft も Teams の各チャンネルに専用エージェントを置く Channel Agent を公開プレビューで提供している。1 対 1 のチャットなら、依頼者も、使える権限も、見せる相手も 1 人に決まる。チャンネルではこれが全部ずれる。頼む人と答えを読む人が違い、メンバーごとに見られるファイルも違う。誰かの好みを覚えると、ほかの人の前で口にしてしまうおそれがある。今号は各社の公開資料から、権限、記憶、発言の 3 つでチャンネル用エージェントの設計を見る。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>エージェントに自分の変更を実際に動かさせ、その記録を成果物に付けさせる。Copilot のクラウドセッションはデスクトップアプリとブラウザを操作してスクリーンショットと動画を共有し、Cursor のクラウドエージェントは各自の VM で動作確認した動画・画面・ログを PR に添える</li>
-    <li>証拠の置き場所をコメント欄から PR 本体へ移す動きが出た。GitHub の PR Artifacts は Markdown／HTML の資料を特定のコミットに結びつけて添付でき、エージェントは REST API・gh 拡張・MCP サーバーから読み書きできる</li>
-    <li>証拠で足りないときは、人がエージェントと同じ環境に入って確かめる。Copilot はサンドボックスのターミナルと本人だけが開けるポート転送を GA にし、社内リソースへの到達は Tailscale の grants で絞る。Cloudflare Sandbox も人とエージェントが同じ PTY を共有できる</li>
+    <li>権限は「チャンネルに置くサービスアカウント」と「依頼者本人の名義」のどちらで動くかを、操作ごとに分けて記録する。Claude Tag はチャンネル用のサービスアカウントと、メンバー本人のコネクタ（本人名義で記録）を併用する。LangSmith Engine は自分の権限を持たず、毎ターン送信者の短命トークンで動く</li>
+    <li>記憶は会話の場所で読み書きの範囲を変える。LangSmith Managed Agents は個人の記憶をチャンネルとグループ DM では既定で使えないようにしている。Claude Tag はチャンネルごとにメモを持ち、メンバーが直せる。Teams の Channel Agent は、そのチャンネルのメッセージと SharePoint だけを知識源にする</li>
+    <li>依頼者には見えて他のメンバーには見えない情報が答えに入るときは、全員に出す前に依頼者に確かめる。Teams の Channel Agent は、受け手全員の閲覧権限を確かめられない場合、共有するかを依頼者に尋ねる。話しかけるかどうかも既定は黙る側に倒し、判定モデルや「黙る」ツールで制御する</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: 変更を動かした記録を、エージェント自身に添えさせる</div>
+  <div class="section-title">📐 パターン 1: 誰の権限で動くかを、操作ごとに決めて記録に残す</div>
   <div class="theme-section">
-    <p>基本の形は、エージェントに変更を書かせたあと、同じサンドボックスの中でアプリを起動させ、ブラウザやデスクトップアプリを操作して動作を確かめさせ、その過程をスクリーンショットや動画として成果物に付けさせるというものだ。GitHub は 12 月 15 日、Copilot のクラウドセッションで computer use を使えるようにし、「サンドボックス内のデスクトップアプリと プリインストール済みのブラウザを直接操作し、そのスクリーンショットと動画を共有できる」と説明した。利用面は Copilot アプリ、VS Code、github.com、GitHub Mobile と、クラウドセッションに対応する全クライアントだ。Cursor は 2 月にクラウドエージェントへ同じ仕組みを入れ、エージェントごとに独立した VM を与えて、変更をテストした様子を動画・スクリーンショット・ログで残すようにした。</p><p>各社がここに寄っているのは、エージェントの差分が増えるほど、人がコードを読んで正しさを判断するやり方が追いつかなくなるためだ。UI の崩れや画面遷移の不具合は差分を読んでも見つけにくく、ブランチを手元に取って動かすのはレビュー 1 件ごとの負担が大きい。Cursor は「エージェントの能力は動く環境で決まる」と書き、自分のソフトウェアを使えないエージェントは頭打ちになるとしている。動画は採点のためではなく人に見せるための記録であり、変更が正しいことの証明にはならない。何を操作して何を確かめたかを人が見て、足りなければ追加の確認を指示する、というのが現実的な使い方になる。</p>
+    <p>チャンネル用のエージェントが外部システムに触る権限の持ち方は 2 通りある。1 つは、チャンネルに割り当てたエージェント専用のアカウントで動く形だ。もう 1 つは、メッセージを送ったメンバー本人の権限を借りる形だ。Claude Tag は両方を使い分ける。チャンネルでは「各ツールの監査ログに表示される専用のサービスアカウント」で動き、メンバーが自分のコネクタを使わせた操作は「そのメンバーの名前で記録される」。初期状態では外部システムへの権限を何も持たず、どのチャンネルにどのコネクタを共有するかは管理者が決める。LangSmith Engine は後者だけを採った。Engine 自身は権限を持たず、各ターンを Slack の送信者として実行する。Slack ユーザーを認証主体に対応づけた許可を保存しておき、ターンごとに短命の OAuth トークンと交換する。長期有効な Slack のボットトークンはエージェントの外に置いている。</p><p>こう分けるのは、チャンネルでは「頼んだ人」と「答えを読む人」が違うからだ。強い権限を持つ共有ボットを 1 つ置くと、その権限で見えるものが、本来は見られないメンバーにも届いてしまう。逆に全部を依頼者の権限で動かすと、予定した作業が依頼者の異動や権限変更で途中から失敗する。Engine は予約した定期ジョブも依頼者の権限で実行し、権限が失われたらジョブ自体を削除する。Claude Tag はチャンネルでの実行に「権限チェッカー」を挟み、実行直前の操作を警告または停止できるようにしている。どちらの形を選んでも、監査ログを見れば各操作が誰の名義で行われたか分かるようにしておくことが前提になる。</p>
     <div class="example">
-      <div class="product">GitHub Copilot（クラウドセッションの computer use）</div>
-      <div class="approach">クラウドのサンドボックスでデスクトップアプリとブラウザを操作し、動作確認のスクリーンショットと動画を共有する</div>
-      <div class="detail">12 月 15 日の changelog は、手元に環境を作らずにアプリの実行・テスト・デバッグをクラウドで行えるとし、変更の見た目と振る舞いをレビューするための記録として画面と動画を共有すると書いている。computer use は 10 月にまず手元（Copilot CLI と Copilot アプリ）でプレビュー提供されており、今回それがクラウドセッションに広がった。changelog 本文にはプレビュー／GA の区別や管理者向け設定の記載はない</div>
-      <a href="https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/">📄 一次ソース</a>
+      <div class="product">Anthropic Claude Tag（Slack、12 月 8 日 GA）</div>
+      <div class="approach">チャンネルではサービスアカウントで動き、メンバー本人のコネクタを使った操作は本人名義で記録する</div>
+      <div class="detail">初期状態では外部システムへの権限を持たず、管理者がチャンネルごとにコネクタを共有する。Anthropic がホストするセッションはサンドボックスで動き、管理者が登録した認証情報はその中に置かれない。権限チェッカーで実行直前の操作を止められる。ゲストチャンネルと Slack Connect は、管理者が有効にするまで使えない</div>
+      <a href="https://claude.com/resources/articles/claude-tag-generally-available-in-slack">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Cursor（クラウドエージェントの computer use）</div>
-      <div class="approach">エージェントごとに独立した VM を与え、変更をテストした動画・スクリーンショット・ログを PR に添える</div>
-      <div class="detail">2 月 24 日の公式ブログは、Cursor 自身のマージ済み PR の 30% 超がクラウドのサンドボックスで自律的に動くエージェントによるものだとしている。人はエージェントのリモートデスクトップを操作して変更後のソフトウェアを試し、ブランチを手元に取らずに自分で手を入れることもできる。手元で複数のエージェントを走らせるとマシンの資源を奪い合うことも、VM を分けた理由に挙げている</div>
-      <a href="https://cursor.com/blog/agent-computer-use">📄 一次ソース</a>
+      <div class="product">LangSmith Engine（LangSmith Chat の作り直し）</div>
+      <div class="approach">エージェント自身は権限を持たず、毎ターン送信者の許可を短命の OAuth トークンに交換して動く</div>
+      <div class="detail">Agent Auth が Slack ユーザーを（プロバイダ、ワークスペース、ユーザー ID）の主体に対応づけ、選んだ LangSmith ワークスペースへの許可を保存する。トークンは保存せず必要なときに取得し直す（1 ターンで最大 20 回の中断と再開に対応）。予約ジョブは依頼者の権限で走り、権限を失うと自分を削除する</div>
+      <a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> UI を含む変更をエージェントに任せるなら、完了条件に「変更した画面を操作し、その記録を添える」を入れておく。記録は正しさの証明ではないので、何を確かめた記録なのかをエージェントに併記させ、レビューする人が足りない確認を指示できるようにする。</div>
+    <div class="takeaway"><strong>示唆:</strong> チャンネル用エージェントを作るなら、操作ごとに「エージェントの口座」と「依頼者の名義」のどちらで実行するかを表にしてから実装する。迷ったら依頼者名義を既定にし、共有口座で動く操作は監査ログで区別できるようにしておく。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: 証拠の置き場所をコメント欄から PR 本体へ移す</div>
+  <div class="section-title">📐 パターン 2: 記憶は会話の場所ごとに、読める範囲と書ける範囲を変える</div>
   <div class="theme-section">
-    <p>GitHub が 12 月 15 日にパブリックプレビューで出した Pull Request Artifacts は、PR に Artifacts タブを追加し、Markdown か HTML の資料を添付できるようにする機能だ。Markdown には画像や動画を含められ、HTML は対話的な自己完結型のレポートにできる。各資料は特定のコミットに結びつけられるので、どの版の変更を説明した資料なのかが分かる。作成と更新は <code>PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name}</code> の REST API、<code>gh pr-artifact</code> の CLI 拡張、GitHub MCP Server（2.3.0 以降で <code>pull_request_artifacts</code> を有効化）から行える。GitHub が挙げる用途は、変更前後の画面比較（デスクトップとモバイル）、ページ読み込み時間などの性能比較、構成図、コードツアーで、Copilot code review も概要を Artifact として出す。</p><p>これまでエージェントの検証結果は PR のコメントとして積まれ、push のたびに古い結果が新しい結果の下に埋もれていた。資料に名前を付けて上書き更新でき、コミットと対応づけられる置き場所があれば、レビューする人は最新の証拠だけを見ればよい。もう一つの変化は、エージェントが資料を読む側にも回れることだ。GitHub は、エージェントが Artifacts を読んで回帰を調べたり修正を確かめたりする使い方も挙げている。人が見るための記録と、次のエージェントが参照する記録を同じ場所に置く設計になっている。</p>
+    <p>2 つ目の論点は記憶の置き場所だ。LangSmith Managed Agents は記憶を 3 層に分ける。デプロイ全体で共有する <code>/memories/agent/</code>、アシスタント単位の <code>/memories/assistant/</code>、実行を始めた本人だけの <code>/memories/user/</code> だ。どの層を使えるかは実行の入口で変わる。Slack の 1 対 1 の DM では 3 層すべてを使えるが、チャンネルとグループ DM、API からの直接実行では個人の層を既定で使えない。ドキュメントは、agent 層は呼び出した全員が読めると注意している。Claude Tag はチャンネルごとにメモを持ち、メンバーが内容を直せる。Teams の Channel Agent は知識源をそのチャンネルのメッセージと SharePoint 上のファイルに限っており、リンクで共有されたファイルやチャンネル外のファイルは使わない。エージェントをチャンネルから外すと、集めた知識もすべて捨てる。</p><p>各社がここまで細かく分けるのは、チャンネルでの記憶の漏れ方が DM とは違うからだ。DM で聞いた個人の事情をチャンネルの回答に混ぜれば、本人が意図しない相手に伝わる。逆にチャンネルの議論を個人の記憶に書き込むと、チャンネルを抜けた人の手元に内容が残り続ける。記憶を「誰のものか」ではなく「どの場所で読み書きできるか」で決めておけば、モデルが空気を読んで判断しなくても、漏れてはいけない組み合わせは仕組みの側で防げる。LangChain の設計パターン集が、個人の記憶への書き込みを既定で DM に限っているのも同じ考え方だ。</p>
     <div class="example">
-      <div class="product">GitHub Pull Request Artifacts（パブリックプレビュー）</div>
-      <div class="approach">Markdown／HTML の検証資料を名前付きで PR に添付し、コミットに結びつけ、人とエージェントの両方が読み書きする</div>
-      <div class="detail">公開手段は REST API、gh 拡張、MCP サーバー、GitHub Actions や Agentic Workflows に分かれており、エージェントが作業の最後に資料を置く経路が最初から用意されている。一方、changelog には容量・件数の上限、保持期間、HTML の描画方法やサンドボックス化、閲覧権限の扱いが書かれていない。HTML をエージェントに生成させて添付するなら、これらはドキュメントで確認してから運用に乗せる必要がある</div>
-      <a href="https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/">📄 一次ソース</a>
+      <div class="product">LangSmith Managed Agents（メモリ層）</div>
+      <div class="approach">agent／assistant／user の 3 層を分け、チャンネルとグループ DM では user 層を既定で拒否する</div>
+      <div class="detail">既定表は、Slack の 1 対 1 DM と認証済みの Studio では 3 層すべてを許可し、Slack のチャンネルとグループ DM、API の直接実行では user 層を拒否する。FilesystemPermission で、user 層への書き込み時だけ一時停止するといった指定もできる</div>
+      <a href="https://docs.langchain.com/langsmith/python/managed-agents-memory">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> エージェントの検証結果をコメントで流すのをやめ、名前を決めた資料（例: 画面比較、性能比較）として上書き更新する運用に寄せる。どのコミットの結果かが分からない証拠は、レビューする人にとって証拠にならない。</div>
+    <div class="example">
+      <div class="product">Microsoft Teams Channel Agent（公開プレビュー）</div>
+      <div class="approach">知識源をそのチャンネルのメッセージ・SharePoint・会議に限り、チャンネルから外すと知識を全部捨てる</div>
+      <div class="detail">グループチャットに追加されてもそのメッセージは知識に取り込まない。会議の要約は参加者が 24 時間以内に承認または却下でき、何もしなければ知識に加わる。後から削除もできる。プライベートチャンネルには現時点で対応していない</div>
+      <a href="https://learn.microsoft.com/en-us/microsoftteams/set-up-channel-agent-teams">📄 一次ソース</a>
+    </div>
+    <div class="takeaway"><strong>示唆:</strong> 記憶の設計は「何を覚えるか」の前に「どの入口からどの層を読めるか」の表を作る。個人の層はチャンネルから既定で見えないようにし、共有の層は全員に読まれる前提で書かせる。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: 証拠で足りないときは、人が同じ作業環境に入る</div>
+  <div class="section-title">📐 パターン 3: 全員の前で答える前に、依頼者に確かめる</div>
   <div class="theme-section">
-    <p>記録を見ても判断できないときに備えて、人がエージェントの作業環境そのものに入れるようにする実装も揃ってきた。GitHub は 12 月 15 日、Copilot のクラウドセッションにファイルブラウザ、ターミナル、ポート転送、Tailscale 接続を GA で加えた。ファイルブラウザではサンドボックスのファイルを見て、ファイルをアップロードしたり出力を取り出したりできる。ターミナルではエージェントと同じ環境でコマンドを打って、失敗を自分で再現できる。ポート転送はサンドボックスで動かした Web アプリや API を手元から開くための URL を発行するが、開けるのは GitHub アカウントでサインインした本人だけだ。Cloudflare Sandbox も 2 月に PTY を入れ、WebSocket 経由のシェルを xterm.js に接続して、人とエージェントが同じ実セッションを見られるようにした。出力はサーバー側でバッファされ、再接続すると見逃した分が再生される。</p><p>作業環境に入れるようにすると、今度はその環境から何に届くかが問題になる。ステージング環境や社内のパッケージレジストリに届かないサンドボックスでは、エージェントは結合した状態での動作を確かめられない。GitHub はここを Tailscale でつなぎ、どの社内リソースに届くかを Tailscale の grants で決める形にした。認証キーは <code>COPILOT_TAILSCALE_AUTH_KEY</code> という Agents シークレットとしてリポジトリか組織単位で渡す。Cloudflare は資格情報をネットワーク層の egress プロキシで付け、サンドボックスのエージェントには秘密を見せない。確かめられる範囲を広げることと、届く範囲を絞ることを、別々の仕組みで扱っている。</p>
+    <p>3 つ目は、何をいつチャンネルに書き込むかだ。Teams の Channel Agent は、回答にファイルを使うとき依頼者の閲覧権限を確かめ、依頼者が開けないファイル、機密ラベルで抽出が禁じられたファイル、DLP で AI 利用が禁じられたファイルは使わない。依頼者には見えても会話の他の参加者に見えるか確かめられない場合は、全員に出す前に共有してよいかを依頼者に尋ねる。チャンネル外のグループチャットや会議で聞かれたときは、必ず依頼者の確認を取ってから共有する。発言するかどうかについても、各社は既定で黙る側に倒している。Engine は、参加しているスレッドで宛先のない返信が来ると、小さな判定モデルで自分宛てかどうかを決める。投稿は <code>slack_reply</code> ツール経由に限り、何もしないための兄弟ツールも用意している。Claude Tag はチャンネルの最近の発言、記憶、チームの指示から割り込むかどうかを決め、チャンネル設定で「@メンションされたときだけ」に絞れる。</p><p>依頼者の確認を挟むのは、権限の判定を依頼者 1 人に対して行う仕組みと、答えがチャンネルの全員に届く場所とが食い違うからだ。依頼者の権限で取れた内容を、そのまま全員が読む場所に書くと、権限確認を迂回したのと同じ結果になる。発言の抑制にも同じ事情がある。DM なら多少しつこくても相手 1 人が困るだけだが、チャンネルでは全員の通知になる。LangChain のパターン集は、頼まれていない提案を 24 時間に 1 回までに制限し、断られた話題は持ち出さない。さらに提案の記録に失敗したら送らない、という予算の形で書いている。チャンネル用エージェントでは、答えの正しさと同じくらい、誰に向けて、どの場所に出すかの判定が品質を左右すると見てよい。</p>
     <div class="example">
-      <div class="product">GitHub Copilot クラウドセッション（ターミナル・ポート転送・Tailscale）</div>
-      <div class="approach">人がエージェントのサンドボックスに入ってコマンドを打ち、アプリを手元で開き、社内リソースへの到達は Tailscale の grants で絞る</div>
-      <div class="detail">ターミナルは github.com、GitHub Mobile、Copilot アプリから開ける。ポート転送の URL は本人だけが GitHub サインイン後に開け、12 月中に全 Copilot プランへ段階展開される（データレジデンシー付きの GitHub Enterprise Cloud を含む）。Tailscale はリポジトリ単位か、組織単位で選んだリポジトリに対して有効化する。changelog は、ステージングへデプロイしたり手元で環境を作り直したりせずに確かめられることを狙いに挙げている</div>
-      <a href="https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/">📄 一次ソース</a>
+      <div class="product">Microsoft Teams Channel Agent（回答の共有）</div>
+      <div class="approach">依頼者の閲覧権限でファイルを選び、受け手全員が見られるか確かめられないときは共有前に依頼者に尋ねる</div>
+      <div class="detail">依頼者がアクセスできないファイル、機密ラベルで抽出が禁じられたファイル、DLP で AI 利用が禁じられたファイルは回答に使わない。一方、回答の上に機密ラベルは表示されるが、出力自体にはラベルの制御が引き継がれないと明記されている。確認を挟んでも、共有後の扱いは人に委ねられる</div>
+      <a href="https://learn.microsoft.com/en-us/microsoftteams/set-up-channel-agent-teams">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Cloudflare Sandboxes（PTY とプレビュー URL）</div>
-      <div class="approach">WebSocket 経由の PTY で人とエージェントが同じシェルを共有し、資格情報は egress プロキシで付けてエージェントに渡さない</div>
-      <div class="detail">Worker から sandbox.terminal() を呼んで WebSocket をシェルに昇格させ、セッションごとに独立したシェル・作業ディレクトリ・環境変数を持つ。エージェントは exposePort() で起動した開発サーバーの公開 URL を作り、会話の中でユーザーに渡せる。GitHub と違いこの URL は公開 URL なので、何を晒すかは利用側が決める必要がある（4 月の GA 記事）</div>
-      <a href="https://blog.cloudflare.com/sandbox-ga/">📄 一次ソース</a>
+      <div class="product">LangSmith Engine（Slack での発言制御）</div>
+      <div class="approach">宛先のない返信は小さな判定モデルで自分宛てか判断し、投稿は専用ツール経由、黙るためのツールも用意する</div>
+      <div class="detail">Slack のメッセージごとにバックグラウンド実行を起こし、実行中の新着はキューに積む。同じスレッドでもメンバーごとに会話を分け、会話 ID はワークスペース・チャンネル・スレッド・ユーザーから作る。読み書きできるのはその会話の持ち主だけだ。返答は短い結果とリンクに絞るよう、ツールの説明に書き込んでいる</div>
+      <a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> エージェントの作業環境に人が入れる経路を用意するなら、同時に「その環境から届く先」を一覧にして絞る。プレビュー URL が本人限定か公開かも、機能を有効にする前に確かめておく。</div>
+    <div class="takeaway"><strong>示唆:</strong> チャンネルへの投稿の直前に「答えに使った情報を受け手全員が見られるか」を判定する関門を置き、判定できなければ依頼者に確認を返す。発言するかどうかは既定を「黙る」にして、話す条件のほうを書く。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    エージェントが書く量が人の読める量を超えた以上、レビューの単位を差分から証拠へ移すのは避けられない。ただし動画やレポートを作るのもエージェント自身であり、それは「何を確かめたか」の申告にすぎない。証拠を受け取る形に変えるなら、何を確かめさせるかは人が先に決め、記録で足りなければ人が同じ環境に入って確かめる、という二段構えで考えるのが妥当だと思う。
+    チャンネルに置くエージェントの難しさは、モデルの賢さではなく、DM では 1 人に決まっていた「頼む人・権限の持ち主・読む人」がばらけることにある。各社の資料を並べると、権限は名義で分け、記憶は場所で分け、発言は受け手で判定する、という同じ方向に寄っている。社内に共有ボットを置く前に、まずこの 3 つを表にして決めるところから始めたい。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/">GitHub: Agent Merge がレビュー指摘とコードスキャンのアラートにも対応、ポリシーで自動有効化</a><span class="quick-summary">PR のマージを妨げる要因を Copilot が監視して直す Agent Merge が、Copilot code review・人のレビュー・GitHub Advanced Security のアラートにも対応し、リポジトリ／組織のポリシーで自動有効化できるようになった。修正の過程は PR のタイムラインとマージボックスに出るため、エージェントの作業を PR 上の記録で追うという今号の流れと重なる。</span></div>
-  <div class="quick-link"><a href="https://blog.github.com/changelog/2026-12-15-github-noodles-in-technical-preview/">GitHub Noodles がテクニカルプレビュー — 人とコーディングエージェントが共有する計画用ワークスペース</a><span class="quick-summary">決定事項を担当者・期限・理由付きで残し、クリック可能な HTML プロトタイプやチェックリストを置ける作業場で、手元のエージェントは MCP サーバーを含むプラグイン経由でタスクを拾い進捗を書き込む。証拠を PR に置く Artifacts と対になる、作業前の合意を残す場所という位置づけになる。</span></div>
+  <div class="quick-link"><a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">LangChain「Patterns for building persistent agents」</a><span class="quick-summary">Slack に常駐するエージェント向けに、監視モード、目標、スキル、ハートビート、夜間の記憶整理、非同期サブエージェントの 6 パターンを設定例付きで示した。監視モードのチャンネルでは付け加えることがなければ [quiet] を返し、個人の記憶は 1 対 1 の DM に限るなど、今号の「場所で分ける」設計を具体的な設定に落とした資料だ。</span></div>
+  <div class="quick-link"><a href="https://claude.com/changelog/claude-tag-in-slack-is-generally-available">Claude Tag in Slack が GA（Claude 変更履歴）</a><span class="quick-summary">Team／Enterprise プランで Claude Tag が GA になり、Claude はスレッドにチェックリストを出して更新しながら作業する。同じ変更履歴には、Claude Tag の各エージェントに共有 API キーではなく専用の短命な認証情報を与えるベータも載っており、今号の権限の論点に直結する。</span></div>
+  <div class="quick-link"><a href="https://www.langchain.com/blog/langsmith-managed-agents">LangSmith Managed Agents の提供開始</a><span class="quick-summary">スケジュールやイベントで起動し、Slack や Gmail で動く常駐エージェントを LangSmith 上でデプロイできるようにした。生成コードは隔離サンドボックスで動き、外向きの通信には認証情報プロキシが資格情報を付けるので、チャンネル用エージェントの権限をエージェントの外で管理する土台になる。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-19</span><div class="body"><a href="ai-trends/2026-12-19.html">エージェントの成果の受け取り方は「差分を読む」から「動いた証拠を見る」へ — 動かした記録を添えさせる、証拠の置き場所を PR に作る、人が作業環境に入って確かめる</a><span class="sub">エージェントに自分の変更を実際に動かさせ、その記録を成果物に付けさせる。Copilot のクラウドセッションはデスクトップアプリとブラウザを操作してスクリーンショットと動画を共有し、Cursor のクラウドエージェントは各自の VM で動作確認した動画・画面・ログを PR に添える</span></div></div>
   <div class="archive-item"><span class="week">2026-12-17</span><div class="body"><a href="ai-trends/2026-12-17.html">エージェントの実行環境は「使い捨て」から「分岐させて使う」へ — 一度整えた環境から複製する、何を写すかを先に決める、分岐の判断をエージェントに渡す</a><span class="sub">準備に時間のかかる環境は、一度だけ作って保存し、試行ごとにそこから複製する。Sprites 2 は 1 チェックポイントから最大 1 万フォーク、Upstash Box は同じ依頼を 3 つの複製に並走させ、テストに通った案を採る手順を公開した</span></div></div>
   <div class="archive-item"><span class="week">2026-12-15</span><div class="body"><a href="ai-trends/2026-12-15.html">エージェントの速さは「モデルの tok/s」から「タスクの所要時間」へ — 画面は往復させず流す、ツールの待ちは並べて重ねる、推論の外の待ち時間まで数える</a><span class="sub">往復の回数そのものを減らす設計が出てきた。Skydive はスクリーンショットを撮って送り返す往復をやめ、デスクトップ全体を動画として流し続ける。OpenAI の Responses API の WebSocket モードは、接続ごとに前回の状態をサーバー側に保持し、毎回履歴を送り直す手間を省いた</span></div></div>
   <div class="archive-item"><span class="week">2026-12-12</span><div class="body"><a href="ai-trends/2026-12-12.html">エージェントへの仕事の渡し方は「チャット」から「チケット」へ — 担当者欄に入れても責任は人に残す、止まったらチケットで人に返す、長い作業は自分で起票して割る</a><span class="sub">人からエージェントへの依頼は、チャット欄ではなくチケットの担当者欄から出せるようになった。Jira は担当者のドロップダウンで Rovo や GitHub Copilot のコーディングエージェントを選べ、Linear はエージェントを「委任先」として付けても担当者は人のまま残す</span></div></div>
@@ -230,7 +238,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-19.json">data/ai-trends/2026-12-19.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-22.json">data/ai-trends/2026-12-22.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
