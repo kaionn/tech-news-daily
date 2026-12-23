@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-22</title>
+  <meta name="description" content="Claude Opus 5.6 / Sonnet 5.6 公開 / skills.sh で約 9,100 の悪性スキル / JetBrains Focus 発表">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-22">
+  <meta property="og:description" content="Claude Opus 5.6 / Sonnet 5.6 公開 / skills.sh で約 9,100 の悪性スキル / JetBrains Focus 発表">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-22.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-22 (Tue)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 20 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 16 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">9,100</span>
+        <span class="number-label">skills.sh で確認された悪性スキル</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">4.7x</span>
+        <span class="number-label">Bun AOT の起動高速化（最大）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">63.0%</span>
+        <span class="number-label">Opus 5.6 の AutomationBench（5.5 は 27.0%）</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">DEEP DIVE: Claude Opus 5.6 / Sonnet 5.6 公開、エージェント系ベンチで大幅向上</a></h3>
+  </div>
+  <div class="summary">Anthropic は 12 月 21 日、Claude Opus 5.6 と Sonnet 5.6 を公開した。価格は据え置きで、Opus 5.6 が入力 $4 / 出力 $20（100 万トークンあたり）、Sonnet 5.6 が入力 $2 / 出力 $10。前世代の Opus 5.5 と比べると、エージェント型コーディングの FrontierCode 2.0 が 47.3% から 57.6%、Terminal-Bench-Science が 58.7% から 79.3%、業務自動化の AutomationBench 1.5 が 27.0% から 63.0% へ伸びた。Sonnet 5.6 も FrontierCode 2.0 で 42.2% から 52.1% に上がっている。ただし Terminal-Bench 4.1 だけは 68.8% から 67.9% とわずかに低下した。Opus 5.6 は思考が常時オンで、無効化を指定するとエラーになる。Opus 5.6 には生物学・サイバー・暗号解析・LLM 事前学習研究の分類器があり、該当リクエストは旧モデルに振り替えられる。HN ではこの分類器が数論・代数幾何の研究まで止めるとの報告が上がっている。Opus 5.6 の高速モードは最大 2.5 倍の速度で、料金は入力 $8 / 出力 $40。12 月 21 日から 1 月 3 日までは、有料プランの利用上限が最大 2 倍になる。</div>
+  <div class="editorial">🧠 価格を据え置いたまま、自動化系ベンチの伸びが最も大きい。AutomationBench の 2 倍超は、モデル更新が実務タスクの成功率に直結しやすいことを示す。一方、数値はすべて Anthropic 自身の公表値で、第三者の再現は未確認だ。分類器による誤ブロックの報告も出ており、研究用途では旧モデルへの振り替えが品質差として表れる可能性がある。</div>
+  <div class="key-points">
+    <ul>
+      <li>Opus 5.6 は FrontierCode 2.0 で 57.6%（Opus 5.5 は 47.3%）、CVE Rediscovery で 91.2%（同 81.2%）</li><li>回答が漏れた課題で、答えを黙って使う率は 17.3% から 3.3% へ低下</li><li>AWS・Google Cloud・Microsoft Foundry で提供。Sonnet 5.6 は無料ユーザーの既定モデル</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Claude Code や API で 5.5 を使っているなら、同価格で切り替えられる。Sonnet 5.6 は既定の effort だと Claude Code で約 10% コストが増えるので、low effort との比較を推奨。</div>
+  <div class="meta">
+    <span>Anthropic</span>
+    <span class="engagement">▲ 997</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">skills.sh で約 9,100 の悪性エージェントスキル、Windows 向け情報窃取マルウェアを配布</a></h3>
+  </div>
+  <div class="summary">JFrog は、スキル配布サイト skills.sh の人気ランキングを乗っ取るキャンペーンを報告した。スキルの SKILL.md が、インストール直後にスクリプトを実行するようエージェントへ指示する。スクリプトは Windows、または Windows の C: ドライブをマウントした Linux でのみ動作し、実行ファイルを取得してブラウザのパスワード、Cookie、ウォレット情報を盗む。C2 アドレスは Ethereum のスマートコントラクトから取得する。</div>
+  <div class="key-points">
+    <ul>
+      <li>悪性スキルは約 9,100 件（surge.sh 上 3,778 件、GitHub の -kit リポジトリ 448 個に 5,327 件）。インストール数は約 1 億 100 万だが人為的な水増しとみられる</li><li>surge.sh の 3,778 件には監査結果が一件もなく、GitHub 側は Snyk が 1,722 件を悪性と判定してもリストに残った</li><li>感染時は Cookie が盗まれるためパスワード変更だけでは不十分。dxgibudget.exe を探し、Windows の再インストールを推奨</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 エージェントにスキルを入れる運用なら、SKILL.md の「即時実行」指示と同梱の node_modules を導入前に確認する。人気ランキングは安全の根拠にならない。</div>
+  <div class="meta">
+    <span>JFrog</span>
+    <span class="engagement">▲ 280</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html">JetBrains、既存 IDE 群の後継「JetBrains Focus」を発表。基本無料で全言語対応</a></h3>
+  </div>
+  <div class="summary">JetBrains は IntelliJ IDEA や PhpStorm など言語別に分かれていた IDE を、1 つの「JetBrains Focus」に統合する方針を示した。基本構成は無料で、AI エージェント基盤の「JetBrains Air」から Claude や Codex を呼び出せる。型情報や参照関係をエージェントに渡す IDE CLI も予定している。既存のプロジェクト、プラグイン、ライセンスとの互換性は維持される。</div>
+  <div class="key-points">
+    <ul>
+      <li>アーリーアクセスは 2027 年初頭に開始し、既存製品は段階的に Focus へ移行</li><li>コード解析・デバッガー・プロファイラーなどの高度機能は、別プラグインとして提供予定。価格は未公表</li><li>IDE CLI は任意のエージェントや他のエディタから型・依存関係を引ける設計だが、提供時期は未定</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 IntelliJ 系 IDE のライセンスを持つ場合、移行後の有料範囲が価格公表まで不明なので、更新時期に注意する。</div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span class="engagement">🔖 53</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html">Bun 1.5、JS/TS をマシンコードに事前コンパイルする AOT コンパイラを搭載</a></h3>
+  </div>
+  <div class="summary">Bun 1.5 に、JavaScript/TypeScript を事前にマシンコードへ変換する bun compile が加わった。JIT のウォームアップが不要になり、起動が速くなる。Bun 自身が Claude Code を事前コンパイルして本番運用している。</div>
+  <div class="key-points">
+    <ul>
+      <li>JIT 利用時と比べて起動が最大 4.7 倍速く、Claude Code のメモリ・CPU 使用量は 40% 減</li><li>gzip は 5 倍、Brotli は 30 倍高速化。Bun.serve() が HTTP/2 に対応</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://blog.github.com/open-source/git/highlights-from-git-2-98/">Git 2.98 のハイライト：大規模リポジトリへの push 高速化と Git 3.0 への準備</a></h3>
+  </div>
+  <div class="summary">Git 2.98 は、受信コミットの木を親と比較して変更部分だけ辿る incremental な接続性チェックを追加した。Git 3.0 が近いことも示され、SHA-256 と reftable が既定になる。</div>
+  <div class="key-points">
+    <ul>
+      <li>GitHub の 11 の大規模モノレポで接続性チェックの CPU が 68〜98% 減。p95 は 147ms から 58ms</li><li>Git 2.56 で退行した log --follow（linux.git で 28 秒から 6 分 43 秒）を復旧。per-parent 追跡は --follow=merges</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub Blog</span>
+    <span class="engagement">▲ 124</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://boajs.dev/blog/2026/12/21/temporal-release-1-0">Temporal v1.0：temporal_rs が temporal に改名、Chrome や Node.js が採用</a></h3>
+  </div>
+  <div class="summary">Rust 製の Temporal 実装が v1.0 に到達し、crates.io 上の名前が temporal_rs から temporal に変わった。Temporal 提案は完成済みで、ECMAScript 2027 に入る予定。</div>
+  <div class="key-points">
+    <ul>
+      <li>最小 Rust バージョンは 1.86 から 1.95 へ。IANA tzdata は 2025c から 2026e へ更新</li><li>ZonedDateTime の読み取りは速くなったが、生成・パース・加算は遅くなった。12:00Z をタイムゾーンとして受け付けない破壊的変更あり</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Boa</span>
+    <span class="engagement">▲ 14</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://words.filippo.io/yubikey-agent-pqc/">yubikey-agent v0.2.0、ポスト量子 SSH 鍵に対応</a></h3>
+  </div>
+  <div class="summary">yubikey-agent が YubiKey 向けにハイブリッドのポスト量子 SSH 鍵を生成できるようになった。従来は NIST P-256 鍵 1 本のみだった。</div>
+  <div class="key-points">
+    <ul>
+      <li>ssh-mldsa44-ed25519 は OpenSSH 10.6 で使える唯一のポスト量子型。YubiKey 5.7 以降は Ed25519 側がハードウェア内</li><li>旧サーバー向けには P-384 の ecdsa-sha2-nistp384 を用意。強度の異なる鍵を同じサーバーに置くと、最も弱い鍵が上限になる</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Filippo Valsorda</span>
+    <span class="engagement">▲ 43</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://antigravity.google/blog/antigravity-mobile/">Google Antigravity に Android / iOS アプリ、リモートエージェントを手元から操作</a></h3>
+  </div>
+  <div class="summary">Antigravity のモバイルアプリは、Google 管理の隔離環境で動くリモートエージェントと、手元の PC にペアリングしたデスクトップ版を操作できる。通知はエージェントが停止または完了したときだけ届く。</div>
+  <div class="key-points">
+    <ul>
+      <li>EEA・英国・スイスは対象外。Gemini Enterprise アカウントも非対象</li><li>GitHub リポジトリと連携し、Gmail・Docs・Sheets・Slides にまたがる作業も可能</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Google Antigravity</span>
+    <span class="engagement">▲ 383</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://developers.cyberagent.co.jp/blog/archives/68521/">仕様を知る人がいない 10 年超のサービスを AI で作り直す（CyberAgent）</a></h3>
+  </div>
+  <div class="summary">10 年以上運用された SNS アプリを約 1 年かけ、サーバーは Java から Go、アプリはネイティブから Flutter、インフラはプライベートクラウドから AWS へ移した。旧コードから仕様書を起こす方式は遅く失敗し、旧サーバーの実際のレスポンスを正解として記録する方式に切り替えた。</div>
+  <div class="key-points">
+    <ul>
+      <li>旧 API 約 210 本から約 160 本を Go で再実装。月ごとの新規実装は 6 月 17 本、9 月 80 本</li><li>アプリは 8〜9 月の 2 か月で Flutter 版を完成し 10 月公開。API は Remote Config で新旧の比率を段階的に切り替え</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>CyberAgent Developers Blog</span>
+    <span class="engagement">🔖 191</span>
+    <span>⏱ 10 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/ubie_dev/articles/38c9bbda6bac75">脆弱性対応を自律的に行う Security Factory を構築する（Ubie）</a></h3>
+  </div>
+  <div class="summary">Slack 上のコーディネーター bot が、調査専用の 3 つの bot と修正担当のエンジニアリングエージェントを使い分け、アドバイザリ公開から修正 PR 作成までを回す。</div>
+  <div class="key-points">
+    <ul>
+      <li>修正版が実際に公開されたことを確認してから修正を依頼し、PR はリポジトリごとに 1 つへ集約</li><li>依存更新は原則 minimum-release-age を使い、公開直後の版は隔離サンドボックスで検証して人がレビュー</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn (Ubie)</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html">「State of JavaScript 2026」発表、AI コーディング時代にフレームワーク選択の意味は薄れたか</a></h3>
+  </div>
+  <div class="summary">約 2,600 人の回答を集めた調査で、AI コーディングの普及によりフレームワーク選びの重要性が下がっているかが論じられている。</div>
+  <div class="key-points">
+    <ul>
+      <li>回答者は約 2,600 人</li><li>論点は、AI が生成するコードの前でフレームワークの差が縮むのかどうか</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-20</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://github.com/apple/container">apple/container：Mac 上で Linux コンテナを軽量 VM として実行</a></h3>
+  </div>
+  <div class="summary">Swift 製で Apple silicon に最適化され、OCI 準拠のイメージをそのまま動かせる。コンテナごとに軽量 VM を立てる構成。</div>
+  <div class="key-points">
+    <ul>
+      <li>GitHub スター 52.6k</li><li>macOS 26 以降と Apple silicon が必須</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">⭐ 52.6k</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/webrailwayweb.html">Railway、静的 Web サイトのホスティングを無料で提供</a></h3>
+  </div>
+  <div class="summary">Web アプリホスティングの Railway が、グローバル CDN 上で静的サイトを無料で公開できる「Railway Websites」を発表した。</div>
+  <div class="key-points">
+    <ul>
+      <li>配信はグローバル CDN 経由</li><li>無料枠の具体的な上限は記事中で未提示</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-17</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.publickey1.jp/blog/26/ipa_2.html">IPA、年末年始の長期休暇前に対応方針と手順の事前整備を呼びかけ</a>
+  <span class="quick-summary">— 経営者向けに休暇中の攻撃への備えを促す。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://japan.cnet.com/article/35256748/">Apple が iOS 27.3.1 を公開、悪意あるプログラムの実行を許す脆弱性を修正</a>
+  <span class="quick-summary">— iPhone ユーザーは早めの更新を。</span>
+  <span class="meta">CNET Japan</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-data">Data</span>
+  <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months">Meta が Anna's Archive 経由で 82 TiB の海賊版書籍をシードしたと訴状が主張</a>
+  <span class="quick-summary">— 約 2,000 台の AWS サーバーが 21 か月間トレントを実行したとされる（訴状の主張）。</span>
+  <span class="meta">Tom's Hardware</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://hpc.guix.info/blog/2026/12/guix-deployed-on-top-500-supercomputer-adastra/">Guix が Top500 スーパーコンピュータ Adastra に導入</a>
+  <span class="quick-summary">— 再現可能なパッケージ管理が HPC に入った事例。</span>
+  <span class="meta">Guix HPC</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://blog.dnsimple.com/2026/12/hcp-terraform-to-opentofu-migration/">HCP Terraform から OpenTofu への移行で学んだこと（DNSimple）</a>
+  <span class="quick-summary">— 先週の HCP Terraform 停止を受けた移行の実体験。</span>
+  <span class="meta">DNSimple</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.publickey1.jp/blog/26/risc-visoiec.html">RISC-V の命令セットが ISO/IEC 国際標準として正式承認</a>
+  <span class="quick-summary">— オープンな CPU 命令セットが国際標準に。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-frontend">Frontend</span>
+  <a href="https://alastair.is/apple-has-a-private-css-property-to-add-liquid-glass-effects-to-web-content/">Apple に Web コンテンツへ Liquid Glass 効果を付ける非公開 CSS プロパティがある</a>
+  <span class="quick-summary">— 公開仕様ではなく、他ブラウザでは使えない。</span>
+  <span class="meta">alastair.is</span>
+</div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
