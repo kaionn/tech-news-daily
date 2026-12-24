@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="Anthropic は 12 月 8 日、Slack のチャンネルにいる Claude に仕事を頼める Claude Tag を Team／Enterprise プランで GA にした。週に 2 万以上の組織が使っているという。LangC…">
+<meta name="description" content="OpenAI は 12 月 23 日、Agents API ベータに既製のエージェントを 3 つ加えた。CI 診断、コードレビュー、セキュリティレビューで、どれも GitHub を読むだけで書き込まず、根拠付きの Markdown レポー…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="チームのチャンネルに置くエージェントは「1 対 1 のチャット」とは別物として設計する — 誰の権限で動くかを決める、記憶は場所ごとに分ける、全員の前で答える前に依頼者に確かめる | AI プロダクト動向">
-<meta property="og:description" content="Anthropic は 12 月 8 日、Slack のチャンネルにいる Claude に仕事を頼める Claude Tag を Team／Enterprise プランで GA にした。週に 2 万以上の組織が使っているという。LangC…">
+<meta property="og:title" content="CI の失敗はエージェントが一次切り分けする — 診断は読み取り専用で修正と分ける、再実行で通っても flaky と決めない、直ったかはマージ後の実行で確かめる | AI プロダクト動向">
+<meta property="og:description" content="OpenAI は 12 月 23 日、Agents API ベータに既製のエージェントを 3 つ加えた。CI 診断、コードレビュー、セキュリティレビューで、どれも GitHub を読むだけで書き込まず、根拠付きの Markdown レポー…">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-22 発行（読了 9 分）</p>
+  <p class="date">2026-12-24 発行（読了 10 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,93 +85,94 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">SHARED-CHANNEL-AGENT</span></span>
-  <h2>チームのチャンネルに置くエージェントは「1 対 1 のチャット」とは別物として設計する — 誰の権限で動くかを決める、記憶は場所ごとに分ける、全員の前で答える前に依頼者に確かめる</h2>
-  <p class="lede">Anthropic は 12 月 8 日、Slack のチャンネルにいる Claude に仕事を頼める Claude Tag を Team／Enterprise プランで GA にした。週に 2 万以上の組織が使っているという。LangChain は 12 月 9 日に LangSmith Managed Agents を出し、14 日には自社の LangSmith Chat を Slack に常駐するエージェント「Engine」に作り直した経緯を公開した。19 日には常駐エージェントの設計パターン集も出している。Microsoft も Teams の各チャンネルに専用エージェントを置く Channel Agent を公開プレビューで提供している。1 対 1 のチャットなら、依頼者も、使える権限も、見せる相手も 1 人に決まる。チャンネルではこれが全部ずれる。頼む人と答えを読む人が違い、メンバーごとに見られるファイルも違う。誰かの好みを覚えると、ほかの人の前で口にしてしまうおそれがある。今号は各社の公開資料から、権限、記憶、発言の 3 つでチャンネル用エージェントの設計を見る。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">CI-FAILURE-TRIAGE</span></span>
+  <h2>CI の失敗はエージェントが一次切り分けする — 診断は読み取り専用で修正と分ける、再実行で通っても flaky と決めない、直ったかはマージ後の実行で確かめる</h2>
+  <p class="lede">OpenAI は 12 月 23 日、Agents API ベータに既製のエージェントを 3 つ加えた。CI 診断、コードレビュー、セキュリティレビューで、どれも GitHub を読むだけで書き込まず、根拠付きの Markdown レポートを返す。CI 診断の openai-ci-v1 は、失敗した GitHub Actions の実行を受け取り、何が壊れたか、前にも同じ失敗があったかを答える。12 月 9 日には、データバックアップの Eon が、E2E テストの失敗を自社で診断・修正している仕組みを論文で公開した。441 件の失敗を扱い、修正が本当に効いたかを統計的に確かめている。GitLab は失敗パイプラインの診断手順を Skill として公開し、自動修正の Fix CI/CD Pipeline flow も提供している。GitHub の Copilot にも、失敗した Actions の実行から修正を頼むボタンがある。CI の失敗は、ログを読む、過去と比べる、原因を絞る、直す、の順に進む定型作業で、エージェントに任せやすい。一方で、間違えると本物のバグを flaky として隠したり、テストを消して緑にしたりする危険がある。今号は各社の公開資料から、診断と修正の分け方、flaky の判定基準、修正の確かめ方の 3 点を見る。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>権限は「チャンネルに置くサービスアカウント」と「依頼者本人の名義」のどちらで動くかを、操作ごとに分けて記録する。Claude Tag はチャンネル用のサービスアカウントと、メンバー本人のコネクタ（本人名義で記録）を併用する。LangSmith Engine は自分の権限を持たず、毎ターン送信者の短命トークンで動く</li>
-    <li>記憶は会話の場所で読み書きの範囲を変える。LangSmith Managed Agents は個人の記憶をチャンネルとグループ DM では既定で使えないようにしている。Claude Tag はチャンネルごとにメモを持ち、メンバーが直せる。Teams の Channel Agent は、そのチャンネルのメッセージと SharePoint だけを知識源にする</li>
-    <li>依頼者には見えて他のメンバーには見えない情報が答えに入るときは、全員に出す前に依頼者に確かめる。Teams の Channel Agent は、受け手全員の閲覧権限を確かめられない場合、共有するかを依頼者に尋ねる。話しかけるかどうかも既定は黙る側に倒し、判定モデルや「黙る」ツールで制御する</li>
+    <li>診断するエージェントには読み取り権限だけを渡し、修正とは別の工程にする。OpenAI の openai-ci-v1 は Contents と Actions の読み取りだけで動き、ジョブの再実行もコードの変更もできない。GitLab の診断 Skill も、診断中は再実行・設定変更・ソース編集をしないと明記している</li>
+    <li>「再実行したら通った」だけでは flaky と判定しない。OpenAI は、スキップされたテストやキャッシュヒットは成功に数えず、1 回の再実行成功だけでは flaky と決めないとしている。Eon は同じコミットで成功と失敗の両方を確認し、非決定性の出どころを特定できたときだけ flaky に分類する。確信度が 0.60 未満なら「不明」と答えさせる</li>
+    <li>修正は PR やブランチへの push として人に渡し、直ったかはマージ後の実行回数で確かめる。Eon は修正前の失敗率から必要な連続成功回数を計算し、判定済みの修正の 89.5% が確認された。Copilot の修正 push では Actions が既定で自動実行されず、ワークフローファイルの変更には特に注意するよう GitHub は案内している</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: 誰の権限で動くかを、操作ごとに決めて記録に残す</div>
+  <div class="section-title">📐 パターン 1: 診断は読み取り専用にして、修正とは別の工程にする</div>
   <div class="theme-section">
-    <p>チャンネル用のエージェントが外部システムに触る権限の持ち方は 2 通りある。1 つは、チャンネルに割り当てたエージェント専用のアカウントで動く形だ。もう 1 つは、メッセージを送ったメンバー本人の権限を借りる形だ。Claude Tag は両方を使い分ける。チャンネルでは「各ツールの監査ログに表示される専用のサービスアカウント」で動き、メンバーが自分のコネクタを使わせた操作は「そのメンバーの名前で記録される」。初期状態では外部システムへの権限を何も持たず、どのチャンネルにどのコネクタを共有するかは管理者が決める。LangSmith Engine は後者だけを採った。Engine 自身は権限を持たず、各ターンを Slack の送信者として実行する。Slack ユーザーを認証主体に対応づけた許可を保存しておき、ターンごとに短命の OAuth トークンと交換する。長期有効な Slack のボットトークンはエージェントの外に置いている。</p><p>こう分けるのは、チャンネルでは「頼んだ人」と「答えを読む人」が違うからだ。強い権限を持つ共有ボットを 1 つ置くと、その権限で見えるものが、本来は見られないメンバーにも届いてしまう。逆に全部を依頼者の権限で動かすと、予定した作業が依頼者の異動や権限変更で途中から失敗する。Engine は予約した定期ジョブも依頼者の権限で実行し、権限が失われたらジョブ自体を削除する。Claude Tag はチャンネルでの実行に「権限チェッカー」を挟み、実行直前の操作を警告または停止できるようにしている。どちらの形を選んでも、監査ログを見れば各操作が誰の名義で行われたか分かるようにしておくことが前提になる。</p>
+    <p>各社に共通するのは、まず「何が壊れたか」の報告だけを返す診断工程を置くことだ。OpenAI の <code>openai-ci-v1</code> は、リポジトリと完了した実行の ID を受け取る。失敗またはタイムアウトしたジョブごとにログを取り、失敗したステップと最初の関連エラーを探す。同じ条件で走った過去の実行と比べ、後続のエラーから本当の原因を切り分けて、次に確かめることを提案する。たとえば、テストが接続拒否で落ちる前に Postgres が終了していたら、まずデータベースの起動ログを見るよう勧める。GitHub トークンに渡すのは Contents と Actions の読み取り権限だけで、ジョブの再実行もコードの変更もできない。報告の直前には実行の attempt 番号とコミット SHA を確かめ直し、どちらかが変わっていたら診断をやり直す。GitLab の「Diagnose a failed pipeline」Skill も同じ形だ。診断中は「ジョブの再実行、パイプラインの開始、CI 設定の変更、ソースの編集をしない」と書き、修正は人が診断を読んで明示的に頼んだときだけ行う。</p><p>診断と修正を分けるのは、CI を緑にする最短の手段が、たいてい間違った手段だからだ。再実行を繰り返す、タイムアウトを延ばす、テストをスキップする。修正の権限を持ったエージェントは、どれも選べてしまう。診断を読み取り専用にしておけば、エージェントが出せるのは報告だけになり、直し方は報告を読んだ人か、別の修正工程が決める。権限を絞る効果は安全面にとどまらない。診断の結論が「実行を変えたら通った」という事実に引きずられなくなり、報告そのものの質も上がる。GitLab が RCA（単一ジョブの原因分析）と Fix CI/CD Pipeline flow（自動修正）を別の機能として並べているのも、同じ切り分けと見てよい。</p>
     <div class="example">
-      <div class="product">Anthropic Claude Tag（Slack、12 月 8 日 GA）</div>
-      <div class="approach">チャンネルではサービスアカウントで動き、メンバー本人のコネクタを使った操作は本人名義で記録する</div>
-      <div class="detail">初期状態では外部システムへの権限を持たず、管理者がチャンネルごとにコネクタを共有する。Anthropic がホストするセッションはサンドボックスで動き、管理者が登録した認証情報はその中に置かれない。権限チェッカーで実行直前の操作を止められる。ゲストチャンネルと Slack Connect は、管理者が有効にするまで使えない</div>
-      <a href="https://claude.com/resources/articles/claude-tag-generally-available-in-slack">📄 一次ソース</a>
+      <div class="product">OpenAI Agents API ベータ：openai-ci-v1（12 月 23 日追加）</div>
+      <div class="approach">完了した GitHub Actions の実行を読み取り権限だけで調べ、失敗ステップ・最初の関連ログ・推定原因・次の確認事項をジョブごとに報告する</div>
+      <div class="detail">GitHub へのアクセスは読み取り専用の MCP サーバー経由で、トークンはプロンプトに入れず vault に保管する。既定ではサンドボックスなしで動く。報告前に run attempt とコミット SHA を再確認し、変わっていれば診断し直す。モデル、指示、ツールはセッション単位で上書きでき、最大 2 体のサブエージェントで並列に調べる設定もある</div>
+      <a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/ci-diagnosis">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">LangSmith Engine（LangSmith Chat の作り直し）</div>
-      <div class="approach">エージェント自身は権限を持たず、毎ターン送信者の許可を短命の OAuth トークンに交換して動く</div>
-      <div class="detail">Agent Auth が Slack ユーザーを（プロバイダ、ワークスペース、ユーザー ID）の主体に対応づけ、選んだ LangSmith ワークスペースへの許可を保存する。トークンは保存せず必要なときに取得し直す（1 ターンで最大 20 回の中断と再開に対応）。予約ジョブは依頼者の権限で走り、権限を失うと自分を削除する</div>
-      <a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent">📄 一次ソース</a>
+      <div class="product">GitLab Well Architected Cookbook「Diagnose a failed pipeline」Skill</div>
+      <div class="approach">パイプライン URL だけを受け取り、全ジョブの全 attempt とログを集めて、最初の意味のあるエラーでまとめる。診断中は何も変更しない</div>
+      <div class="detail">GitLab Duo、Claude、Codex のどれでも動く。アクセス手段がなければ、ユーザーにトークンやログを出させず、必要な権限を説明して止まる。差分は最後に見て、観測されたエラーを説明できる場合に限り変更ファイルと結びつける。レポートは観測結果と解釈を分けて書き、「まだ分からないこと」の欄を設けている</div>
+      <a href="https://about.gitlab.com/resources/well-architected/cookbook/skills/diagnose-failed-pipeline/">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> チャンネル用エージェントを作るなら、操作ごとに「エージェントの口座」と「依頼者の名義」のどちらで実行するかを表にしてから実装する。迷ったら依頼者名義を既定にし、共有口座で動く操作は監査ログで区別できるようにしておく。</div>
+    <div class="takeaway"><strong>示唆:</strong> CI 失敗の自動化を始めるなら、まず読み取り専用の診断だけを出し、報告の当たり外れを数週間見る。修正の権限は、診断の質が確認できてから別の工程として足す。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: 記憶は会話の場所ごとに、読める範囲と書ける範囲を変える</div>
+  <div class="section-title">📐 パターン 2: 「再実行で通った」を flaky の証拠にしない</div>
   <div class="theme-section">
-    <p>2 つ目の論点は記憶の置き場所だ。LangSmith Managed Agents は記憶を 3 層に分ける。デプロイ全体で共有する <code>/memories/agent/</code>、アシスタント単位の <code>/memories/assistant/</code>、実行を始めた本人だけの <code>/memories/user/</code> だ。どの層を使えるかは実行の入口で変わる。Slack の 1 対 1 の DM では 3 層すべてを使えるが、チャンネルとグループ DM、API からの直接実行では個人の層を既定で使えない。ドキュメントは、agent 層は呼び出した全員が読めると注意している。Claude Tag はチャンネルごとにメモを持ち、メンバーが内容を直せる。Teams の Channel Agent は知識源をそのチャンネルのメッセージと SharePoint 上のファイルに限っており、リンクで共有されたファイルやチャンネル外のファイルは使わない。エージェントをチャンネルから外すと、集めた知識もすべて捨てる。</p><p>各社がここまで細かく分けるのは、チャンネルでの記憶の漏れ方が DM とは違うからだ。DM で聞いた個人の事情をチャンネルの回答に混ぜれば、本人が意図しない相手に伝わる。逆にチャンネルの議論を個人の記憶に書き込むと、チャンネルを抜けた人の手元に内容が残り続ける。記憶を「誰のものか」ではなく「どの場所で読み書きできるか」で決めておけば、モデルが空気を読んで判断しなくても、漏れてはいけない組み合わせは仕組みの側で防げる。LangChain の設計パターン集が、個人の記憶への書き込みを既定で DM に限っているのも同じ考え方だ。</p>
+    <p>2 つ目の論点は flaky（不安定なテスト）の判定基準だ。OpenAI の CI 診断は 2 つのルールを明記している。スキップされたテストやキャッシュヒットは成功に数えない。1 回の再実行が成功しただけでは flaky とは言えない。Eon の診断エージェントは、失敗を「プロダクトの退行」「テストのバグ」「flaky」「データ」「インフラ」「外部サービス」の 6 つに分類し、0〜1 の確信度と根拠を付ける。flaky に分類するのは、同じコミットで成功と失敗の両方を見つけ、さらに非決定性の出どころを名指しできたときに限る。確信度が 0.60 未満なら「不明」と答え、0.70 以上の診断だけを修正担当のコーディングエージェントに渡す。GitLab の Skill も、比較可能な条件で挙動の不一致を観測したときだけ flaky と診断するよう求めている。再実行が成功しても元の失敗は消えないとし、ジョブ一覧はフィルタせずに取得して、成功した再実行を取りこぼさないようにする。</p><p>判定を厳しくするのは、「flaky」が最も都合のよい逃げ道だからだ。flaky と判定されたテストは隔離されるか無視され、そのテストが見ていたはずの本物のバグも一緒に見えなくなる。モデルは、ログに決定的な証拠がないと「たまたま落ちた」という説明に流れやすい。そこで各社は、flaky を名乗るための条件を観測できる事実で定め、条件を満たさなければ「不明」や「判断保留」を正当な答えにしている。比較相手の選び方も明文化されつつある。同じ SHA で成功した実行、同じ ref で直近に成功した実行、MR なら向き先ブランチで成功した実行、という順で探し、見つからなければそう書く。何と比べたかが分からない「前は通っていた」は根拠にしない、という考え方だ。</p>
     <div class="example">
-      <div class="product">LangSmith Managed Agents（メモリ層）</div>
-      <div class="approach">agent／assistant／user の 3 層を分け、チャンネルとグループ DM では user 層を既定で拒否する</div>
-      <div class="detail">既定表は、Slack の 1 対 1 DM と認証済みの Studio では 3 層すべてを許可し、Slack のチャンネルとグループ DM、API の直接実行では user 層を拒否する。FilesystemPermission で、user 層への書き込み時だけ一時停止するといった指定もできる</div>
-      <a href="https://docs.langchain.com/langsmith/python/managed-agents-memory">📄 一次ソース</a>
+      <div class="product">Eon（クラウドバックアップ）の CI 診断・修正システム（arXiv 2612.14604、12 月 9 日公開）</div>
+      <div class="approach">6 種の原因クラスと確信度で診断し、flaky は同一コミットでの成功と失敗、および非決定性の出どころがそろったときだけ認める</div>
+      <div class="detail">1 回あたり約 860 本の E2E テストを走らせるリリース試験パイプラインで運用している。修正担当のコーディングエージェントは、診断をコードと実行記録で確かめ直してから PR を開く。441 件のうち 41 件（9.3%）で診断に反対した。テストのスキップや、通るまでの再実行は禁じている</div>
+      <a href="https://arxiv.org/abs/2612.14604">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">Microsoft Teams Channel Agent（公開プレビュー）</div>
-      <div class="approach">知識源をそのチャンネルのメッセージ・SharePoint・会議に限り、チャンネルから外すと知識を全部捨てる</div>
-      <div class="detail">グループチャットに追加されてもそのメッセージは知識に取り込まない。会議の要約は参加者が 24 時間以内に承認または却下でき、何もしなければ知識に加わる。後から削除もできる。プライベートチャンネルには現時点で対応していない</div>
-      <a href="https://learn.microsoft.com/en-us/microsoftteams/set-up-channel-agent-teams">📄 一次ソース</a>
+      <div class="product">GitLab「Diagnose a failed pipeline」Skill（比較対象の選び方）</div>
+      <div class="approach">成功した比較対象を、同じ SHA、同じ ref の直近、MR の向き先ブランチの順に探し、どれもなければそう報告する</div>
+      <div class="detail">成功した実行（挙動の基準）と差分（何が変わったか）を別物として扱い、差分だけではどちらかが通っていた証拠にならないとしている。原因は退行、flaky、ランナー、外部依存、設定、判断保留に分類し、複数の説明が成り立つ場合は判断保留のままにする</div>
+      <a href="https://about.gitlab.com/resources/well-architected/cookbook/skills/diagnose-failed-pipeline/">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 記憶の設計は「何を覚えるか」の前に「どの入口からどの層を読めるか」の表を作る。個人の層はチャンネルから既定で見えないようにし、共有の層は全員に読まれる前提で書かせる。</div>
+    <div class="takeaway"><strong>示唆:</strong> CI 診断のプロンプトや Skill には「flaky と呼んでよい条件」を観測できる事実で書き、満たさない場合は「不明」と答えることを許す。比較した実行の ID を報告に必ず書かせる。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: 全員の前で答える前に、依頼者に確かめる</div>
+  <div class="section-title">📐 パターン 3: 修正は人のレビューに渡し、直ったかはマージ後の実行で確かめる</div>
   <div class="theme-section">
-    <p>3 つ目は、何をいつチャンネルに書き込むかだ。Teams の Channel Agent は、回答にファイルを使うとき依頼者の閲覧権限を確かめ、依頼者が開けないファイル、機密ラベルで抽出が禁じられたファイル、DLP で AI 利用が禁じられたファイルは使わない。依頼者には見えても会話の他の参加者に見えるか確かめられない場合は、全員に出す前に共有してよいかを依頼者に尋ねる。チャンネル外のグループチャットや会議で聞かれたときは、必ず依頼者の確認を取ってから共有する。発言するかどうかについても、各社は既定で黙る側に倒している。Engine は、参加しているスレッドで宛先のない返信が来ると、小さな判定モデルで自分宛てかどうかを決める。投稿は <code>slack_reply</code> ツール経由に限り、何もしないための兄弟ツールも用意している。Claude Tag はチャンネルの最近の発言、記憶、チームの指示から割り込むかどうかを決め、チャンネル設定で「@メンションされたときだけ」に絞れる。</p><p>依頼者の確認を挟むのは、権限の判定を依頼者 1 人に対して行う仕組みと、答えがチャンネルの全員に届く場所とが食い違うからだ。依頼者の権限で取れた内容を、そのまま全員が読む場所に書くと、権限確認を迂回したのと同じ結果になる。発言の抑制にも同じ事情がある。DM なら多少しつこくても相手 1 人が困るだけだが、チャンネルでは全員の通知になる。LangChain のパターン集は、頼まれていない提案を 24 時間に 1 回までに制限し、断られた話題は持ち出さない。さらに提案の記録に失敗したら送らない、という予算の形で書いている。チャンネル用エージェントでは、答えの正しさと同じくらい、誰に向けて、どの場所に出すかの判定が品質を左右すると見てよい。</p>
+    <p>修正まで任せる製品も、最後の判断は人に残している。GitHub の「Fix with Copilot」は、ワークフロー実行のログ画面から起動する。Copilot がクラウドの開発環境で失敗を調べ、修正をブランチに push して、終わったら依頼者をレビューに指名する。GitHub のドキュメントは、Copilot の push では Actions のワークフローが既定で自動実行されず、人が「Approve and run workflows」を押す必要があると書いている。ワークフローは強い権限とシークレットを持ちうるので、<code>.github/workflows/</code> の変更には特に注意するよう促している。GitLab の Fix CI/CD Pipeline flow は、MR のパイプラインなら元のブランチにインラインの修正提案を付ける。MR の差分の外まで直す必要があれば新しい MR を作り、直せない失敗ならコメントで次の手順を示すだけにする。</p><p>レビューで差分を読んでも、CI の修正が本当に効いたかは分からない。もともと時々しか落ちないテストは、1 回通っても証拠として弱いからだ。Eon は信頼性工学の「無故障の成功回数」による試験を流用した。修正前の失敗率 p から、<code>(1−p)^n ≤ 5%</code> を満たす最小の n（最低 3）を求め、マージ後に n 回連続で通れば「確認済み」、再発すれば「再失敗」とする。結果は、判定のついた 172 件のうち 154 件（89.5%）が確認済みだった。マージ後に 100 回以上走ったテストでは、元のエラーの再発は 3.0% にとどまった。費用は、診断 1 回 3.30 ドル、マージされた PR 1 本あたりの修正 20.96 ドルと報告されている。CI の自動修正は、マージで終わりではなく、その後の実行で効果を確かめるところまで設計する必要がある。</p>
     <div class="example">
-      <div class="product">Microsoft Teams Channel Agent（回答の共有）</div>
-      <div class="approach">依頼者の閲覧権限でファイルを選び、受け手全員が見られるか確かめられないときは共有前に依頼者に尋ねる</div>
-      <div class="detail">依頼者がアクセスできないファイル、機密ラベルで抽出が禁じられたファイル、DLP で AI 利用が禁じられたファイルは回答に使わない。一方、回答の上に機密ラベルは表示されるが、出力自体にはラベルの制御が引き継がれないと明記されている。確認を挟んでも、共有後の扱いは人に委ねられる</div>
-      <a href="https://learn.microsoft.com/en-us/microsoftteams/set-up-channel-agent-teams">📄 一次ソース</a>
+      <div class="product">GitHub Copilot「Fix with Copilot」（失敗した Actions から起動）</div>
+      <div class="approach">ログ画面のボタンからクラウドエージェントが調査し、修正をブランチに push して依頼者をレビューに指名する</div>
+      <div class="detail">5 月に Business／Enterprise で提供が始まり、6 月に Pro／Pro+／Max へ広がった。組織の管理者がクラウドエージェントを有効にする必要がある。Copilot の push では Actions が既定で自動実行されず、人が承認する。自動実行の設定もあるが、GitHub はワークフローファイルの変更に注意するよう案内している</div>
+      <a href="https://blog.github.com/changelog/2026-05-18-one-click-fixes-for-failing-actions-with-copilot-cloud-agent/">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">LangSmith Engine（Slack での発言制御）</div>
-      <div class="approach">宛先のない返信は小さな判定モデルで自分宛てか判断し、投稿は専用ツール経由、黙るためのツールも用意する</div>
-      <div class="detail">Slack のメッセージごとにバックグラウンド実行を起こし、実行中の新着はキューに積む。同じスレッドでもメンバーごとに会話を分け、会話 ID はワークスペース・チャンネル・スレッド・ユーザーから作る。読み書きできるのはその会話の持ち主だけだ。返答は短い結果とリンクに絞るよう、ツールの説明に書き込んでいる</div>
-      <a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent">📄 一次ソース</a>
+      <div class="product">Eon の修正確認ルール（arXiv 2612.14604）</div>
+      <div class="approach">修正前の失敗率から必要な連続成功回数を求め、マージ後にその回数通るまで「確認待ち」として扱う</div>
+      <div class="detail">p = 0.10 なら 29 回、p = 2/13 なら 18 回の成功が必要になる。2026 年 10 月 11 日までの集計で、確認済みは 154 件、再失敗は 18 件、実行回数待ちは 48 件。非成功率の中央値は 5.8% から 1.6% に下がった。著者は、1 社・1 製品の結果であることと、閾値の感度分析をしていないことを限界として挙げている</div>
+      <a href="https://arxiv.org/abs/2612.14604">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> チャンネルへの投稿の直前に「答えに使った情報を受け手全員が見られるか」を判定する関門を置き、判定できなければ依頼者に確認を返す。発言するかどうかは既定を「黙る」にして、話す条件のほうを書く。</div>
+    <div class="takeaway"><strong>示唆:</strong> CI 修正エージェントの成果は「マージされた PR の数」ではなく「マージ後に再発しなかった数」で数える。修正前の失敗率から、何回通れば直ったと見なすかを先に決めておく。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    チャンネルに置くエージェントの難しさは、モデルの賢さではなく、DM では 1 人に決まっていた「頼む人・権限の持ち主・読む人」がばらけることにある。各社の資料を並べると、権限は名義で分け、記憶は場所で分け、発言は受け手で判定する、という同じ方向に寄っている。社内に共有ボットを置く前に、まずこの 3 つを表にして決めるところから始めたい。
+    CI の失敗対応をエージェントに任せるうえで難しいのは、ログを読むことではない。「緑にする」と「直す」を取り違えないことだ。各社の資料を並べると、診断から書き込み権限を外す、flaky と呼ぶ条件を事実で縛る、直ったかを後の実行回数で確かめる、という 3 つの歯止めに収束している。どれもモデルの賢さに頼らず、工程と権限と数え方で誤りを防ぐ設計になっている。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">LangChain「Patterns for building persistent agents」</a><span class="quick-summary">Slack に常駐するエージェント向けに、監視モード、目標、スキル、ハートビート、夜間の記憶整理、非同期サブエージェントの 6 パターンを設定例付きで示した。監視モードのチャンネルでは付け加えることがなければ [quiet] を返し、個人の記憶は 1 対 1 の DM に限るなど、今号の「場所で分ける」設計を具体的な設定に落とした資料だ。</span></div>
-  <div class="quick-link"><a href="https://claude.com/changelog/claude-tag-in-slack-is-generally-available">Claude Tag in Slack が GA（Claude 変更履歴）</a><span class="quick-summary">Team／Enterprise プランで Claude Tag が GA になり、Claude はスレッドにチェックリストを出して更新しながら作業する。同じ変更履歴には、Claude Tag の各エージェントに共有 API キーではなく専用の短命な認証情報を与えるベータも載っており、今号の権限の論点に直結する。</span></div>
-  <div class="quick-link"><a href="https://www.langchain.com/blog/langsmith-managed-agents">LangSmith Managed Agents の提供開始</a><span class="quick-summary">スケジュールやイベントで起動し、Slack や Gmail で動く常駐エージェントを LangSmith 上でデプロイできるようにした。生成コードは隔離サンドボックスで動き、外向きの通信には認証情報プロキシが資格情報を付けるので、チャンネル用エージェントの権限をエージェントの外で管理する土台になる。</span></div>
+  <div class="quick-link"><a href="https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family">OpenAI「Maintaining software with the GPT-6 family」</a><span class="quick-summary">OpenAI の Core Experimentation チームが、モデルに直近の CI 実行を調べさせ、flaky テストの単純な修正と CI 時間の短縮を進めた事例を紹介している。CI 時間の中央値は約 10 分から 4.5 分に縮み、変更は根拠を添えた小さなドラフト PR として人がレビューした。今号の「修正は人に渡し、効果は実行記録で測る」を自社に当てはめた記録だ。</span></div>
+  <div class="quick-link"><a href="https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review">OpenAI Agents API の既製コードレビューエージェント openai-code-review-v1</a><span class="quick-summary">CI 診断と同時に追加されたレビュー用エージェントで、head とマージベースに同じ入力を通して壊れうる箇所を探し、影響順に並べて報告する。読み取り専用で動き、レビュー中に PR が更新されたら止まる。今号の診断エージェントと同じく、報告の直前に対象が変わっていないかを確かめ直す設計になっている。</span></div>
+  <div class="quick-link"><a href="https://docs.gitlab.com/ci/pipelines/fix_pipeline/">GitLab ドキュメント「Fix CI/CD Pipeline Flow」</a><span class="quick-summary">失敗パイプラインを自動修正する GitLab Duo のフローで、MR の差分内ならインライン提案、差分外なら新しい MR、直せなければコメントで次の手順を示す。ジョブログは末尾 150 KiB しか読まないという制限も明記している。今号の「修正は人のレビューに渡す」を、出力の形で使い分けた実装例だ。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-22</span><div class="body"><a href="ai-trends/2026-12-22.html">チームのチャンネルに置くエージェントは「1 対 1 のチャット」とは別物として設計する — 誰の権限で動くかを決める、記憶は場所ごとに分ける、全員の前で答える前に依頼者に確かめる</a><span class="sub">権限は「チャンネルに置くサービスアカウント」と「依頼者本人の名義」のどちらで動くかを、操作ごとに分けて記録する。Claude Tag はチャンネル用のサービスアカウントと、メンバー本人のコネクタ（本人名義で記録）を併用する。LangSmith Engine は自分の権限を持たず、毎ターン送信者の短命トークンで動く</span></div></div>
   <div class="archive-item"><span class="week">2026-12-19</span><div class="body"><a href="ai-trends/2026-12-19.html">エージェントの成果の受け取り方は「差分を読む」から「動いた証拠を見る」へ — 動かした記録を添えさせる、証拠の置き場所を PR に作る、人が作業環境に入って確かめる</a><span class="sub">エージェントに自分の変更を実際に動かさせ、その記録を成果物に付けさせる。Copilot のクラウドセッションはデスクトップアプリとブラウザを操作してスクリーンショットと動画を共有し、Cursor のクラウドエージェントは各自の VM で動作確認した動画・画面・ログを PR に添える</span></div></div>
   <div class="archive-item"><span class="week">2026-12-17</span><div class="body"><a href="ai-trends/2026-12-17.html">エージェントの実行環境は「使い捨て」から「分岐させて使う」へ — 一度整えた環境から複製する、何を写すかを先に決める、分岐の判断をエージェントに渡す</a><span class="sub">準備に時間のかかる環境は、一度だけ作って保存し、試行ごとにそこから複製する。Sprites 2 は 1 チェックポイントから最大 1 万フォーク、Upstash Box は同じ依頼を 3 つの複製に並走させ、テストに通った案を採る手順を公開した</span></div></div>
   <div class="archive-item"><span class="week">2026-12-15</span><div class="body"><a href="ai-trends/2026-12-15.html">エージェントの速さは「モデルの tok/s」から「タスクの所要時間」へ — 画面は往復させず流す、ツールの待ちは並べて重ねる、推論の外の待ち時間まで数える</a><span class="sub">往復の回数そのものを減らす設計が出てきた。Skydive はスクリーンショットを撮って送り返す往復をやめ、デスクトップ全体を動画として流し続ける。OpenAI の Responses API の WebSocket モードは、接続ごとに前回の状態をサーバー側に保持し、毎回履歴を送り直す手間を省いた</span></div></div>
@@ -238,7 +239,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-22.json">data/ai-trends/2026-12-22.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-24.json">data/ai-trends/2026-12-24.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
