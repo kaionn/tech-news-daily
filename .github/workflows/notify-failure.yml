@@ -1,0 +1,102 @@
+name: Notify failure (reusable)
+
+# 朝の配信 workflow（daily-digest / weekly-ai-trends / weekly-plugin-trends）が失敗したときだけ、
+# 外部の通知受け口へ webhook POST する共通 workflow。呼び出し側が failure のときだけ起動する（if は caller 側）。
+# - checkout しない・権限なし（permissions: {}）。通知処理はこのファイル内に閉じている
+# - URL・認証値は secret から env 経由でのみ読む。コマンドライン・ログ・curl の出力には出さない
+# - どちらかの secret が未設定ならスキップ（warning を出して成功扱い）
+
+on:
+  workflow_call:
+    inputs:
+      needs-json:
+        description: 'toJSON(needs) of the caller job. Jobs whose result is failure are reported as failedJobs.'
+        required: true
+        type: string
+    secrets:
+      GROKBOT_FAILURE_WEBHOOK_URL:
+        required: false
+      GROKBOT_FAILURE_WEBHOOK_SECRET:
+        required: false
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      WEBHOOK_URL: ${{ secrets.GROKBOT_FAILURE_WEBHOOK_URL }}
+      WEBHOOK_SECRET: ${{ secrets.GROKBOT_FAILURE_WEBHOOK_SECRET }}
+      NEEDS_JSON: ${{ inputs.needs-json }}
+      REPO: ${{ github.repository }}
+      WORKFLOW: ${{ github.workflow }}
+      RUN_ID: ${{ github.run_id }}
+      SHA: ${{ github.sha }}
+    steps:
+      - name: Post failure webhook
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -z "${WEBHOOK_URL}" ] || [ -z "${WEBHOOK_SECRET}" ]; then
+            echo "::warning::GROKBOT_FAILURE_WEBHOOK_URL または GROKBOT_FAILURE_WEBHOOK_SECRET が未設定のため、失敗通知をスキップします"
+            exit 0
+          fi
+
+          failed_jobs="$(jq -r '[to_entries[] | select(.value.result == "failure") | .key] | join(",")' <<<"${NEEDS_JSON}")"
+          if [ -z "${failed_jobs}" ]; then
+            echo "failure のジョブが無いため、通知しません"
+            exit 0
+          fi
+
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "${tmp}"' EXIT
+
+          jq -n \
+            --arg repo "${REPO}" \
+            --arg workflow "${WORKFLOW}" \
+            --arg runId "${RUN_ID}" \
+            --arg runUrl "https://github.com/${REPO}/actions/runs/${RUN_ID}" \
+            --arg sha "${SHA}" \
+            --arg failedJobs "${failed_jobs}" \
+            --arg jstTime "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')" \
+            '{
+              source: "morning-sites-ci",
+              event: "workflow.failure",
+              repo: $repo,
+              workflow: $workflow,
+              runId: $runId,
+              runUrl: $runUrl,
+              sha: $sha,
+              failedJobs: $failedJobs,
+              jstTime: $jstTime
+            }' >"${tmp}/body.json"
+          jq -e . "${tmp}/body.json" >/dev/null
+
+          # URL と認証値はコマンドライン（ps・ログ）に載せず、curl の設定を stdin で渡す。
+          # 改行は除き、設定ファイル用に \ と " をエスケープする。
+          esc() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/[\\"]/\\&/g'; }
+
+          # curl の出力（接続先ホスト名やレスポンス本文を含みうる）は表示せず、終了コードと HTTP ステータスだけ出す。
+          set +e
+          http_code="$(
+            printf 'url = "%s"\nheader = "Authorization: Bearer %s"\n' \
+              "$(esc "${WEBHOOK_URL}")" "$(esc "${WEBHOOK_SECRET}")" |
+              curl --config - \
+                --request POST \
+                --header 'Content-Type: application/json' \
+                --data-binary "@${tmp}/body.json" \
+                --fail-with-body --silent --show-error --max-time 15 \
+                --output "${tmp}/response.txt" \
+                --write-out '%{http_code}' 2>"${tmp}/curl-stderr.txt"
+          )"
+          curl_exit=$?
+          set -e
+
+          if [ "${curl_exit}" -ne 0 ]; then
+            echo "::error::失敗通知の webhook POST に失敗しました (curl exit ${curl_exit}, HTTP ${http_code:-000})"
+            exit 1
+          fi
+          echo "失敗通知を送信しました (HTTP ${http_code}, failedJobs=${failed_jobs})"

@@ -72,3 +72,14 @@ jobs:
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  notify-failure:
+    needs: [collect-and-deploy, deploy]
+    if: ${{ always() && (needs.collect-and-deploy.result == 'failure' || needs.deploy.result == 'failure') }}
+    permissions: {}
+    uses: ./.github/workflows/notify-failure.yml
+    with:
+      needs-json: ${{ toJSON(needs) }}
+    secrets:
+      GROKBOT_FAILURE_WEBHOOK_URL: ${{ secrets.GROKBOT_FAILURE_WEBHOOK_URL }}
+      GROKBOT_FAILURE_WEBHOOK_SECRET: ${{ secrets.GROKBOT_FAILURE_WEBHOOK_SECRET }}
