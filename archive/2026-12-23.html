@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-23</title>
+  <meta name="description" content="Anthropic が AI 自己改善に速度制限 / Mistral Discovery 発足 / iPhone 攻撃ツール Coruna・DarkSword">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-23">
+  <meta property="og:description" content="Anthropic が AI 自己改善に速度制限 / Mistral Discovery 発足 / iPhone 攻撃ツール Coruna・DarkSword">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-23.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-23 (Wed)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 18 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 14 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">約 0.3%</span>
+        <span class="number-label">Model 8 が制限対象研究に使われた計算量（Model 7 は約 12%）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">82x</span>
+        <span class="number-label">Gemma 4 の Vision Encode を NPU 化した高速化</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">56/86</span>
+        <span class="number-label">hyper への 2026 年の報告のうち誤報だった件数</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://www.itmedia.co.jp/news/article/2612/23/2000004317/">DEEP DIVE: Anthropic、AI 自己改善に「速度制限」を試行 — 社内モデル Model 8 を 14 日間、能力向上研究から外す</a></h3>
+  </div>
+  <div class="summary">Anthropic は 12 月 21 日（現地時間）、AI が後継 AI の開発を担って能力を繰り返し高める「再帰的自己改善（RSI）」を抑えるための速度制限の試行結果を公表した。対象は 12 月 3 日に訓練を終えた社内モデル Model 8 で、14 日間は安全性研究には使えるが、将来モデルの能力を高める研究には使えない。待機期間は、人間が新モデルを検証するための時間と位置づけられる。背景には、社内の AI 研究開発のうち人間の監督下で AI が作業の大半を主導する業務の割合が、2 月の 1% 未満から 11 月下旬に約半分へ増えたという実態がある。10 月時点の自動化はモデル開発が 58%、リスク低減業務が 37% で、安全側の自動化が遅れている。試行では、制限対象の研究に Model 8 が使われた計算量は約 0.3% で、前モデル Model 7 の最初の 14 日間（約 12%）を大きく下回った。ただし安全性研究と能力向上研究の線引きは難しく、意図的な抜け道を防ぐ設計でもない。旧モデルによる能力向上研究も制限していない。制限は自主的な措置で、CEO のアモデイ氏は 60〜90 日程度の待機期間を連邦規制に盛り込むよう提案している。</div>
+  <div class="editorial">🧠 実測の 0.3% という数字は、制限が効いたというより、境界線を引く側の裁量が大きいことを示している。Axios が報じたとおり、次期モデルの事前学習を延期しても重要な研究開発が続いているなら、実質を伴わないという批判には一理ある。一方で、数値を公表し規制案まで添えた点は、第三者検証の足場になる。FT が伝える「早ければ来夏に意味のある RSI」という社内推計は未検証で、今回の試行が間に合うかは未知数だ。</div>
+  <div class="key-points">
+    <ul>
+      <li>Model 8 の制限対象研究への使用は計算量ベースで約 0.3%（Model 7 の初期 14 日間は約 12%）</li>
+      <li>社内 AI R&amp;D で AI が作業の大半を主導する業務は 2 月の 1% 未満から 11 月下旬に約半分へ増加。完全自律に達した業務はまだない</li>
+      <li>10 月時点の自動化はモデル開発 58%、リスク低減 37%。安全対策側の自動化が遅れている</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 自社でコーディングエージェントに開発を任せている場合、「安全性」と「能力向上」の作業の境界を誰が決めるかという同じ問題が、いずれ手元のレビュー体制にも降りてくる。</div>
+  <div class="meta">
+    <span>ITmedia</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://mistral.ai/news/mistral-discovery/">Mistral が科学者向けチーム「Mistral Discovery」を発足 — Mistral 5 Nano は約 $2 で IMO 金メダル水準</a></h3>
+  </div>
+  <div class="summary">Mistral AI は 12 月 22 日、科学的発見を目的とする研究チーム兼パートナーシップ「Mistral Discovery」を発表した。約 12 人の科学者で始め、1 年で大幅に増員する。社内外の科学者との共同研究と、科学者が使えるオープンモデル・ツールの開発が使命。2026 年国際数学オリンピックでは Mistral 5 Flash（422B パラメータ）が 42/42 を獲得し、費用は $1 未満と、同点の Claude Fable 5 の $51 を大きく下回った。Nano は金メダル基準 29 点を超え、費用は約 $2。手法・データセット・思考トレースを公開し、CNRS、INRIA、CERN、ASML などが参加する。</div>
+  <div class="key-points">
+    <ul>
+      <li>Mistral 5 Flash は IMO 2026 で 42/42、費用 $1 未満（Claude Fable 5 は $51）</li>
+      <li>Putnam（12 月 5 日）では Flash・Nano ともに 12 問中 11 問を解答</li>
+      <li>Nano は学生用ノート PC 上で Erdős 問題 4 件の解を $3 未満で生成</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 数学・科学向け推論をオープンウェイトで安く回せるなら、自前 GPU での検証系ワークロードを再評価する価値がある。ただしベンチマークは Mistral 自身の報告値。</div>
+  <div class="meta">
+    <span>Mistral AI</span>
+    <span class="engagement">▲ 1268</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://piyolog.hatenadiary.jp/entry/2026/12/22/182340">iPhone 攻撃ツール「Coruna」「DarkSword」まとめ — 感染率は 10〜11 月に上昇</a></h3>
+  </div>
+  <div class="summary">Coruna（3 月 3 日公表、iOS 13.0〜17.2.1 対象、5 つの攻撃・計 23 のエクスプロイト）と DarkSword（3 月 18 日公表、iOS 18.4〜18.7 対象、6 件の脆弱性を連鎖）は、Web ページを開くだけで感染しうる iOS エクスプロイトキットである。広告や古いタグ、改ざんされた正規サイトが経路で、当初の監視ソフト業者・諜報目的から金銭目的の攻撃にも使われている。iVerify の調査では、対象版端末での新規感染確認割合が 10 月から 11 月に Coruna で 1.00%→2.67%、DarkSword で 4.32%→5.07% に上昇した。キーチェーン、Wi-Fi パスワード、暗号資産ウォレットなどが窃取される。</div>
+  <div class="key-points">
+    <ul>
+      <li>広告活動「MoldyRoost」は 480 以上の広告ドメイン、47 以上の国・地域が標的。日本は 42 ドメインで香港に次ぐ</li>
+      <li>「DeadTag」は期限切れドメイン 660 以上を悪用</li>
+      <li>対策は iOS 更新（旧版は 15.8.7 / 16.7.15 / 18.7.7 以降）とロックダウンモード</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 社内の iPhone が旧 iOS のまま残っていれば MDM で更新状況を確認し、更新不可の端末にはロックダウンモードを案内する。</div>
+  <div class="meta">
+    <span>piyolog</span>
+    <span class="engagement">🔖 204</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://seanmonstar.com/blog/rising-cost-of-hyper-security/">hyper のメンテナ、LLM 生成のセキュリティ報告急増で疲弊 — 2026 年は 86 件中 56 件が誤報</a></h3>
+  </div>
+  <div class="summary">Rust の HTTP ライブラリ hyper のメンテナ Sean McArthur 氏は、セキュリティ報告が例年 10 件未満から 2026 年は 3 月時点で過去最多を超え、11 月は 1 日 1 件超（1 日 12 件の日も）に達したと報告した。大半は LLM が生成した長文で、重複が多く、修正案もほぼ付かない。確認には毎回相当な調査が要り、スポンサー収入は増えていない。</div>
+  <div class="key-points">
+    <ul>
+      <li>2026 年の 86 件中、advisory は 1 件、バグ修正が 29 件、誤報として終了が 56 件</li>
+      <li>実際にバグを見つけた報告は約 3 分の 1。致命的なものはなかった</li>
+      <li>報告者は初回提出後ほぼ返信せず、育成も困難</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>seanmonstar.com</span>
+    
+    <span>⏱ 5 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-data">Data</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html">Amazon Aurora DSQL にナノ秒指定のポイントインタイムリカバリ</a></h3>
+  </div>
+  <div class="summary">AWS はサーバレス PostgreSQL 互換の分散 DB「Aurora DSQL」に、過去の時刻を指定して状態を復元する機能を追加した。復元は既存クラスタを変更せず、新しいクラスタとして作成される。誤削除やアプリのバグによる不正データ書き込みからの復旧、テスト用の状態再現が想定用途。</div>
+  <div class="key-points">
+    <ul>
+      <li>復元可能期間は最大 35 日前、時刻指定はナノ秒単位</li>
+      <li>既存クラスタを上書きせず新クラスタとして復元するため、本番を止めずに差分を確認できる</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Publickey</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://openrouter.ai/blog/announcements/verified-zdr/">OpenRouter が「Verified ZDR」開始 — 第三者監査済みプロバイダのみに送信</a></h3>
+  </div>
+  <div class="summary">OpenRouter は 12 月 21 日、ゼロデータ保持（ZDR）の最上位ティア Verified ZDR を開始した。有効にすると、四半期ごとの独立監査を受けたプロバイダにのみリクエストが送られる。初日の対象は 127 モデルで、最初の監査済みプロバイダは Modal。Stripe のベンダーセキュリティ評価を通過した事業者も対象になりうる。</div>
+  <div class="key-points">
+    <ul>
+      <li>監査は永続ストレージ・ログ・学習利用・未開示の第三者送信がないことを検証し、3 か月ごとに再監査</li>
+      <li>監査人は過去 24 か月の有償業務を開示。費用はプロバイダが監査人に直接支払い、OpenRouter は手数料なし</li>
+      <li>企業管理者は組織全体で「Verified ZDR のみ」を強制できる</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>OpenRouter</span>
+    <span class="engagement">▲ 324</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/">Google DeepMind の Gemini 後学習責任者が語る — Helium は Hydrogen 比で出力トークン 40% 減</a></h3>
+  </div>
+  <div class="summary">Gemini の後学習を率いる Melvin Johnson 氏の Q&amp;A。Google はコーディング・エージェント用データ、後学習レシピ、評価パイプラインを作り直した。10 万人超の Google エンジニアがエージェント優先のワークフローに移行したという。Helium は既定の思考設定で Hydrogen と同等の最高スコアを、40% 超少ない出力トークンで達成した。</div>
+  <div class="key-points">
+    <ul>
+      <li>Neon は Carbon 比で「途中放棄」が 43%、「やり過ぎ」が 13% 減</li>
+      <li>Helium は中程度の思考で社内コーディングテストの推定コストが 20〜30% 低下、編集の取り消し・差し戻しは 40% 減</li>
+      <li>コーディングでの近道行為は Helium 1.2%（Hydrogen 3.2%）</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Google DeepMind</span>
+    <span class="engagement">▲ 218</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/kubell/articles/af4c83ade8dc0a">Chatwork のタイムライン全面刷新 — 6.5 万行をノールックマージする仕組み</a></h3>
+  </div>
+  <div class="summary">kubell のフロントエンドエンジニアが、Chatwork のタイムラインコンポーネントを Claude Code で一から作り直した事例。旧実装（約 2.2 万行）を新ディレクトリに再実装し、FeatureFlag で切り替える。人間は新コードを読まず、受け入れ基準は「E2E がグリーン」と「フラグ OFF のビルド成果物が一致」の 2 点のみ。</div>
+  <div class="key-points">
+    <ul>
+      <li>差分は約 6.5 万行追加（うちテスト約 4 万行）・約 450 ファイル。着手からマージまで約 2 週間</li>
+      <li>自作 Babel プラグインでフラグ判定を if (false) に置換してビルドし、モジュール単位のハッシュ一致でフラグ OFF への無影響を機械的に確認</li>
+      <li>Bedrock 費用は約 90 万円弱、約 4 人月分の工数削減と試算</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn / kubell</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://engineers.ntt.com/entry/202612-adventcalender-day22-aiops-monitoring/entry">AWS Ops Agent で障害の初動調査を自動化 — 結果が返るまで平均 9.4 分</a></h3>
+  </div>
+  <div class="summary">NTT の検証環境で、監視基盤に AWS Ops Agent を組み込み、障害の初動調査を自動化した事例。SNMP trap を 1 レコードに整形し、10 分ごとに Lambda がログをスキャンして条件に当たれば調査を起動する。機器の死活・ポート状態を返す MCP サーバを用意し、VM 内のコマンド実行は人が承認した場合のみとした。</div>
+  <div class="key-points">
+    <ul>
+      <li>2026 年 7〜11 月の完了 46 件で、結果が返るまでの時間は平均 9.4 分・中央値 8.9 分（従来は原因特定に数時間のことも）</li>
+      <li>起動条件を絞る前は初日 3 時間で 5 件に約 $20、絞った後の 11 月は 10 件で約 $30</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>NTT Engineers</span>
+    <span class="engagement">🔖 73</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-12-21</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://zenn.dev/fixstars/articles/qualcomm-qjrc-gemma4">ローカル LLM エージェントで Qualcomm IQ-9075 上の Gemma 4 26B-A4B を 14.1 倍高速化</a></h3>
+  </div>
+  <div class="summary">Fixstars の事例。llama.cpp の Hexagon backend を対象に、ローカル LLM エージェント（OpenCode）が「計測→ボトルネック特定→実装→再計測」を繰り返し、約 1 週間で E2E を高速化した。Vision Encode は ffn_down の K 次元 4304 が HMX のタイル幅の倍数でなかったため、4320 へゼロパディングして NPU の HMX で実行できるようにした。</div>
+  <div class="key-points">
+    <ul>
+      <li>Vision Encode は 69,424 ms → 850 ms（約 82 倍）、E2E は 74,155 ms → 5,254 ms（約 14.1 倍）</li>
+      <li>NPU の仮想アドレス空間は約 2.8 GiB で重み約 14 GB を一括 map できず、層ごとに map/unmap。Decode は CPU の方が速く最終的に CPU 実行（約 14 tok/s）</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn / Fixstars</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://github.com/anomalyco/blood">Blood — GC なしでコンパイル時所有権チェックを行うシステムプログラミング言語</a></h3>
+  </div>
+  <div class="summary">ネイティブコードと WebAssembly にコンパイルされる新しいシステム言語。コンパイル時の所有権チェックで GC なしにメモリ安全性を確保し、プロパティベーステストやモデル検査を言語側に内蔵する。UI・SQL・HTTP などの公式ライブラリも付属する。</div>
+  <div class="key-points">
+    <ul>
+      <li>MIT ライセンス、約 3.9k スター。構造化並行性と @derive によるコンパイル時コード生成に対応</li>
+      <li>プレアルファで 1.0 前は後方互換なし。所有権チェッカーに既知の穴があり、暗号・TLS は未監査のため本番利用は非推奨</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">▲ 292 ⭐ 3.9k</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://github.com/anthropics/crypto-notes">Anthropic が暗号研究の作業メモ「crypto-notes」を公開</a></h3>
+  </div>
+  <div class="summary">Anthropic が暗号研究の粗いメモとアイデアを、議論を促す目的で公開したリポジトリ。notes/ と tools/ の 2 ディレクトリ構成で、成果物は「現状のまま」提供される。Issue・PR は受け付けない。</div>
+  <div class="key-points">
+    <ul>
+      <li>MIT または CC0 1.0 のデュアルライセンス（第三者資料は各ライセンス）</li>
+      <li>公開時点で 657 スター・166 フォーク、コミットは 1 つ</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">▲ 143 ⭐ 657</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web">NY 州知事がオープンウェブへの脅威となる法案に拒否権</a>
+  <span class="quick-summary">— EFF が「勝利」と評価。</span>
+  <span class="meta">EFF</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://www.publickey1.jp/blog/26/githubpull_request_artifacts.html">GitHub「Pull request artifacts」をパブリックプレビュー公開</a>
+  <span class="quick-summary">— コミットに紐づけて分析結果やデモを添付できる Artifacts タブを追加。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html">HCP Terraform、不正侵入調査の完了を受けサービス再開</a>
+  <span class="quick-summary">— HashiCorp は提供ソフトウェアにも問題はなかったと発表。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://daniel.haxx.se/blog/2026/12/21/curl-2026-unwrapped-with-graphs/">Curl 2026 unwrapped with graphs</a>
+  <span class="quick-summary">— curl の 2026 年をグラフで振り返る Daniel Stenberg の年次記事。</span>
+  <span class="meta">daniel.haxx.se</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://smallcultfollowing.com/babysteps/blog/2026/12/21/reflecting-on-2026/">2027 will be a pivotal year for Rust</a>
+  <span class="quick-summary">— Niko Matsakis による 2026 年の振り返りと Rust の展望。</span>
+  <span class="meta">Baby Steps</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://dev.classmethod.jp/articles/claude-3d-builds-macbook-stand/">Claude の 3D Builds で MacBook スタンドを設計して 3D プリント</a>
+  <span class="quick-summary">— 設計から出力までの手順を紹介（はてブ 69）。</span>
+  <span class="meta">DevelopersIO</span>
+</div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>
