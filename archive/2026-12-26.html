@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-26</title>
+  <meta name="description" content="NixOS に偽 nix-update のバックドア / Freenet 1.0 公開 / Tencent Hy4.1 flash（220B MoE・1M コンテキスト）">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-26">
+  <meta property="og:description" content="NixOS に偽 nix-update のバックドア / Freenet 1.0 公開 / Tencent Hy4.1 flash（220B MoE・1M コンテキスト）">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-26.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-26 (Sat)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 20 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 15 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">220B / 12B</span>
+        <span class="number-label">Hy4.1 flash の総/アクティブパラメータ</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">79</span>
+        <span class="number-label">モンスト Aurora 移行の DB セット数</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">180+</span>
+        <span class="number-label">Freenet Atlas 掲載アプリ</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+      <div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793">DEEP DIVE: NixOS ノート PC に「nix-update」を装ったバックドア、C2 は pytorch-models-cdn.com</a></h3>
+  </div>
+  <div class="summary">NixOS Discourse に、自分のノート PC で見つけたバックドアの調査記録が投稿された。見つかったのは <code>~/.local/share/nix/nix-update</code> に置かれた 12 MB の Go 製バイナリと、home-manager 管理外のユーザー systemd の <code>nix-update.service</code> / <code>.timer</code> だ。投稿者が DeepSeek を使って行ったリバースエンジニアリングでは、リバーストンネルツール ligolo-ng を改造したもので、garble による難読化、TLS/QUIC フィンガープリントの偽装、ポスト量子暗号、ファイル転送、リモートコマンド実行、ポート転送を備えるという。通信先は pytorch-models-cdn.com（139.180.189.72、Vultr シンガポール）で、投稿者によればこの IP は 2025 年から脅威インテルに載っている。インストールは 10 月 22 日の約 95 秒間で、bash 履歴・SSH ログ・cron・プロキシログには痕跡がなく、auditd も無効だった。さらに <code>fwupd.service</code> 自体が fwupd を装った悪性のユーザーサービスだったことも判明し、侵入は 10 月 22 日より前に遡る可能性がある。ClamAV は無検知、VirusTotal でも検出名はベンダーごとにばらつき、署名ベース検知の限界を示している。侵入経路は未特定で、サードパーティ製 AI プロキシ、FastGithub のパッケージング作業、flake の入力（NUR 含む）が疑われているが、いずれも確認されていない。</div>
+  <div class="editorial">🧠 昨日取り上げた anacron の件に続き、「正規ツール名を借りたユーザー権限の常駐」が 2 日連続で出た。ユーザー領域の systemd unit は root 権限なしで作れるため、パッケージ管理の外側にある unit の棚卸しが最も安い防御になる。ただし AI による解析結果は投稿者自身が未検証と断っており、ligolo-ng 改造という断定は現時点では仮説だ。侵入経路が分からない以上、他環境への波及も判断できない。</div>
+  <div class="key-points">
+    <ul>
+      <li>12 MB の Go バイナリを約 95 秒で配置し、ユーザー systemd の timer で常駐。ClamAV は無検知で、VirusTotal の検出名はベンダーごとに別（Wacatac、Packed.Obfuscated など）</li>
+      <li>strace では C2 へ 443 番で接続し、証明書検証を省略した TLS ハンドシェイク後、約 300 秒間隔で再試行。10 月 26 日には 1 時間超のセッションと、投稿者が開始していない自機への SSH 接続を確認</li>
+      <li>auditd 無効のため入口の証拠が残らず、AI エージェントやプロキシの履歴監査が推奨されている</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Linux デスクトップで AI エージェントや外部プロキシを使う人は、<code>~/.config/systemd/user/</code> と <code>~/.local/share</code> の未管理ファイルを今日確認し、auditd を有効にしておくこと。</div>
+  <div class="meta">
+    <span>Hacker News / NixOS Discourse</span>
+    <span class="engagement">▲ 505</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://freenet.org/about/news/freenet-1-0/">Freenet 1.0 公開、サーバーレスで動く「Web の分散型代替」が後方互換を約束</a></h3>
+  </div>
+  <div class="summary">創設者 Ian Clarke が Freenet 1.0 を発表した。各ユーザーのノードが帯域・ストレージ・計算資源を出し合ってアプリをホストするため、アプリの作者を含め単一の主体が利用者を支配できない。利用者が増えるほどデータを保持・配信するピアが増える構造で、ブラウザ経由のホスト型ゲートウェイか、自前ノードのどちらでも使える。ネットワークは 1 年間稼働しており、発見用ディレクトリ Atlas には 180 以上のアプリが登録されている。1.0 の意味はコントラクトとデリゲートのインターフェースの後方互換の約束にあり、公開済みコントラクトは今後の変更でも動き続ける。一方で同ページ自身が「多くの点で実験的」「未発見のバグがある」と認めている。</div>
+  <div class="key-points">
+    <ul>
+      <li>グループチャット River、掲示板 Fora、暗号化ファイル転送 FreeHole など Atlas に 180 以上のアプリ</li>
+      <li>2001 年創設の 501(c)(3) 非営利団体。1.0 でコントラクト/デリゲート API の後方互換を約束</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 サーバーレスな P2P アプリを作るなら、1.0 の互換性保証で初めて本番ユーザー向けの投資判断ができる。ただし実験段階の注記は残っている。</div>
+  <div class="meta">
+    <span>freenet.org</span>
+    <span class="engagement">▲ 656</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://github.com/Tencent-Hunyuan/Hy4.1-flash">Tencent が Hy4.1 flash を公開、220B MoE・1M コンテキストで GGUF 版も同時提供</a></h3>
+  </div>
+  <div class="summary">Tencent Hy チームの Hy4.1 flash は、総パラメータ 220B のうち 1 トークンあたり 12B だけを動かす Mixture-of-Experts モデルだ。512 のルーテッドエキスパートから 16 を選び、スパースアテンションとスライディングウィンドウを 1:3 で交互に置くハイブリッド構成で、コンテキスト長は 1,048,576 トークン。SigLIP2 由来のビジョンエンコーダにより画像入力にも対応する。OSWorld 2.1 のコンピュータ操作タスク成功率は 74.9% で、前世代の Hy4 flash から 6.8 ポイント上がった。GGUF 版と INT4 量子化版も出ており、ローカル実行の道が開かれている。ライセンスは MIT 等ではなく独自の Tencent Hy License。</div>
+  <div class="key-points">
+    <ul>
+      <li>総 220B（うち Engram 64B）／アクティブ 12B、42 層、512 エキスパート中 16 を活性化</li>
+      <li>MMLU 88.7（フラッグシップ Hy4 Base は 91.6）、OSWorld 2.1 で 74.9%（+6.8pt）</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 ローカル LLM を試す場合、アクティブ 12B でも重みは 220B 分のメモリを要する点と、独自ライセンスの商用条件を先に確認すること。</div>
+  <div class="meta">
+    <span>GitHub (Tencent-Hunyuan)</span>
+    <span class="engagement">▲ 97</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0">Ladybird 2026.52.0 alpha、拡張機能のサイドバー・ネイティブメッセージングに対応</a></h3>
+  </div>
+  <div class="summary">独立系ブラウザエンジン Ladybird の最新 alpha が出た。拡張機能がタブ切替後も開いたままのサイドバーを持て、ネイティブメッセージングでローカルアプリと連携できる。Teams の通話参加や SVG マーカー、CSS の <code>ident()</code> など互換性も広がった。</div>
+  <div class="key-points">
+    <ul>
+      <li>JavaScript のメモリ回収を小刻みにアイドル時へ分散し、Speedometer 3 が約 3% 向上</li>
+      <li>セッション Cookie を再起動時に削除、CSP を prefetch にも適用</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub (Ladybird)</span>
+    <span class="engagement">▲ 124</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-22</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://thelibre.news/a-proposal-for-a-new-kde-styling-system/">KDE Plasma の新デザイン案「Tokamak」、47 ウィンドウと 29 画面の仕様を公開</a></h3>
+  </div>
+  <div class="summary">Niccolò Venerandi 個人の提案で、KDE の決定ではない。不透明な Pastel、90% 不透明でぼかす Frost など 4 種の素材と、バウンスしない臨界減衰スプリングの動きを定義する。実装は CSS 風の Qt レンダラー Union と KWin のぼかし処理で行う。</div>
+  <div class="key-points">
+    <ul>
+      <li>Dolphin・Konsole・Kate を更新し、試用用の Tokamak ISO（KDE Linux イメージ）も配布</li>
+      <li>KDE への提出は未定で、すべてのアプリがモックどおりではない</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>The Libre News</span>
+    <span class="engagement">▲ 91</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://automaton-media.com/articles/newsjp/20261225-487147/">『スーパーマリオブラザーズ』、AI 支援のエミュレータで「1 分以内にエンディング」の任意コード実行バグ</a></h3>
+  </div>
+  <div class="summary">Mikola Lysenko が Claude と開発した NES エミュレータ ratnes は CPU を 1 サイクルずつ進められ、TAS の入力探索に使える。これで 12 月 24 日に任意コード実行バグを使い、2-1 から 8-1 へ飛んでクリアする動画を公開した。</div>
+  <div class="key-points">
+    <ul>
+      <li>従来の Any% 世界記録は 4:54.299。新手法の TAS は 1 分未満</li>
+      <li>3 体以上の敵を同時に倒すと画面が乱れるのが共通条件で、厳密な原因は未解明</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>AUTOMATON</span>
+    <span class="engagement">🔖 73</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://forest.watch.impress.co.jp/docs/news/2167905.html">Windows Server 2022/2025 で、元日 0 時ちょうどのタスクが実行されないおそれ</a></h3>
+  </div>
+  <div class="summary">タスクスケジューラで「スケジュールに従って開始」かつ開始時刻が 00:00:00 のトリガーが、1 月 1 日に動かない場合がある。実行されなくてもイベントログに記録が残らないため、ログ監視では気づけない。原因と修正時期は記事では示されていない。</div>
+  <div class="key-points">
+    <ul>
+      <li>回避策はトリガーの開始時刻を 0:01:00 に 1 分遅らせること</li>
+      <li>対象は Windows Server 2022 と 2025。クライアント版は記事に記載なし</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>窓の杜</span>
+    <span class="engagement">🔖 10</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/mixi/articles/3f3206091ff47f">モンスト DB の Aurora 移行奮闘記：79 セットを 4 回のメンテで移行</a></h3>
+  </div>
+  <div class="summary">オンプレの MariaDB 数百台から Aurora へ、AWS DMS で全量ロード・CDC・検証を行って移行した事例。分離レベルの違いや auto-increment の扱いなど、本番で初めて出る問題が時系列で整理されている。</div>
+  <div class="key-points">
+    <ul>
+      <li>Aurora の既定は REPEATABLE READ でオンプレは READ COMMITTED。この差でデッドロックが頻発し、揃えて解消</li>
+      <li><code>id = 0</code> の行が Aurora で採番し直され 8 セットが失敗。<code>NO_AUTO_VALUE_ON_ZERO</code> を DMS の接続属性に設定して対処</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn (mixi)</span>
+    <span class="engagement">🔖 37</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://product.st.inc/entry/2026/12/25/232243">プロと読み解く Ruby 4.1 NEWS：ZJIT が本番投入可能、Ractor ごとの GC</a></h3>
+  </div>
+  <div class="summary">STORES の技術ブログが Ruby 4.1 の NEWS を読み解く。ZJIT は「本番投入可能」とされ、メソッド・ブロックのインライン化を追加した。既定の GC は Ractor ごとに動き、1 つの Ractor の回収で他が止まらなくなる。</div>
+  <div class="key-points">
+    <ul>
+      <li>GC のサイズプールが 5 から 12 に増え、割り当ては freelist からバンプポインタに変更</li>
+      <li>OpenSSL に ML-KEM と HPKE、RubyGems に ML-DSA 署名が入り、<code>def foo(a, b,)</code> の末尾カンマも可能に</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>STORES Product Blog</span>
+    <span class="engagement">🔖 11</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/mattn/articles/162d0bfd272384">Go 1.28 で答えが変わる、小さな変更の詰め合わせ</a></h3>
+  </div>
+  <div class="summary">mattn 氏が 12 月 8 日時点の Go 1.28 master を 1.27.0 と比較。同じコードで結果が変わる箇所を挙げる。未リリース版なので変更の可能性はある。</div>
+  <div class="key-points">
+    <ul>
+      <li><code>time.Parse</code> が <code>-03</code> や <code>+0545</code> の数値ゾーンのオフセットを適用するようになり、以前の 0 扱いから結果が変わる</li>
+      <li><code>regexp</code> のイテレータ版で最初の一致だけ取ると約 112 バイト。<code>FindAllString</code> は約 184MB</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn (mattn)</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-24</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://forest.watch.impress.co.jp/docs/news/2168153.html">無料日本語 IME「Exner 日本語入力」公開、約 300M の ModernBERT-Ja で変換候補を順位付け</a></h3>
+  </div>
+  <div class="summary">文脈を使って仮名漢字変換の候補を並べ替える IME。モデルは SB Intuitions の ModernBERT-Ja（約 300M パラメータ）を約 260 億トークンで追加学習したもので、Mozc 辞書の候補を採点するだけで文章は生成しない。通常の CPU で動く。</div>
+  <div class="key-points">
+    <ul>
+      <li>Windows 10/11、macOS 13 以降（Apple Silicon）、Linux（IBus）に対応。ライセンスは MIT</li>
+      <li>変換は端末内で完結し、アカウント不要。モデルは Hugging Face 公開、GitHub の本体コードは準備中</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>窓の杜</span>
+    <span class="engagement">🔖 112</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-23</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://gamemakers.jp/article/2026_12_25_155332/">OpenCode 開発元 Anomaly が新言語「Blood」を公開、ライフタイム注釈なしの所有権モデル</a></h3>
+  </div>
+  <div class="summary">pre-alpha のシステムプログラミング言語。Rust と同様に所有権で GC を使わず、コンパイラが参照の出どころを追跡するため明示的なライフタイム注釈は不要とされる。ネイティブコードと WebAssembly にコンパイルする。</div>
+  <div class="key-points">
+    <ul>
+      <li>コンパイラと標準ライブラリを Blood 自身で記述（約 360 万行、MIT）。1 行変更の型検査は約 0.2 秒</li>
+      <li>macOS（Apple Silicon）と Linux 向け配布、Windows（x86-64）は実験的</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GAME MAKERS</span>
+    <span class="engagement">🔖 16</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-23</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-product">Product</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://docs.inference.coop/">Inference Cooperative：会員がガバナンスに参加する協同組合型の AI 推論サービス</a></h3>
+  </div>
+  <div class="summary">Metagov を財政スポンサーとする、会員が会費を払い共同で運営する推論基盤。会費は所得に応じたスライディングスケールで、会員はチャットと API を使える。データの扱いはゲートウェイ・チャットサーバー・各プロバイダーごとに文書化されている。</div>
+  <div class="key-points">
+    <ul>
+      <li>作業部会は Community、Design、Infrastructure &amp; Engineering、Compute の 4 つ</li>
+      <li>会費額や会員数などの具体数値は紹介ページには記載なし</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Inference Cooperative</span>
+    <span class="engagement">▲ 275</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://github.com/daedlock/hyperbox">hyperbox：Linux・macOS・Windows 対応の高速メールクライアント</a></h3>
+  </div>
+  <div class="summary">HN で 96 ポイントを得た、オープンソースのメールクライアント。リポジトリは「Hyper fast email client」を掲げ、3 つの主要 OS に対応する。詳細な設計や実測値は本日確認できた範囲では示されていない。</div>
+  <div class="key-points">
+    <ul>
+      <li>対応 OS は Linux・macOS・Windows の 3 つ</li>
+      <li>速度の主張は公式の説明に基づき、独立した計測は未確認</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">▲ 96</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-25</span>
+  </div>
+</div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-data">Data</span>
+  <a href="https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html">Aurora DSQL にナノ秒単位のポイントインタイムリカバリ</a>
+  <span class="quick-summary">— PostgreSQL 互換の分散 DB で、ナノ秒単位で時刻を指定して復元できる。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.publickey1.jp/blog/26/webrailwayweb.html">Railway、静的 Web サイトのホスティングを無料提供へ</a>
+  <span class="quick-summary">— 新サービス「Railway Websites」として発表された。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.publickey1.jp/blog/26/ipa_2.html">IPA、年末年始に備え対応方針・手順の事前整備を呼びかけ</a>
+  <span class="quick-summary">— 経営者向けに休暇中のインシデント対応体制の準備を求めた。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://zenn.dev/my_vision/articles/2026-ci-improvement">CI/CD をコツコツ改善したら、半分の時間になった</a>
+  <span class="quick-summary">— 地道な改善の積み重ねで CI/CD の所要時間を半減した事例。</span>
+  <span class="meta">Zenn</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-ai">AI</span>
+  <a href="https://zenn.dev/gixo/articles/ai-digital-design-system">デジタル庁デザインシステムを Claude に渡したら、色を名前で話せるようになった</a>
+  <span class="quick-summary">— デザインシステムを AI に与え、色をトークン名で会話できるようにした試み。</span>
+  <span class="meta">Zenn</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://www.publickey1.jp/blog/26/2026publickey_10.html">2026 年に Publickey でよく読まれた記事、年間トップ 10</a>
+  <span class="quick-summary">— 年間のページビュー上位 10 本を紹介する編集後記。</span>
+  <span class="meta">Publickey</span>
+</div>
+    </div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>

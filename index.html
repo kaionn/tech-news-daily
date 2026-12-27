@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2026-12-26</title>
-  <meta name="description" content="NixOS に偽 nix-update のバックドア / Freenet 1.0 公開 / Tencent Hy4.1 flash（220B MoE・1M コンテキスト）">
+  <title>Tech News Daily — 2026-12-27</title>
+  <meta name="description" content="ノート PC 向けオープンモデルは約 11 か月遅れ / Proxmox spiceterm に CVSS 9.9 / Bazel を Rust へ移植">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2026-12-26">
-  <meta property="og:description" content="NixOS に偽 nix-update のバックドア / Freenet 1.0 公開 / Tencent Hy4.1 flash（220B MoE・1M コンテキスト）">
+  <meta property="og:title" content="Tech News Daily — 2026-12-27">
+  <meta property="og:description" content="ノート PC 向けオープンモデルは約 11 か月遅れ / Proxmox spiceterm に CVSS 9.9 / Bazel を Rust へ移植">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2026-12-26 (Sat)</div>
+      <div class="date">2026-12-27 (Sun)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -33,8 +33,8 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 20 articles</span>
-      <span>🏷 8 categories</span>
+      <span>📰 18 articles</span>
+      <span>🏷 7 categories</span>
       <span>📡 15 sources</span>
     </div>
 
@@ -47,359 +47,324 @@
     </nav>
 
     <div class="numbers-bar">
-      <div class="number-item">
-        <span class="number-value">220B / 12B</span>
-        <span class="number-label">Hy4.1 flash の総/アクティブパラメータ</span>
-      </div>
-      <div class="number-item">
-        <span class="number-value">79</span>
-        <span class="number-label">モンスト Aurora 移行の DB セット数</span>
-      </div>
-      <div class="number-item">
-        <span class="number-value">180+</span>
-        <span class="number-label">Freenet Atlas 掲載アプリ</span>
-      </div>
+      <div class="number-item"><span class="number-value">11.2 か月</span><span class="number-label">小型オープンモデルのフロンティアへの平均遅れ</span></div>
+      <div class="number-item"><span class="number-value">405×</span><span class="number-label">FTLC の GCC 16 比ビルド速度（ベンダー主張）</span></div>
+      <div class="number-item"><span class="number-value">9.9</span><span class="number-label">Proxmox spiceterm の CVSS 3.1</span></div>
     </div>
 
     <div class="section" id="top-stories">
-      <div class="section-title">🔥 Top Stories</div>
+<div class="section-title">🔥 Top Stories</div>
 <div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">DEEP DIVE: ノート PC で動くオープンモデルは、フロンティアに約 11 か月遅れで追いつく</a></h3>
+  </div>
+  <div class="summary">Epoch AI は、48GB の MacBook Pro で動かせる 40B パラメータ未満のオープンウェイトモデルが、Epoch Capabilities Index（ECI）でフロンティアモデルの水準に到達するまでの遅れを平均 11.2 か月（90% 信頼区間 9.8〜12.2 か月）と推定した。2026-12-21 時点の ECI 再フィットに基づく数字である。小型モデルの最高記録は 12 月 18 日公開の Meta Muse Glimmer 1.5（30B、ECI 156.3）で、Gemma 4 31B（145.9）や Qwen3.6 27B（146.7）を上回る。ベンチマークごとに遅れは大きく違い、Terminal-Bench 4.1 は約 6.4 か月、FrontierCode 2.0 は約 5.0 か月と短い一方、オフラインの事実記憶を測る SimpleQA Verified は約 28.5 か月に伸びる。パラメータ数が SimpleQA スコア分散の約 73% を説明するため、知識量はモデルサイズに縛られ、推論・コーディングは蒸留や学習法の改善で追いつきやすい構図である。実機検証では 3 モデルが 256K トークン以上のコンテキストで約 1 時間のコーディング課題を完了し、生成速度は Qwen4 35B-A3B が 157.4 tokens/s、Muse Glimmer 1.5 が 38.3 tokens/s だった。4-bit QAT でも ECI は 145.9 から 145.4 へのわずかな低下に収まった。</div>
+  <div class="editorial">🧠 「約 11 か月」は平均値で、遅れ自体は 2024 年 1 月の 6.3 か月から 2026 年 12 月の 16.2 か月へ広がっている。フロンティアが年 17.2 ポイント、小型オープンが年 13.5 ポイントで伸びるため、差は構造的に開く方向だ。ただし、コーディング系ベンチの遅れは 5〜7 か月で、開発者の実務に効く領域ではローカル運用が現実的になりつつある。量子化の劣化検証は 3 例のみで、結論にはまだ弱い。</div>
+  <div class="key-points">
+    <ul>
+      <li>平均遅れ 11.2 か月。2024-01 の 6.3 か月から 2026-12 には 16.2 か月へ拡大</li>
+      <li>フロンティア ECI は年 +17.2、小型オープンは年 +13.5。Claude Fable 5（ECI 163.6）への到達は 2027 年中頃（5〜11 月）と予測</li>
+      <li>48GB M5 Pro MacBook Pro で Qwen4 35B-A3B は 157.4 tokens/s、256K 超のコンテキストに対応</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 コーディング用途なら約半年遅れのモデルをローカルで動かせるため、機密コードを外に出せない現場では検討の価値があるが、事実知識を問う用途は 2 年以上遅れる点に注意。</div>
+  <div class="meta">
+    <span>Epoch AI</span>
+    <span class="engagement">▲ 719</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-26</span>
+  </div>
+</div>
+<div class="card featured">
   <div class="card-header">
     <span class="tag tag-security">Security</span>
     <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793">DEEP DIVE: NixOS ノート PC に「nix-update」を装ったバックドア、C2 は pytorch-models-cdn.com</a></h3>
+    <h3><a href="https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root">Proxmox VE の spiceterm に CVE-2026-157312、コンテナのコンソール権限からホスト root 実行（CVSS 9.9）</a></h3>
   </div>
-  <div class="summary">NixOS Discourse に、自分のノート PC で見つけたバックドアの調査記録が投稿された。見つかったのは <code>~/.local/share/nix/nix-update</code> に置かれた 12 MB の Go 製バイナリと、home-manager 管理外のユーザー systemd の <code>nix-update.service</code> / <code>.timer</code> だ。投稿者が DeepSeek を使って行ったリバースエンジニアリングでは、リバーストンネルツール ligolo-ng を改造したもので、garble による難読化、TLS/QUIC フィンガープリントの偽装、ポスト量子暗号、ファイル転送、リモートコマンド実行、ポート転送を備えるという。通信先は pytorch-models-cdn.com（139.180.189.72、Vultr シンガポール）で、投稿者によればこの IP は 2025 年から脅威インテルに載っている。インストールは 10 月 22 日の約 95 秒間で、bash 履歴・SSH ログ・cron・プロキシログには痕跡がなく、auditd も無効だった。さらに <code>fwupd.service</code> 自体が fwupd を装った悪性のユーザーサービスだったことも判明し、侵入は 10 月 22 日より前に遡る可能性がある。ClamAV は無検知、VirusTotal でも検出名はベンダーごとにばらつき、署名ベース検知の限界を示している。侵入経路は未特定で、サードパーティ製 AI プロキシ、FastGithub のパッケージング作業、flake の入力（NUR 含む）が疑われているが、いずれも確認されていない。</div>
-  <div class="editorial">🧠 昨日取り上げた anacron の件に続き、「正規ツール名を借りたユーザー権限の常駐」が 2 日連続で出た。ユーザー領域の systemd unit は root 権限なしで作れるため、パッケージ管理の外側にある unit の棚卸しが最も安い防御になる。ただし AI による解析結果は投稿者自身が未検証と断っており、ligolo-ng 改造という断定は現時点では仮説だ。侵入経路が分からない以上、他環境への波及も判断できない。</div>
+  <div class="summary">root で動く SPICE コンソール用プログラム spiceterm が、クライアント指定の画面幅・高さを検証せずバッファサイズを計算するため整数オーバーフローが起き、root 所有メモリが破壊される。VM.Console 権限とコンテナ内シェルがあれば、ホスト上で root としてコマンドを実行できる。</div>
   <div class="key-points">
     <ul>
-      <li>12 MB の Go バイナリを約 95 秒で配置し、ユーザー systemd の timer で常駐。ClamAV は無検知で、VirusTotal の検出名はベンダーごとに別（Wacatac、Packed.Obfuscated など）</li>
-      <li>strace では C2 へ 443 番で接続し、証明書検証を省略した TLS ハンドシェイク後、約 300 秒間隔で再試行。10 月 26 日には 1 時間超のセッションと、投稿者が開始していない自機への SSH 接続を確認</li>
-      <li>auditd 無効のため入口の証拠が残らず、AI エージェントやプロキシの履歴監査が推奨されている</li>
+      <li>影響は spiceterm 3.4.0〜3.4.2（PVE 9）と 3.3.0〜3.3.1（PVE 8）。修正版は 3.4.3</li>
+      <li>CVSS は VulnCheck 評価で 3.1 が 9.9、4.0 が 9.4。Proxmox 自身の勧告にスコアはない</li>
+      <li>PVE 8 向けの修正パッケージは確認されておらず、サポート外のため影響ありとして扱うべき</li>
     </ul>
   </div>
-  <div class="why-it-matters">💡 Linux デスクトップで AI エージェントや外部プロキシを使う人は、<code>~/.config/systemd/user/</code> と <code>~/.local/share</code> の未管理ファイルを今日確認し、auditd を有効にしておくこと。</div>
+  <div class="why-it-matters">💡 Proxmox で複数テナントにコンテナコンソールを渡している場合は、spiceterm を 3.4.3 へ更新し、API ポート 8006 と SPICE プロキシ 3128 へのアクセスを絞ること。</div>
   <div class="meta">
-    <span>Hacker News / NixOS Discourse</span>
-    <span class="engagement">▲ 505</span>
-    <span>⏱ 8 min read</span>
-    <span>2026-12-25</span>
+    <span>StepSecurity</span>
+    <span class="engagement">▲ 131</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-26</span>
   </div>
 </div>
 <div class="card featured">
   <div class="card-header">
-    <span class="tag tag-oss">OSS</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://freenet.org/about/news/freenet-1-0/">Freenet 1.0 公開、サーバーレスで動く「Web の分散型代替」が後方互換を約束</a></h3>
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://github.com/bazelbuild/bazel/issues/32824">Bazel を Java から Rust へ段階移植する「Project Skymetal」、RSS 50% 以上削減を目標に</a></h3>
   </div>
-  <div class="summary">創設者 Ian Clarke が Freenet 1.0 を発表した。各ユーザーのノードが帯域・ストレージ・計算資源を出し合ってアプリをホストするため、アプリの作者を含め単一の主体が利用者を支配できない。利用者が増えるほどデータを保持・配信するピアが増える構造で、ブラウザ経由のホスト型ゲートウェイか、自前ノードのどちらでも使える。ネットワークは 1 年間稼働しており、発見用ディレクトリ Atlas には 180 以上のアプリが登録されている。1.0 の意味はコントラクトとデリゲートのインターフェースの後方互換の約束にあり、公開済みコントラクトは今後の変更でも動き続ける。一方で同ページ自身が「多くの点で実験的」「未発見のバグがある」と認めている。</div>
+  <div class="summary">Bazel の JVM は、巨大モノレポでオブジェクトあたりのオーバーヘッド、ポインタだらけのオブジェクトグラフ、GC の CPU 負荷が重い。Skymetal はプロセス内で Rust へ段階的に置き換え、最終的に JVM をなくす計画で、Java 実装を比較用の正解として残しながら進める。</div>
   <div class="key-points">
     <ul>
-      <li>グループチャット River、掲示板 Fora、暗号化ファイル転送 FreeHole など Atlas に 180 以上のアプリ</li>
-      <li>2001 年創設の 501(c)(3) 非営利団体。1.0 でコントラクト/デリゲート API の後方互換を約束</li>
+      <li>目標はリモートキャッシュ命中が中心のビルドで、ピーク RSS 50% 以上削減、CPU・実行時間 25% 以上削減</li>
+      <li>PathFragment・Label・Artifact・NestedSet から着手し、ヒープ外の共有メモリレイアウト（#[repr(C)]）で Java と Rust が FFI コピーなしに読む</li>
+      <li>メンテナは PR をまだ送らないよう依頼。Skyframe の移植は議論中</li>
     </ul>
   </div>
-  <div class="why-it-matters">💡 サーバーレスな P2P アプリを作るなら、1.0 の互換性保証で初めて本番ユーザー向けの投資判断ができる。ただし実験段階の注記は残っている。</div>
+  <div class="why-it-matters">💡 Bazel を大規模に使うチームは、メモリ要件が下がる可能性があるが、完了時期は未定で当面は現行構成のまま。</div>
   <div class="meta">
-    <span>freenet.org</span>
-    <span class="engagement">▲ 656</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-12-25</span>
+    <span>GitHub (bazelbuild/bazel)</span>
+    <span class="engagement">▲ 110</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-26</span>
   </div>
 </div>
-<div class="card featured">
-  <div class="card-header">
-    <span class="tag tag-ai">AI</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://github.com/Tencent-Hunyuan/Hy4.1-flash">Tencent が Hy4.1 flash を公開、220B MoE・1M コンテキストで GGUF 版も同時提供</a></h3>
-  </div>
-  <div class="summary">Tencent Hy チームの Hy4.1 flash は、総パラメータ 220B のうち 1 トークンあたり 12B だけを動かす Mixture-of-Experts モデルだ。512 のルーテッドエキスパートから 16 を選び、スパースアテンションとスライディングウィンドウを 1:3 で交互に置くハイブリッド構成で、コンテキスト長は 1,048,576 トークン。SigLIP2 由来のビジョンエンコーダにより画像入力にも対応する。OSWorld 2.1 のコンピュータ操作タスク成功率は 74.9% で、前世代の Hy4 flash から 6.8 ポイント上がった。GGUF 版と INT4 量子化版も出ており、ローカル実行の道が開かれている。ライセンスは MIT 等ではなく独自の Tencent Hy License。</div>
-  <div class="key-points">
-    <ul>
-      <li>総 220B（うち Engram 64B）／アクティブ 12B、42 層、512 エキスパート中 16 を活性化</li>
-      <li>MMLU 88.7（フラッグシップ Hy4 Base は 91.6）、OSWorld 2.1 で 74.9%（+6.8pt）</li>
-    </ul>
-  </div>
-  <div class="why-it-matters">💡 ローカル LLM を試す場合、アクティブ 12B でも重みは 220B 分のメモリを要する点と、独自ライセンスの商用条件を先に確認すること。</div>
-  <div class="meta">
-    <span>GitHub (Tencent-Hunyuan)</span>
-    <span class="engagement">▲ 97</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-12-25</span>
-  </div>
 </div>
-    </div>
 
     <div class="section" id="dev-engineering">
-      <div class="section-title">⚡ Dev &amp; Engineering</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-oss">OSS</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.52.0">Ladybird 2026.52.0 alpha、拡張機能のサイドバー・ネイティブメッセージングに対応</a></h3>
-  </div>
-  <div class="summary">独立系ブラウザエンジン Ladybird の最新 alpha が出た。拡張機能がタブ切替後も開いたままのサイドバーを持て、ネイティブメッセージングでローカルアプリと連携できる。Teams の通話参加や SVG マーカー、CSS の <code>ident()</code> など互換性も広がった。</div>
-  <div class="key-points">
-    <ul>
-      <li>JavaScript のメモリ回収を小刻みにアイドル時へ分散し、Speedometer 3 が約 3% 向上</li>
-      <li>セッション Cookie を再起動時に削除、CSP を prefetch にも適用</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>GitHub (Ladybird)</span>
-    <span class="engagement">▲ 124</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-22</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-frontend">Frontend</span>
-    <span class="content-type">👀 注目</span>
-    <h3><a href="https://thelibre.news/a-proposal-for-a-new-kde-styling-system/">KDE Plasma の新デザイン案「Tokamak」、47 ウィンドウと 29 画面の仕様を公開</a></h3>
-  </div>
-  <div class="summary">Niccolò Venerandi 個人の提案で、KDE の決定ではない。不透明な Pastel、90% 不透明でぼかす Frost など 4 種の素材と、バウンスしない臨界減衰スプリングの動きを定義する。実装は CSS 風の Qt レンダラー Union と KWin のぼかし処理で行う。</div>
-  <div class="key-points">
-    <ul>
-      <li>Dolphin・Konsole・Kate を更新し、試用用の Tokamak ISO（KDE Linux イメージ）も配布</li>
-      <li>KDE への提出は未定で、すべてのアプリがモックどおりではない</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>The Libre News</span>
-    <span class="engagement">▲ 91</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-12-25</span>
-  </div>
-</div>
+<div class="section-title">⚡ Dev &amp; Engineering</div>
 <div class="card">
   <div class="card-header">
     <span class="tag tag-dev">Dev</span>
-    <span class="content-type">👀 注目</span>
-    <h3><a href="https://automaton-media.com/articles/newsjp/20261225-487147/">『スーパーマリオブラザーズ』、AI 支援のエミュレータで「1 分以内にエンディング」の任意コード実行バグ</a></h3>
+    <span class="content-type">🛠 ツール</span>
+    <h3><a href="https://rysana.com/ftlc">C/C++ 向け「Faster Than Light Compiler」、GCC 16 -O3 比でビルド 405 倍速と主張</a></h3>
   </div>
-  <div class="summary">Mikola Lysenko が Claude と開発した NES エミュレータ ratnes は CPU を 1 サイクルずつ進められ、TAS の入力探索に使える。これで 12 月 24 日に任意コード実行バグを使い、2-1 から 8-1 へ飛んでクリアする動画を公開した。</div>
+  <div class="summary">Rysana の FTLC は、プリプロセス・コンパイル・アセンブル・リンクを 1 プロセスにまとめ、オブジェクトファイルや中間工程を省く C/C++ コンパイラ。x86-64、arm64、WebAssembly を Linux・macOS・Windows で対象にする。</div>
   <div class="key-points">
     <ul>
-      <li>従来の Any% 世界記録は 4:54.299。新手法の TAS は 1 分未満</li>
-      <li>3 体以上の敵を同時に倒すと画面が乱れるのが共通条件で、厳密な原因は未解明</li>
+      <li>幾何平均でビルド 405 倍速、実行 1.21 倍速、バイナリ 1.74 倍小型（GCC 16 -O3 比）</li>
+      <li>RocksDB のクリーンビルドは FTLC が 1.98 秒、GCC 16 が約 19 分 7 秒</li>
+      <li>数値は全てベンダー自身の測定で、第三者検証は未確認</li>
     </ul>
   </div>
   <div class="meta">
-    <span>AUTOMATON</span>
-    <span class="engagement">🔖 73</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-25</span>
+    <span>Rysana</span>
+    <span class="engagement">▲ 83</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-26</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
     <span class="tag tag-infra">Infra</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://forest.watch.impress.co.jp/docs/news/2167905.html">Windows Server 2022/2025 で、元日 0 時ちょうどのタスクが実行されないおそれ</a></h3>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://namios.dev/">Rust 製の宣言的パッケージマネージャ「nami」、Nix 非依存で dotfile やサービスも 1 ファイルで管理</a></h3>
   </div>
-  <div class="summary">タスクスケジューラで「スケジュールに従って開始」かつ開始時刻が 00:00:00 のトリガーが、1 月 1 日に動かない場合がある。実行されなくてもイベントログに記録が残らないため、ログ監視では気づけない。原因と修正時期は記事では示されていない。</div>
+  <div class="summary">パッケージ・dotfile・環境変数・サービスを 1 つのテキストで宣言し、変更ごとに世代を作ってロールバックできる。独自言語を持ち、Nix には依存しない。</div>
   <div class="key-points">
     <ul>
-      <li>回避策はトリガーの開始時刻を 0:01:00 に 1 分遅らせること</li>
-      <li>対象は Windows Server 2022 と 2025。クライアント版は記事に記載なし</li>
+      <li>nixpkgs 153,230 件、AUR 131,726 件、Homebrew 7,114 件などを取り込み可能</li>
+      <li>`nami install python3@3.12` のようにバージョン指定でき、`nami bundle` で単一実行ファイル化</li>
+      <li>アルファ版（最新 0.42.0）。ページに Nix との速度比較の記載はない</li>
     </ul>
   </div>
   <div class="meta">
-    <span>窓の杜</span>
-    <span class="engagement">🔖 10</span>
-    <span>⏱ 2 min read</span>
-    <span>2026-12-25</span>
+    <span>namios.dev</span>
+    <span class="engagement">▲ 310</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-26</span>
   </div>
 </div>
-    </div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://gori.me/macbookair/174212">16GB の MacBook Air で 19.5GB の AI が 4.8GB に、毎秒 102 トークン</a></h3>
+  </div>
+  <div class="summary">Fermion Research の「Neutrino-2」（26.4B）は Thinking Machines Lab の Inkling-2-Mini をベースに圧縮した推論モデル。ドラフトヘッドと構造化出力で 16GB の M5 MacBook Air でも動く。</div>
+  <div class="key-points">
+    <ul>
+      <li>19.5GB から 4.8GB へ約 4 分の 1 に縮小。速度は最大 102.1 tokens/s、数学タスクは 80.5 tokens/s</li>
+      <li>9 ベンチ平均 86.97%、公式モデルの 88.01% に対し約 98.8% を維持</li>
+      <li>数値は開発元の自己測定で第三者検証なし。M3 以降向けに最適化され、M1/M2 は遅い</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>gori.me</span>
+    <span class="engagement">🔖 102</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-26</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders">Microsoft、Windows 11 向けネイティブ NVMe ドライバを Insider へ提供</a></h3>
+  </div>
+  <div class="summary">見出しによると、SSD 性能の向上と CPU 使用率の低下を狙う新ドライバが Windows Insider 向けに配信され、疑似 SLC ドライブの改善も同時に入る。</div>
+  <div class="key-points">
+    <ul>
+      <li>配信先は Windows Insider で、一般提供前のプレビュー段階</li>
+      <li>疑似 SLC ドライブ向け改善を同梱。具体的な性能数値は本文を取得できず未確認</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Tom's Hardware</span>
+    <span class="engagement">▲ 27</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-26</span>
+  </div>
+</div>
+</div>
 
     <div class="section" id="jp-community">
-      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-infra">Infra</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="https://zenn.dev/mixi/articles/3f3206091ff47f">モンスト DB の Aurora 移行奮闘記：79 セットを 4 回のメンテで移行</a></h3>
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.nikkei.com/article/DGXZQOUC260ZV0W6A221C2000000/">ベネッセ、会員サイトへの不正アクセスで全デジタルサービスを停止</a></h3>
   </div>
-  <div class="summary">オンプレの MariaDB 数百台から Aurora へ、AWS DMS で全量ロード・CDC・検証を行って移行した事例。分離レベルの違いや auto-increment の扱いなど、本番で初めて出る問題が時系列で整理されている。</div>
+  <div class="summary">ベネッセコーポレーションは会員向けサイトの一部への不正アクセスを検知し、12 月 24 日に個人・学校向けの全デジタルサービスを安全確認のため停止した。進研ゼミのタブレット学習、小中学校向け学習ソフト「ミライシード」、保護者向けアプリなど複数サービスにまたがる。</div>
   <div class="key-points">
     <ul>
-      <li>Aurora の既定は REPEATABLE READ でオンプレは READ COMMITTED。この差でデッドロックが頻発し、揃えて解消</li>
-      <li><code>id = 0</code> の行が Aurora で採番し直され 8 セットが失敗。<code>NO_AUTO_VALUE_ON_ZERO</code> を DMS の接続属性に設定して対処</li>
+      <li>停止は 12 月 24 日から。調査継続中で詳細は判明次第公表の方針</li>
+      <li>影響人数・流出データ・侵入原因・再開時期は記事では未公表</li>
     </ul>
   </div>
   <div class="meta">
-    <span>Zenn (mixi)</span>
-    <span class="engagement">🔖 37</span>
+    <span>日本経済新聞</span>
+    <span class="engagement">🔖 8</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-26</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/karamage/articles/0ef44d8437e7b7">さよならローカル CLI、Claude Projects へようこそ</a></h3>
+  </div>
+  <div class="summary">Claude Projects が 9〜12 月に作り直され、Claude Code のクラウド実行と統合された。ローカルで個々のエージェントを操作する形から、プロジェクト単位でエージェント群を管理する形へ移る、という整理の記事。</div>
+  <div class="key-points">
+    <ul>
+      <li>Coordinator チャットはリポジトリを持たず計画に専念し、各スレッドが独自の Ubuntu VM（Docker・PostgreSQL・Redis）とブランチで並列作業</li>
+      <li>CLAUDE.md・Project Knowledge・Project Memory の 3 層で文脈を共有。Project 間メッセージは 12 月下旬にベータ</li>
+      <li>型チェック・lint・テスト・E2E を合格条件にしないと運用が破綻すると著者は指摘</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span class="engagement">🔖 140</span>
     <span>⏱ 8 min read</span>
-    <span>2026-12-25</span>
+    <span>2026-12-26</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
     <span class="tag tag-dev">Dev</span>
     <span class="content-type">📜 解説</span>
-    <h3><a href="https://product.st.inc/entry/2026/12/25/232243">プロと読み解く Ruby 4.1 NEWS：ZJIT が本番投入可能、Ractor ごとの GC</a></h3>
+    <h3><a href="https://zenn.dev/ubie_dev/articles/42b611fb439c4b">なぜ「全部 E2E にする」という考えにこれほど心を躍らされているのか</a></h3>
   </div>
-  <div class="summary">STORES の技術ブログが Ruby 4.1 の NEWS を読み解く。ZJIT は「本番投入可能」とされ、メソッド・ブロックのインライン化を追加した。既定の GC は Ractor ごとに動き、1 つの Ractor の回収で他が止まらなくなる。</div>
+  <div class="summary">Ubie のアドベントカレンダー最終日の記事。E2E テストのカバレッジを「書かれたテストケース数 ÷ 書くべきテストケース数」と捉える考え方を紹介する。</div>
   <div class="key-points">
     <ul>
-      <li>GC のサイズプールが 5 から 12 に増え、割り当ては freelist からバンプポインタに変更</li>
-      <li>OpenSSL に ML-KEM と HPKE、RubyGems に ML-DSA 署名が入り、<code>def foo(a, b,)</code> の末尾カンマも可能に</li>
+      <li>次期 e2e は Playwright 依存を外し、約 20% の高速化を見込む</li>
+      <li>e2e meetup #2 は 2027-02-15 に東京でオンライン併用開催</li>
     </ul>
   </div>
   <div class="meta">
-    <span>STORES Product Blog</span>
-    <span class="engagement">🔖 11</span>
-    <span>⏱ 6 min read</span>
-    <span>2026-12-25</span>
+    <span>Zenn (Ubie)</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-26</span>
   </div>
 </div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="https://zenn.dev/mattn/articles/162d0bfd272384">Go 1.28 で答えが変わる、小さな変更の詰め合わせ</a></h3>
-  </div>
-  <div class="summary">mattn 氏が 12 月 8 日時点の Go 1.28 master を 1.27.0 と比較。同じコードで結果が変わる箇所を挙げる。未リリース版なので変更の可能性はある。</div>
-  <div class="key-points">
-    <ul>
-      <li><code>time.Parse</code> が <code>-03</code> や <code>+0545</code> の数値ゾーンのオフセットを適用するようになり、以前の 0 扱いから結果が変わる</li>
-      <li><code>regexp</code> のイテレータ版で最初の一致だけ取ると約 112 バイト。<code>FindAllString</code> は約 184MB</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Zenn (mattn)</span>
-    <span>⏱ 6 min read</span>
-    <span>2026-12-24</span>
-  </div>
 </div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-product">Product</span>
-    <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://forest.watch.impress.co.jp/docs/news/2168153.html">無料日本語 IME「Exner 日本語入力」公開、約 300M の ModernBERT-Ja で変換候補を順位付け</a></h3>
-  </div>
-  <div class="summary">文脈を使って仮名漢字変換の候補を並べ替える IME。モデルは SB Intuitions の ModernBERT-Ja（約 300M パラメータ）を約 260 億トークンで追加学習したもので、Mozc 辞書の候補を採点するだけで文章は生成しない。通常の CPU で動く。</div>
-  <div class="key-points">
-    <ul>
-      <li>Windows 10/11、macOS 13 以降（Apple Silicon）、Linux（IBus）に対応。ライセンスは MIT</li>
-      <li>変換は端末内で完結し、アカウント不要。モデルは Hugging Face 公開、GitHub の本体コードは準備中</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>窓の杜</span>
-    <span class="engagement">🔖 112</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-12-23</span>
-  </div>
-</div>
-    </div>
 
     <div class="section" id="code-tools">
-      <div class="section-title">🛠 Code &amp; Tools</div>
+<div class="section-title">🛠 Code &amp; Tools</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
-    <span class="content-type">🔬 研究</span>
-    <h3><a href="https://gamemakers.jp/article/2026_12_25_155332/">OpenCode 開発元 Anomaly が新言語「Blood」を公開、ライフタイム注釈なしの所有権モデル</a></h3>
-  </div>
-  <div class="summary">pre-alpha のシステムプログラミング言語。Rust と同様に所有権で GC を使わず、コンパイラが参照の出どころを追跡するため明示的なライフタイム注釈は不要とされる。ネイティブコードと WebAssembly にコンパイルする。</div>
-  <div class="key-points">
-    <ul>
-      <li>コンパイラと標準ライブラリを Blood 自身で記述（約 360 万行、MIT）。1 行変更の型検査は約 0.2 秒</li>
-      <li>macOS（Apple Silicon）と Linux 向け配布、Windows（x86-64）は実験的</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>GAME MAKERS</span>
-    <span class="engagement">🔖 16</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-23</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-product">Product</span>
-    <span class="content-type">👀 注目</span>
-    <h3><a href="https://docs.inference.coop/">Inference Cooperative：会員がガバナンスに参加する協同組合型の AI 推論サービス</a></h3>
-  </div>
-  <div class="summary">Metagov を財政スポンサーとする、会員が会費を払い共同で運営する推論基盤。会費は所得に応じたスライディングスケールで、会員はチャットと API を使える。データの扱いはゲートウェイ・チャットサーバー・各プロバイダーごとに文書化されている。</div>
-  <div class="key-points">
-    <ul>
-      <li>作業部会は Community、Design、Infrastructure &amp; Engineering、Compute の 4 つ</li>
-      <li>会費額や会員数などの具体数値は紹介ページには記載なし</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Inference Cooperative</span>
-    <span class="engagement">▲ 275</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-25</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
+    <span class="tag tag-ai">AI</span>
     <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://github.com/daedlock/hyperbox">hyperbox：Linux・macOS・Windows 対応の高速メールクライアント</a></h3>
+    <h3><a href="https://github.com/GoogleCloudPlatform/knowledge-compiler">Google Cloud の knowledge-compiler、スライドや PDF をエージェント用ローカルメモリに変換</a></h3>
   </div>
-  <div class="summary">HN で 96 ポイントを得た、オープンソースのメールクライアント。リポジトリは「Hyper fast email client」を掲げ、3 つの主要 OS に対応する。詳細な設計や実測値は本日確認できた範囲では示されていない。</div>
+  <div class="summary">スライド・PDF・Office 文書・Web ページ・作業セッションを、Open Knowledge Format（OKF v0.3）のリンク付き Markdown に変換し、コーディングエージェントが過去の知見を再利用できるようにする。クラウドアカウントや API キーは既定で不要。</div>
   <div class="key-points">
     <ul>
-      <li>対応 OS は Linux・macOS・Windows の 3 つ</li>
-      <li>速度の主張は公式の説明に基づき、独立した計測は未確認</li>
+      <li>10 個のエージェントスキル（/ingest、/vault-query、/vault-lint 等）を Claude Code、Gemini CLI、Cursor などに提供</li>
+      <li>検索はインデックスなしのメモリ内 BM25。ローカルの WebGL ビューアで 3D グラフ表示</li>
+      <li>v1.4.6、Apache-2.0、Python 3.10+。公式サポート製品ではない</li>
     </ul>
   </div>
   <div class="meta">
     <span>GitHub</span>
-    <span class="engagement">▲ 96</span>
-    <span>⏱ 2 min read</span>
-    <span>2026-12-25</span>
+    <span class="engagement">⭐ 890</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-26</span>
   </div>
 </div>
-    </div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-oss">OSS</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.talpkeyboard.com/entry/meta-muse-gadgets-open-source-esp32-raspberry-pi-ai">Meta Muse Gadgets、ESP32 や Raspberry Pi で AI エージェント端末を自作できる OSS SDK</a></h3>
+  </div>
+  <div class="summary">ESP32 向けと Linux（Raspberry Pi 等）向けの 2 種類の SDK に加え、Zephyr 実装も GitHub で公開されている。ただし Muse への接続トークンには別規約が適用される。</div>
+  <div class="key-points">
+    <ul>
+      <li>SDK とファームウェアは Apache-2.0。接続トークンは原則、個人・非商用に限定</li>
+      <li>Zephyr 版は Seeed XIAO nRF54L15 Sense に対応。公式サイトの作例は 7 種</li>
+      <li>Meta は開発者向けプラットフォームとしての保証をせず、予告なく変更・停止の可能性がある</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>talpkeyboard</span>
+    <span class="engagement">🔖 132</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-26</span>
+  </div>
+</div>
+</div>
 
     <div class="section" id="quick-links">
-      <div class="section-title">🔗 Quick Links</div>
+<div class="section-title">🔗 Quick Links</div>
 <div class="quick-link">
-  <span class="tag tag-data">Data</span>
-  <a href="https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html">Aurora DSQL にナノ秒単位のポイントインタイムリカバリ</a>
-  <span class="quick-summary">— PostgreSQL 互換の分散 DB で、ナノ秒単位で時刻を指定して復元できる。</span>
-  <span class="meta">Publickey</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-infra">Infra</span>
-  <a href="https://www.publickey1.jp/blog/26/webrailwayweb.html">Railway、静的 Web サイトのホスティングを無料提供へ</a>
-  <span class="quick-summary">— 新サービス「Railway Websites」として発表された。</span>
-  <span class="meta">Publickey</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-security">Security</span>
-  <a href="https://www.publickey1.jp/blog/26/ipa_2.html">IPA、年末年始に備え対応方針・手順の事前整備を呼びかけ</a>
-  <span class="quick-summary">— 経営者向けに休暇中のインシデント対応体制の準備を求めた。</span>
-  <span class="meta">Publickey</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-infra">Infra</span>
-  <a href="https://zenn.dev/my_vision/articles/2026-ci-improvement">CI/CD をコツコツ改善したら、半分の時間になった</a>
-  <span class="quick-summary">— 地道な改善の積み重ねで CI/CD の所要時間を半減した事例。</span>
-  <span class="meta">Zenn</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-ai">AI</span>
-  <a href="https://zenn.dev/gixo/articles/ai-digital-design-system">デジタル庁デザインシステムを Claude に渡したら、色を名前で話せるようになった</a>
-  <span class="quick-summary">— デザインシステムを AI に与え、色をトークン名で会話できるようにした試み。</span>
-  <span class="meta">Zenn</span>
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://michael.stapelberg.ch/posts/2026-12-25-gokrazy-wifi-vibe-supplicant/">vibe コーディングで書いた Go 製 WiFi supplicant で接続できた</a>
+  <span class="quick-summary">— gokrazy 向けに Stapelberg 氏が実装した記録。</span>
+  <span class="meta">stapelberg.ch</span>
+  <span class="engagement">▲ 39</span>
 </div>
 <div class="quick-link">
   <span class="tag tag-dev">Dev</span>
-  <a href="https://www.publickey1.jp/blog/26/2026publickey_10.html">2026 年に Publickey でよく読まれた記事、年間トップ 10</a>
-  <span class="quick-summary">— 年間のページビュー上位 10 本を紹介する編集後記。</span>
-  <span class="meta">Publickey</span>
+  <a href="https://nick-black.com/dankwiki/index.php/Glibc_cbrt_is_not_monotonic">glibc の cbrt は単調ではない</a>
+  <span class="quick-summary">— 立方根関数が入力の大小順を保たない事例を示す。</span>
+  <span class="meta">dankwiki</span>
+  <span class="engagement">▲ 25</span>
 </div>
-    </div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://alexwlchan.net/2026/static-git/">静的サイトジェネレータで Git リポジトリを公開する</a>
+  <span class="quick-summary">— リポジトリを静的 HTML として公開する手法。</span>
+  <span class="meta">alexwlchan.net</span>
+  <span class="engagement">▲ 52</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-data">Data</span>
+  <a href="https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology">生物学の苦い教訓：計算量が常に勝つわけではない</a>
+  <span class="quick-summary">— 計算資源だけでは進まない生物学 AI の論点。</span>
+  <span class="meta">Substack</span>
+  <span class="engagement">▲ 238</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://github.com/MaxGramser/homeassistant_espscreen">Home Assistant 向けタッチスクリーン（ESPHome / LVGL）</a>
+  <span class="quick-summary">— Show HN で公開された ESP 搭載画面のプロジェクト。</span>
+  <span class="meta">GitHub</span>
+  <span class="engagement">▲ 220</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-frontend">Frontend</span>
+  <a href="https://moonotype.jross.dev/">Moonotype：Lua が動くフォント</a>
+  <span class="quick-summary">— フォント内のコードでテキストを描画する実験。</span>
+  <span class="meta">jross.dev</span>
+  <span class="engagement">▲ 73</span>
+</div>
+</div>
 
     <footer>
       <p>Generated by Claude Code routine</p>
