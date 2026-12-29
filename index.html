@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2026-12-28</title>
-  <meta name="description" content="Nvidia の AI チップが世界の EUV 能力の 6〜9% を消費 / Bun 1.5 が AOT コンパイラ搭載 / JetBrains Focus 発表">
+  <title>Tech News Daily — 2026-12-29</title>
+  <meta name="description" content="Ansible Galaxy 侵害 / Claude Desktop 不正対策テスト撤回 / OpenSSH 10.7">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2026-12-28">
-  <meta property="og:description" content="Nvidia の AI チップが世界の EUV 能力の 6〜9% を消費 / Bun 1.5 が AOT コンパイラ搭載 / JetBrains Focus 発表">
+  <meta property="og:title" content="Tech News Daily — 2026-12-29">
+  <meta property="og:description" content="Ansible Galaxy 侵害 / Claude Desktop 不正対策テスト撤回 / OpenSSH 10.7">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2026-12-28 (Mon)</div>
+      <div class="date">2026-12-29 (Tue)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -33,9 +33,9 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 21 articles</span>
-      <span>🏷 8 categories</span>
-      <span>📡 16 sources</span>
+      <span>📰 18 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 17 sources</span>
     </div>
 
     <nav class="toc">
@@ -47,77 +47,86 @@
     </nav>
 
     <div class="numbers-bar">
-      <div class="number-item"><span class="number-value">6–9%</span><span class="number-label">Nvidia が使う世界の EUV 能力</span></div>
-      <div class="number-item"><span class="number-value">4.7x</span><span class="number-label">Bun 1.5 AOT の起動高速化</span></div>
-      <div class="number-item"><span class="number-value">35日</span><span class="number-label">Aurora DSQL の PITR 範囲</span></div>
+      <div class="number-item">
+        <span class="number-value">19日</span>
+        <span class="number-label">Galaxy 侵害（12/7）から発見（12/26）まで</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">26×</span>
+        <span class="number-label">SourceFS が主張する AOSP チェックアウト高速化</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">104件</span>
+        <span class="number-label">aka が検出し修正 merge された問題</span>
+      </div>
     </div>
 
 <div class="section" id="top-stories">
 <div class="section-title">🔥 Top Stories</div>
 <div class="card featured deep-dive">
   <div class="card-header">
-    <span class="tag tag-ai">AI</span>
-    <span class="content-type">🔬 研究</span>
-    <h3><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share">DEEP DIVE: Nvidia の AI チップが世界の EUV 露光能力の 6〜9% を消費、2023 年の 1% から急増</a></h3>
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://lava.security/blog/ansible-galaxy-compromise">DEEP DIVE: Ansible Galaxy の本番環境がゼロデイで侵害、サイトは停止継続</a></h3>
   </div>
-  <div class="summary">Epoch AI の推計によると、Nvidia の AI チップが 2026 年に使う EUV 露光能力は世界全体の 5.8〜8.9% に達する。2023 年は 0.6〜1.2%、2025 年は 4.1〜6.6% だった。推計法は、チップ 1 個あたりの EUV 露光回数に出荷数を掛け、生産ラグを考慮して販売を 2 四半期前倒しするというもの。露光回数は H100 が約 0.31 回、B200 が 1.20 回、B300 が 1.51 回、次世代 Rubin が 2.64 回と見積もられている。Nvidia 向け露光は 2023 年の約 73 万回から 2025 年に 740 万回、2026 年に推定 1,260 万回へ増え、2025→2026 年の伸びは約 72%。世界の EUV 能力の伸びは約 24〜25%（スキャナ台数 +20%、1 台あたり出力 +4%）にとどまり、需要が供給を上回るペースで拡大している。増分の約 60% は HBM が占め、HBM の EUV 露光比率は 2023 年の約 2% から 2026 年に約 58% へ上昇した。新世代 HBM ほど EUV レイヤーが多いためだ。メモリ供給元でも差が大きく、B300 は Micron の DUV のみの HBM なら約 0.63 回、Samsung の HBM なら 2.21 回になる。</div>
-  <div class="editorial">🧠 推計の最大の不確実性はロジックチップの歩留まりで、公開データが乏しい。代替仮定でも 2026 年の伸びは 60〜79% に収まるとされ、方向性は堅い。ただし合計の半分超が 2027 年の販売予測に依存しており、需要が崩れれば数字は大きく動く。AI 投資の制約が GPU 数から露光装置とメモリへ移っている点は、実測ではなく推計の上に立つ話だと割り引いて読みたい。</div>
+  <div class="summary">セキュリティ企業 Lava は 12 月 26 日、Ansible の公式コレクション配布サイト Ansible Galaxy の本番インフラがゼロデイ脆弱性を突かれて侵害されていたことを発見し、同日 Red Hat に報告した。攻撃自体は 12 月 7 日に発生しており、Galaxy はそれ以降オフラインのままである。Ansible コミュニティは 28 日にインシデントを公式に認めた。Galaxy には数千のコレクションがあり、ダウンロード数は数億回規模に及ぶ。懸念されるのは、正規コレクションの更新に悪意あるコードが混入する経路だ。Ansible は自動化基盤で高い権限を持つ状態で動くことが多く、混入したコードはその権限を継承する。Lava は脆弱性の技術詳細を Red Hat との調整開示のため伏せており、影響を受けたコレクションの数や名前も公表されていない。推奨対策は、12 月 7 日以降に Galaxy から取得した成果物を CI/CD、社内アーティファクト保管庫、ミラー経由のものも含めて洗い出し、承認時に記録した SHA-256 と突き合わせることである。バージョン固定だけでは、中身がレビュー済みの内容と一致する保証にならない。</div>
+  <div class="editorial">🧠 AI ツールの関与を示唆する記述は Lava 自身が未確認と明記しており、現時点では推測にとどまる。一方、攻撃から発見まで 19 日あり、その間に取得された成果物が検証対象になる点は事実として重い。公式の影響範囲発表が出るまでは、ミラーやキャッシュを持つ組織ほど自前での照合が必要になる。</div>
   <div class="key-points">
     <ul>
-      <li>2026 年の Nvidia 向け EUV 露光は推定 1,260 万回で、前年比 +72%（世界の EUV 能力は +24〜25%）</li>
-      <li>増分の約 60% は HBM で、EUV を使う層が増えた新世代メモリが主因</li>
-      <li>Nvidia が実際に使える能力（TSMC・SK hynix・Samsung のスキャナのみ）で見ると、占有率は世界比より高くなる</li>
+      <li>攻撃発生は 12 月 7 日、Lava の発見と Red Hat への報告は 12 月 26 日、コミュニティの公式確認は 12 月 28 日</li>
+      <li>Galaxy は数千のコレクションと数億回のダウンロードを持ち、侵害されたコレクションの数・名前は未公表</li>
+      <li>確認は再ダウンロードではなく、承認時に記録した SHA-256 や署名付きマニフェストとの照合で行う</li>
     </ul>
   </div>
-  <div class="why-it-matters">💡 AI インフラの調達計画は GPU 単体でなく、EUV 能力と HBM 供給元の組み合わせで律速される。クラウドの GPU 価格や納期を読むときの前提になる。</div>
+  <div class="why-it-matters">💡 12 月 7 日以降に Galaxy から取得した collection / role を使う環境は、保存済みアーカイブのハッシュを照合し、不一致があれば実行先の認証情報のローテーションを検討すること。</div>
   <div class="meta">
-    <span>Epoch AI</span>
-    <span class="engagement">▲ 340</span>
-    <span>⏱ 7 min read</span>
-    <span>2026-12-27</span>
-  </div>
-</div>
-<div class="card featured">
-  <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html">Bun 1.5、JS/TS を機械語へ事前コンパイルする AOT コンパイラを搭載</a></h3>
-  </div>
-  <div class="summary">Bun 1.5 では bun compile が npm パッケージのコードを含む JavaScript/TypeScript を事前に機械語へコンパイルする。JIT のウォームアップが不要になるため、起動は JIT 版より最大 4.7 倍速くなる。すでに本番で使われており、Claude Code を AOT コンパイルしたところメモリと CPU の使用量が 40% 減ったという。あわせて Vitest 向けテストファイルの実行、アイドル時のサーバー CPU 使用率 71〜91% 削減、gzip 5 倍・Brotli 30 倍の高速化、Bun.serve() の HTTP/2 対応も入った。</div>
-  <div class="key-points">
-    <ul>
-      <li>AOT により起動が最大 4.7 倍高速化（JIT のウォームアップ省略）</li>
-      <li>Claude Code の AOT 化でメモリ・CPU 使用量が 40% 減</li>
-      <li>gzip 5 倍・Brotli 30 倍、アイドル CPU 71〜91% 減、HTTP/2 対応</li>
-    </ul>
-  </div>
-  <div class="why-it-matters">💡 CLI ツールを配布する人は bun compile の成果物で起動時間とメモリを実測し、現行の Node 構成と比べる価値がある。</div>
-  <div class="meta">
-    <span>Publickey</span>
+    <span>lava.security</span>
+    <span class="engagement">▲ 467</span>
     <span>⏱ 4 min read</span>
-    <span>2026-12-21</span>
+    <span>2026-12-29</span>
   </div>
 </div>
 <div class="card featured">
   <div class="card-header">
     <span class="tag tag-product">Product</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html">JetBrains、全言語対応で基本無料の後継 IDE「JetBrains Focus」を発表</a></h3>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Anthropic、Claude Desktop の不正対策テストを撤回しデータを削除</a></h3>
   </div>
-  <div class="summary">JetBrains は IntelliJ IDEA・PhpStorm・RubyMine など言語別 IDE の後継として JetBrains Focus を発表した。全プログラミング言語に対応し、既存 IDE のプロジェクト・プラグイン・ライセンスとの互換性を保つ。基本構成は無料で、Claude や Codex など AI エージェント向けのワークフロー構築ツール JetBrains Air とバージョン管理付きエディタを含む。言語別のコード解析・デバッガ・プロファイラはプラグインとして提供される。AI エージェントに型・参照・依存関係を決定的に返す CLI「IDE CLI」も開発中で、アーリーアクセスは 2027 年初頭、既存製品は段階的に移行する。</div>
+  <div class="summary">Anthropic は Claude Desktop で実施していた不正防止テストを全員分オフにし、収集済みデータを削除すると発表した。テストは 12 月 15 日から 27 日まで、Free / Pro / Max / Ultra のデスクトップアプリ利用者の 10% 未満で動いていた。背景は、偽アカウントの大量作成と、それを禁止ユーザーや非対応地域の利用者へ転売する行為の増加である。</div>
   <div class="key-points">
     <ul>
-      <li>基本無料。JetBrains Air（AI エージェント用）とエディタ・VCS を含む</li>
-      <li>言語別解析・デバッガ・プロファイラはプラグイン化し、既存プロジェクト・プラグイン・ライセンスと互換</li>
-      <li>IDE CLI が任意のエージェントやエディタに型・参照・依存情報を返す</li>
-      <li>アーリーアクセスは 2027 年初頭</li>
+      <li>収集対象はハッシュ化した端末 ID、ハードウェア仕様、OS、ディスク暗号化・ウイルス対策の状態、VPN / プロキシ利用、タイムゾーンなど。チャットや入力内容は読んでいないと説明</li>
+      <li>Team / Enterprise / API / Claude Code は対象外。コードの削除は Claude Desktop のアップデート（stable 20.3155.2 など）で配布</li>
     </ul>
   </div>
-  <div class="why-it-matters">💡 JetBrains 製品の契約・プラグイン資産がある人は、移行条件が確定する 2027 年初頭のアーリーアクセスまで現行ライセンスを変えずに待てる。</div>
+  <div class="why-it-matters">💡 Claude Desktop を使う場合は自動更新で修正版に上がっているか確認する。Linux や組織管理の端末は手動更新が必要。</div>
   <div class="meta">
-    <span>Publickey</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-12-22</span>
+    <span>support.claude.com</span>
+    <span class="engagement">▲ 104</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-29</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://www.openssh.org/releasenotes.html">OpenSSH 10.7 公開：ssh クライアントの use-after-free など多数の修正と互換性変更</a></h3>
+  </div>
+  <div class="summary">OpenSSH 10.7 は、非既定の <code>-O proxy</code> 多重化モードで、悪意あるサーバーへの接続からリモートで悪用できる ssh クライアントの use-after-free を修正した。Kerberos の認可チェック、RSA/SHA-1 の制限回避、非 PAM 環境でのユーザー名タイミングオラクルなども塞いでいる。新機能として ML-DSA-87 と ECDSA P-384 の複合ポスト量子署名に対応した。</div>
+  <div class="key-points">
+    <ul>
+      <li><code>ssh-keygen</code> の既定鍵が Ed25519 から ECDSA P-384 に変わり、ポスト量子ハイブリッド署名が優先される</li>
+      <li>ControlPath の <code>%C</code>/<code>%j</code> 変更、<code>authorized_keys</code> 1 行 256 KiB 上限、転送エージェントでの FIDO 鍵追加の既定禁止など互換性に影響する変更が多い</li>
+      <li><code>sftp-server</code> は <code>-O allow-procfs</code> なしで procfs パスを拒否</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 ControlPath 共有や転送エージェントを使う運用では、アップグレード前に互換性変更の一覧を確認する。</div>
+  <div class="meta">
+    <span>openssh.org</span>
+    <span class="engagement">▲ 526</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-29</span>
   </div>
 </div>
 </div>
@@ -126,101 +135,82 @@
 <div class="section-title">⚡ Dev &amp; Engineering</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-ai">AI</span>
-    <span class="content-type">👀 注目</span>
-    <h3><a href="https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/">フロンティア AI ラボは「梯子を外している」— 安全を名目にした囲い込みへの批判</a></h3>
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm">38 年ぶりに Morris Worm の原本ソースを復元</a></h3>
   </div>
-  <div class="summary">筆者は、Anthropic と OpenAI が安全を理由にモデルを制限し、LLM が持っていた平準化効果を弱めていると論じる。具体例として、Anthropic のエージェントによる Amazon へのアクセスが説明なくブロックされたこと、LLM 作成や自分のコードのバグ修正を支援しないモデルがあること、商用規約が競合サービス開発への利用を禁じていることを挙げる。信頼済みパートナー向けに制限の緩い Mythos や Daybreak があり、内部の研究用モデルはさらに制限が少ないとも指摘し、オープンウェイトモデルを唯一の出口と位置づける。</div>
+  <div class="summary">Stratosphere Lab の Sebastian Garcia は、1988 年当時の関係者 30 人以上に当たった末、裁判記録を保管する組織のテープ 2 本（9 トラック ½ インチと 8mm）のコピーを入手した。約 300 ファイルには、Robert Morris が作った 6 版のバックアップ（10 月 15 日〜11 月 2 日）が含まれていた。</div>
   <div class="key-points">
     <ul>
-      <li>Mythos・Daybreak など信頼パートナー向けの階層型アクセスが存在すると主張</li>
-      <li>オープンウェイトモデルを唯一の対抗手段と位置づけ、HN で 905 ポイント</li>
+      <li>fingerd の 536 バイト要求で 512 バイトのバッファを溢れさせる実動エクスプロイト（<code>fhack.c</code>）を確認</li>
+      <li>1/7 の再感染チェックを 0/7 にしても、60,000 台規模のシミュレーションで崩壊は止まらなかった。設計自体が原因</li>
     </ul>
   </div>
   <div class="meta">
-    <span>joshstrange.com</span>
-    <span class="engagement">▲ 905</span>
+    <span>Stratosphere Lab</span>
+    <span class="engagement">▲ 125</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-29</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-infra">Infra</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://www.source.dev/journal/beyond-the-git-bottleneck">SourceFS、AOSP のチェックアウトを 26 倍高速化と主張</a></h3>
+  </div>
+  <div class="summary">AI エージェントの増加で CI ジョブとチェックアウトが急増し、Git サーバーが負荷で落ちる事例が出ている。SourceFS は、コミットのキャッシュからチェックアウトを再構成し、packfile を要求しない方式で対処したとする。数値は同社の自己申告で、独立した検証はない。</div>
+  <div class="key-points">
+    <ul>
+      <li>Anthropic は CI ジョブ 25 倍・1 日 2,500 万回超のチェックアウト、Datadog は CI トラフィック 20 倍と記載</li>
+      <li>AOSP でローカルディスク 120 GB → 307 MB（99.7% 減）、ネットワーク転送 99.9% 減（冒頭は 99%）と記載</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>source.dev</span>
+    <span class="engagement">▲ 58</span>
     <span>⏱ 6 min read</span>
-    <span>2026-12-27</span>
+    <span>2026-12-29</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/">40c3 講演「A SpaceX Odyssey」：Starlink ユーザー端末のハッキング</a></h3>
+  </div>
+  <div class="summary">Chaos Communication Congress（40c3）で、Starlink のユーザー端末を対象にしたハードウェア・ファームウェア解析の講演が公開され、Hacker News で 290 ポイントを集めた。衛星通信端末のセキュリティ設計を読むための一次資料である。</div>
+  <div class="key-points">
+    <ul>
+      <li>講演は 40c3 のイベントページに掲載</li>
+      <li>詳細な手法はセッション内容を参照（本文は未確認）</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>CCC 40c3</span>
+    <span class="engagement">▲ 290</span>
+    <span>⏱ 3 min read</span>
+    <span>2026-12-29</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
     <span class="tag tag-oss">OSS</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/">dav1d 1.6.0「Concorde」、ほぼロックフリーのスケジューラで 64 スレッド時 約 40% 高速化</a></h3>
-  </div>
-  <div class="summary">AV1 デコーダ dav1d 1.6.0 は、スケジューラをほぼロックフリーにしてコンテキストスイッチを 64 スレッド時に 20 分の 1 に減らした。1080p で 32 スレッドは約 12%、64 スレッドは約 40%（約 1,500→2,120 fps）速くなる。ブロックごとの保存領域を 4 分の 1 にし、ピークメモリを 1080p で 6〜17% 削減した。</div>
-  <div class="key-points">
-    <ul>
-      <li>AVX2 のフィルムグレインが gather を使わなくなり約 2〜3 倍高速化</li>
-      <li>Cortex-A55 の 4 スレッドでデコード時間が 20〜31% 短縮</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>jbkempf.com</span>
-    <span class="engagement">▲ 256</span>
-    <span>⏱ 5 min read</span>
-    <span>2026-12-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-oss">OSS</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="https://asahilinux.org/2026/12/progress-report-7-4/">Asahi Linux 7.4 進捗報告: M5 の DeviceTree、M3 の KVM 対応、最大 192kHz の音声再生</a></h3>
-  </div>
-  <div class="summary">Asahi Linux の Linux 7.4 向け進捗報告。M5 ファミリーの初期 DeviceTree が投稿され、フレームバッファまで起動できる。M3 向けにはエラッタ回避策が出され、ハードウェアアクセラレーション付き KVM VM が動く見込みになった。スピーカーは 96kHz、ヘッドセットは 192kHz までの再生に対応した。</div>
-  <div class="key-points">
-    <ul>
-      <li>TAS2770 の送信クロックエッジ設定ミスを修正し 96kHz 再生の不具合を解消</li>
-      <li>hid-magicmouse にパーム検出とクリックフィルタを追加し、全トラックパッドで誤タッチを抑制</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Asahi Linux</span>
-    <span class="engagement">▲ 439</span>
-    <span>⏱ 6 min read</span>
-    <span>2026-12-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-data">Data</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="http://chunkofcoal.com/posts/gpu-json/">JSON Huang: GPU 上で JSON をパースするアルゴリズム（モノイドとプレフィックススキャン）</a></h3>
-  </div>
-  <div class="summary">GPU 向け JSON パーサ連載の第 1 回。生バイト列をトークンの tape に変換する工程のうち、どのバイトが文字列内にあるかの判定を扱う。外・内・エスケープの 3 状態機械を、バイトごとの関数の合成（結合的なのでモノイド）として表し、Brent–Kung 法の排他的プレフィックススキャンで O(n) の仕事量・O(log n) の並列深度で解く。</div>
-  <div class="key-points">
-    <ul>
-      <li>全 6 ステップ中の第 1 ステップのみで、スループット数値は未公開</li>
-      <li>simdjson との比較は次回以降の予定</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>chunkofcoal.com</span>
-    <span class="engagement">▲ 428</span>
-    <span>⏱ 10 min read</span>
-    <span>2026-12-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-frontend">Frontend</span>
     <span class="content-type">👀 注目</span>
-    <h3><a href="https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html">State of JavaScript 2026 公開、回答数は約 12,000 から約 2,600 へ急減</a></h3>
+    <h3><a href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/">Linux man-pages、資金不足でメンテナンス終了へ</a></h3>
   </div>
-  <div class="summary">State of JavaScript 2026 の回答者は約 2,627 人で、前年の約 12,000 人から大きく減った。フロントエンドフレームワークの利用率は React 87%、Vue 56%（+4pt）、Angular 48%、Svelte 31%。メタフレームワークは Next.js 60%、Astro 34%。</div>
+  <div class="summary">Linux man-pages プロジェクトが資金不足を理由にメンテナンスされなくなることが LWN のメーリングリストで共有され、Hacker News で 652 ポイントを集めた。多くのディストリビューションが同梱する基本ドキュメントであり、維持体制の持続性が改めて問われている。</div>
   <div class="key-points">
     <ul>
-      <li>ホスティングは AWS 37%（前年比約 -10pt）、Cloudflare 34%、GitHub Pages 34%</li>
-      <li>Jest 78%、Vitest 75%、Playwright 72%、ビルドツールは webpack・Vite が各 88%</li>
+      <li>資金不足が理由と、投稿タイトルで明示</li>
+      <li>引き継ぎ体制の詳細は本文を取得できず未確認</li>
     </ul>
   </div>
   <div class="meta">
-    <span>Publickey</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-12-20</span>
+    <span>LWN / Devuan ML</span>
+    <span class="engagement">▲ 652</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-29</span>
   </div>
 </div>
 </div>
@@ -229,80 +219,62 @@
 <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-infra">Infra</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="https://zenn.dev/kariya_mitsuru/articles/7c3e9a51d0b264">ping はもう setuid されていないし、raw socket も使っていない</a></h3>
-  </div>
-  <div class="summary">現代の Linux では ping は setuid も file capability も不要で、権限なしで開ける ICMP の ping ソケット（SOCK_DGRAM, IPPROTO_ICMP）を使う。EACCES で失敗したときだけ SOCK_RAW にフォールバックし、これには CAP_NET_RAW が必要になる。ping ソケットを作れるグループは net.ipv4.ping_group_range で決まる。</div>
-  <div class="key-points">
-    <ul>
-      <li>カーネル既定値は「1 0」で誰も作れず、systemd v243 以降は「0 2147483647」に広げる</li>
-      <li>Ubuntu の cap_net_raw=ep は、bounding set で CAP_NET_RAW を落とすと起動自体が失敗する原因になる</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Zenn</span>
-    <span class="engagement">🔖 150</span>
-    <span>⏱ 8 min read</span>
-    <span>2026-12-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-data">Data</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://zenn.dev/datahashi/articles/1bbe3af5961383">AI ツールを SQL に繋ぐとき「Read-Only 権限の DB ユーザー」だけでは不十分な 4 つの理由と 5 つの防御策</a></h3>
-  </div>
-  <div class="summary">GRANT SELECT で防げるのは書き込み事故だけで、コスト・レプリカ負荷・情報漏えい・認証情報の散在は別の対策が要る。BigQuery では 10TB のスキャンで約 60 ドル、Postgres のレプリカでは重いクエリが複製競合とテーブル肥大を招く。</div>
-  <div class="key-points">
-    <ul>
-      <li>statement_timeout や maximum_bytes_billed をロール単位で設定する</li>
-      <li>RLS で行レベル制御し、連携ごとに認証情報を分けて SQL コメントでタグ付けする</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Zenn</span>
-    <span class="engagement">🔖 97</span>
-    <span>⏱ 6 min read</span>
-    <span>2026-12-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
     <span class="tag tag-security">Security</span>
     <span class="content-type">📜 解説</span>
-    <h3><a href="https://zenn.dev/ncdc/articles/ba2ef5c7d6edbf">パスキーだから安全だとは思うなよ</a></h3>
+    <h3><a href="https://product.st.inc/entry/aka-vulnerability-ai-agent">脆弱性診断 AI エージェント「aka」を内製して分かったこと</a></h3>
   </div>
-  <div class="summary">パスキーに明確な定義はなく、FIDO アライアンスの説明も 2022 年 5 月の同期型限定から、2023 年 9 月の「パスワードレスの FIDO 認証情報はすべてパスキー」へ変わった。同期型は Google・Apple アカウントを狙ったフィッシングの被害を受け得て、SBI 証券は 2026 年 10 月に注意喚起した。</div>
+  <div class="summary">STORES は、ソースコードから脆弱性候補を探し、使い捨て環境で攻撃して検証し、修正 PR まで作る aka を内製した。攻撃役と判定役を別の AI に分け、判定役には攻撃役の推論を渡さない。モデルを世代交代すると検出数は増えたが探索範囲が予定の 1〜3 割に減ったため、検出数と探索範囲の両方を見るようにした。</div>
   <div class="key-points">
     <ul>
-      <li>NIST のガイドラインでは最高レベルの認証に同期型は使えない</li>
-      <li>保存先を分けて複数のパスキーを登録しておくことを推奨</li>
+      <li>50 以上のリポジトリを約 3 日で診断し、修正 merge 済みの問題 104 件（高深刻度 22 件）、merge 済み修正 PR 140 件</li>
+      <li>検証候補の再現率は 79%、再現せず 8%、判定不能 13%</li>
     </ul>
   </div>
   <div class="meta">
-    <span>Zenn</span>
-    <span>⏱ 7 min read</span>
-    <span>2026-12-27</span>
+    <span>STORES Product Blog</span>
+    <span class="engagement">🔖 29</span>
+    <span>⏱ 8 min read</span>
+    <span>2026-12-29</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-infra">Infra</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html">Amazon Aurora DSQL、ナノ秒単位で時刻指定できるポイントインタイムリカバリが利用可能に</a></h3>
+    <span class="tag tag-frontend">Frontend</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/15/articles/1899635124a266">デザインシステム・ガイドライン集 2026</a></h3>
   </div>
-  <div class="summary">サーバーレスで PostgreSQL 互換の分散データベース Aurora DSQL に PITR が加わった。復旧は既存クラスタを書き換えず、新しいクラスタ上に復元状態を作る。</div>
+  <div class="summary">2026 年版のデザインシステムとガイドラインを集めた Zenn の記事で、はてなブックマーク 289 件を集めた。各社の公開ガイドラインを横断して参照できる。</div>
   <div class="key-points">
     <ul>
-      <li>過去 35 日間の任意の時点をナノ秒単位で指定できる</li>
-      <li>誤削除やアプリのバグによる不正データ、テスト用の状態再現が想定用途</li>
+      <li>はてブ 289 件（12 月 28 日時点）</li>
+      <li>個別のガイドラインの比較は記事本文を参照</li>
     </ul>
   </div>
   <div class="meta">
-    <span>Publickey</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-22</span>
+    <span>Zenn</span>
+    <span class="engagement">🔖 289</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-29</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">👀 注目</span>
+    <h3><a href="https://qiita.com/yangon/items/5dee7bc92749e8f714a1">みんな何かを作っているけど、誰も何も使っていない【個人開発】</a></h3>
+  </div>
+  <div class="summary">AI で作る個人開発が増える一方、作られたものが使われていない状況を取り上げた Qiita の記事。はてなブックマーク 222 件と反応が大きい。</div>
+  <div class="key-points">
+    <ul>
+      <li>はてブ 222 件</li>
+      <li>制作は容易になっても利用者獲得が残る、という論点</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Qiita</span>
+    <span class="engagement">🔖 222</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-29</span>
   </div>
 </div>
 </div>
@@ -311,61 +283,42 @@
 <div class="section-title">🛠 Code &amp; Tools</div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-ai">AI</span>
+    <span class="tag tag-frontend">Frontend</span>
     <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://github.com/satoru-net/kome-tts/">kome-tts: 音響モデル 15.8KB で動く日本語専用の軽量 TTS エンジン（試作版）</a></h3>
+    <h3><a href="https://github.com/fournarin/claymation">Claymation with Three.js：粘土風レンダリングのデモ</a></h3>
   </div>
-  <div class="summary">音響モデルが 15.8KB という小ささで動く、日本語専用の音声合成エンジン。試作版として GitHub で公開されている。</div>
+  <div class="summary">Three.js でクレイアニメ風の質感を再現する GitHub リポジトリ。Hacker News で 661 ポイントを集めた。</div>
   <div class="key-points">
     <ul>
-      <li>音響モデルは 15.8KB</li>
-      <li>日本語専用に絞ることで軽量化を図った試作版</li>
+      <li>Three.js ベースの表現</li>
+      <li>HN 661 ポイントで当日 4 位</li>
     </ul>
   </div>
   <div class="meta">
     <span>GitHub</span>
+    <span class="engagement">▲ 661</span>
     <span>⏱ 3 min read</span>
-    <span>2026-12-27</span>
+    <span>2026-12-29</span>
   </div>
 </div>
 <div class="card">
   <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
+    <span class="tag tag-ai">AI</span>
     <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://dither-lang.netlify.app/">Dither: クリエイティブコーディング向けプログラミング言語</a></h3>
+    <h3><a href="https://github.com/facebookresearch/stem-fission">Stem Fission：音源分離モデルを Meta Research が公開</a></h3>
   </div>
-  <div class="summary">クリエイティブコーディングを目的としたプログラミング言語 Dither が公開され、HN で 188 ポイントを集めた。</div>
+  <div class="summary">facebookresearch が音源分離モデル Stem Fission を GitHub で公開した。Show HN に投稿され、72 ポイントを獲得した。</div>
   <div class="key-points">
     <ul>
-      <li>公式サイトで言語を紹介</li>
-      <li>HN で 188 ポイント</li>
+      <li>facebookresearch 配下のリポジトリ</li>
+      <li>Show HN で 72 ポイント</li>
     </ul>
   </div>
   <div class="meta">
-    <span>dither-lang.netlify.app</span>
-    <span class="engagement">▲ 188</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-27</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-oss">OSS</span>
-    <span class="content-type">🛠 ツール</span>
-    <h3><a href="https://tinyapps.org/">Tinyapps.org: 1.44MB 未満の Windows・Mac ソフトを集めたカタログ</a></h3>
-  </div>
-  <div class="summary">フロッピー 1 枚（1.44MB）に収まる小さな Windows・Mac 用ソフトを集めたカタログ。</div>
-  <div class="key-points">
-    <ul>
-      <li>対象は 1.44MB 未満のソフトウェア</li>
-      <li>HN で 310 ポイント</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>tinyapps.org</span>
-    <span class="engagement">▲ 310</span>
-    <span>⏱ 3 min read</span>
-    <span>2026-12-27</span>
+    <span>GitHub</span>
+    <span class="engagement">▲ 72</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-29</span>
   </div>
 </div>
 </div>
@@ -375,38 +328,38 @@
 <div class="quick-link">
   <span class="tag tag-security">Security</span>
   <a href="https://eprint.iacr.org/2026/3595">New Collision Attacks on SHA-512</a>
-  <span class="quick-summary">— IACR ePrint に SHA-512 への新しい衝突攻撃の論文が掲載（HN 530 ポイント）。</span>
+  <span class="quick-summary">— IACR ePrint に SHA-512 への新しい衝突攻撃の論文が登録された（詳細は未確認）。</span>
   <span class="meta">IACR ePrint</span>
 </div>
 <div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://xorvoid.com/lockfree_programming_a_mental_model.html">Lockfree Programming: A Mental Model</a>
+  <span class="quick-summary">— ロックフリープログラミングを考えるための心的モデルの解説。</span>
+  <span class="meta">xorvoid.com</span>
+</div>
+<div class="quick-link">
   <span class="tag tag-oss">OSS</span>
-  <a href="https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/">Windows 3.1 source code leaked</a>
-  <span class="quick-summary">— Windows 3.1 のソースコード流出が報じられた。</span>
+  <a href="https://www.undeadly.org/cgi?action=article;sid=20261227194742">Game of Trees が OpenBSD base に移行</a>
+  <span class="quick-summary">— ports から削除され、基本システムに入った。</span>
+  <span class="meta">undeadly.org</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/">Windows 3.1 のソースコード流出</a>
+  <span class="quick-summary">— OSnews が報じた。Lobsters で 55 点。</span>
   <span class="meta">OSnews</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-ai">AI</span>
-  <a href="https://www.nippon.com/en/articles/-/58275">Japan's word of the year is 'gyurareru'</a>
-  <span class="quick-summary">— AI に仕事を奪われることを指す語が日本の流行語に（HN 497 ポイント）。</span>
-  <span class="meta">nippon.com</span>
+  <span class="tag tag-security">Security</span>
+  <a href="https://japan.cnet.com/article/35257116/">デジタル庁、個人情報約 6.1 万件が漏えいか</a>
+  <span class="quick-summary">— マイナポータルとは別件。</span>
+  <span class="meta">CNET Japan</span>
 </div>
 <div class="quick-link">
-  <span class="tag tag-product">Product</span>
-  <a href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de">AI debt insurance cost surges to record level</a>
-  <span class="quick-summary">— AI 関連債務の保険コストが過去最高に。</span>
-  <span class="meta">Financial Times</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-dev">Dev</span>
-  <a href="https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/">Rust's LLM policy doesn't work</a>
-  <span class="quick-summary">— Rust の LLM 利用ポリシーは機能しないという批判。</span>
-  <span class="meta">txt.ltdk.xyz</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-dev">Dev</span>
-  <a href="https://shkspr.mobi/blog/2026/12/goodbye-world-a-funeral-for-coding/">"Goodbye, World!" A funeral for coding</a>
-  <span class="quick-summary">— コーディングの葬式と題した風刺的エッセイ。</span>
-  <span class="meta">shkspr.mobi</span>
+  <span class="tag tag-security">Security</span>
+  <a href="https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html">中国のパスポート発行証明書に脆弱な RSA 鍵</a>
+  <span class="quick-summary">— hboeck の解析記事。Lobsters で 81 点。</span>
+  <span class="meta">hboeck.de</span>
 </div>
 </div>
 
