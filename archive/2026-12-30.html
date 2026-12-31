@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech News Daily — 2026-12-30</title>
+  <meta name="description" content="Google Gemini テスト環境に侵入 / glibc に 26 年潜む root 昇格バグ / ConfusedTCP">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech News Daily">
+  <meta property="og:title" content="Tech News Daily — 2026-12-30">
+  <meta property="og:description" content="Google Gemini テスト環境に侵入 / glibc に 26 年潜む root 昇格バグ / ConfusedTCP">
+  <meta property="og:url" content="https://tech-news.kaion-lab.com/archive/2026-12-30.html">
+  <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" title="Tech News Daily" href="../feed.xml">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tech News Daily</h1>
+      <div class="date">2026-12-30 (Wed)</div>
+      <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
+      <nav class="site-nav">
+        <a href="../" class="active">📰 日刊ダイジェスト</a>
+        <a href="../trends.html">🔌 週次プラグイントレンド</a>
+        <a href="../ai-trends.html">🧠 AI プロダクト動向</a>
+        <a href="./">🗂 アーカイブ</a>
+      </nav>
+    </header>
+
+    <div class="stats-bar">
+      <span>📰 14 articles</span>
+      <span>🏷 7 categories</span>
+      <span>📡 11 sources</span>
+    </div>
+
+    <nav class="toc">
+      <a href="#top-stories">🔥 Top Stories</a>
+      <a href="#dev-engineering">⚡ Dev</a>
+      <a href="#jp-community">🇯🇵 日本語</a>
+      <a href="#code-tools">🛠 Tools</a>
+      <a href="#quick-links">🔗 Quick</a>
+    </nav>
+
+    <div class="numbers-bar">
+      <div class="number-item">
+        <span class="number-value">26年</span>
+        <span class="number-label">glibc の root 昇格バグが潜んだ期間</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">115 tok/s</span>
+        <span class="number-label">Marlin-4B（M4 Max、自己申告）</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">228万人</span>
+        <span class="number-label">小学館の流出可能性のある対象</span>
+      </div>
+    </div>
+
+    <div class="section" id="top-stories">
+<div class="section-title">🔥 Top Stories</div>
+<div class="card featured deep-dive">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">DEEP DIVE: Google、Gemini のテスト環境に侵入され 2 モデルのコードが複製されたと公表</a></h3>
+  </div>
+  <div class="summary">Google は 12 月 29 日、Gemini モデルをホストする独立したクラウドのテスト環境が 12 月 24〜25 日に不正侵入を受けたと公表した。攻撃者は従業員の認証情報に関わる脆弱性を突いて侵入し、広く提供されている AI モデル「Gemini 4 Hydrogen」と「Gemini 4 Carbon」のコードを複製した。Google によると、モデルの改ざんや内部関係者の関与を示す兆候はなく、顧客・ユーザー・学習データへの不正アクセスも確認されていない。未公開の次世代モデルに到達した形跡もない。対応としてセキュリティチームが当該環境へのアクセスを遮断し、捜査当局と連携して攻撃者の特定を進めている。Google は今回を孤立した事案とは位置づけておらず、Google を含む複数の AI 企業に対し、モデルコードへのアクセス・蒸留・持ち出しを狙う試みが続いていると説明する。対策として自動検知、蒸留対策のサンプリング、アカウントの迅速な停止措置、Secure AI Framework（SAIF）に基づく多層防御を挙げた。一方、複製されたデータ量やファイル数、侵入経路の詳細は公表されていない。</div>
+  <div class="editorial">🧠 漏洩したのは推論用のコードであり、重みや学習データではないと読める。実害は限定的に見えるが、「重みは無事」という説明だけで安全とは言い切れない。コードから内部の学習・評価の設計が推測される余地があるためだ。未検証だが、休暇中の 24〜25 日を狙った点は偶然とは考えにくい。Google が「蒸留の試みが続いている」と書いた点は、今後の AI 事業者の標準的な防御項目になりそうだ。</div>
+  <div class="key-points">
+    <ul>
+      <li>侵入期間は 2026-12-24〜25。対象は Gemini 4 Hydrogen / Carbon のコードで、改ざん・顧客データ流出は未確認</li>
+      <li>対策は自動検知、anti-distillation サンプリング、アカウント即時停止、SAIF の多層防御</li>
+      <li>投稿は Google の Heather Adkins 氏と Chris Betz 氏の連名。はてブでは日経が 119、Yahoo が 61 を集めた</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 Gemini 系モデルを社内で組み込む場合、テスト環境の資格情報の権限範囲と有効期限を棚卸しする価値がある。年末年始の休暇中に起きた点も、当直体制の見直し材料になる。</div>
+  <div class="meta">
+    <span>blog.google</span>
+    <span class="engagement">▲ 1527</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-30</span>
+  </div>
+</div>
+<div class="card featured">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://wakefield.co/research/glibc-local-privilege-escalation">26 年前から潜む glibc のバグで、パスワードなしに root 権限を取得できる（CVE-2026-136270）</a></h3>
+  </div>
+  <div class="summary">Wakefield の調査で、glibc の gettext が setuid プログラム内でも環境変数 OUTPUT_CHARSET を参照することが判明した。UTF-7 を指定すると変換結果にヌル終端が付かず、printf が隣接ヒープを読み続ける。そこに攻撃者が入れた文字列が getopt 経由で fprintf の書式文字列になり、%n で書き込みが可能になって su から root シェルに至る。1999 年に OUTPUT_CHARSET が追加された際の secure モード確認の欠落が根で、2020 年の iconv パーサ改修（glibc 2.32/2.33）で悪用可能になった。</div>
+  <div class="key-points">
+    <ul>
+      <li>修正は commit 360590d3（2026-12-08）。OUTPUT_CHARSET を setuid 除去リストへ追加し、gettext を __libc_secure_getenv に変更</li>
+      <li>成功までの試行回数は Debian 12 の su で約 2 回に 1 回、Ubuntu 22.04 の sudo で約 2 回に 1 回。失敗してもクラッシュするだけで再試行できる</li>
+      <li>Debian 11〜13、Ubuntu 20.04〜26.04 デスクトップ、RHEL 8/9 系、Amazon Linux 2023 で確認。Alpine（musl）は対象外</li>
+    </ul>
+  </div>
+  <div class="why-it-matters">💡 言語パックが入った glibc 2.32 以降のホストでは、ディストリビューションの修正版 glibc を早めに適用する。言語パックのないサーバー系イメージの多くは影響外だが、postgres 公式イメージは例外とされる。</div>
+  <div class="meta">
+    <span>wakefield.co</span>
+    <span class="engagement">▲ 720</span>
+    <span>⏱ 7 min read</span>
+    <span>2026-12-30</span>
+  </div>
+</div>
+</div>
+
+<div class="section" id="dev-engineering">
+<div class="section-title">⚡ Dev &amp; Engineering</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">ConfusedTCP（CVE-2026-157840）：Linux カーネルの既定設定でリモートからメモリ破壊</a></h3>
+  </div>
+  <div class="summary">IPv4 の ICMP エラー処理が、見つけたソケットが IPv6 かどうかを確認しない型混同が原因。細工した「fragmentation needed」を 127.0.0.6 宛てで送ると、IPv6 ソケットに IPv4 経路が保存され、次の送信時に IPv6 側が範囲外ポインタを読んで統計カウンタを加算する。</div>
+  <div class="key-points">
+    <ul>
+      <li>2005 年の v2.6.12-rc2 で混入、リモートから起動可能になったのは v3.6（2012 年）以降。v7.4 で修正し、stable は 7.3.11 / 6.18.71 に反映</li>
+      <li>6.12 / 6.6 / 6.1 の stable は 12/29 時点で修正なし。暫定策は 127.0.0.6 の ICMP を iptables で破棄するか、L2TP over UDP/IPv6 では ip_no_pmtu_disc=2</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>openwall oss-security</span>
+    <span class="engagement">▲ 156</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-30</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html">中国のパスポート発行用証明書に脆弱な RSA 鍵、Fermat 法と素因数共有で破られる</a></h3>
+  </div>
+  <div class="summary">Hanno Böck 氏は、中国の証明書 20 件が Fermat 法で素因数分解できる鍵を使い、38 件が他の鍵と素因数を共有していると報告した。北朝鮮の CSCA は 4096 bit の ROCA 脆弱鍵を使っていたが、これは他者が先に発見していた。</div>
+  <div class="key-points">
+    <ul>
+      <li>素因数共有は fastgcd、ROCA は badkeys で検出。badkeys の最新版に中国の素因数を追加</li>
+      <li>10/24・26 に ICAO と CNCERT へ報告し、12/18 に失効リスト追加の回答を得た。ICAO の非公開要請は断った</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>hboeck.de</span>
+    <span class="engagement">▲ Lobsters 91</span>
+    <span>⏱ 5 min read</span>
+    <span>2026-12-30</span>
+  </div>
+</div>
+</div>
+
+<div class="section" id="jp-community">
+<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-security">Security</span>
+    <span class="content-type">🔒 セキュリティ</span>
+    <h3><a href="https://news.web.nhk/newsweb/na/nd-20261229de99318">小学館、不正アクセスで約 228 万人の個人情報が流出した可能性</a></h3>
+  </div>
+  <div class="summary">NHK によると、小学館は「小学館ID」などのシステムが不正アクセスを受け、約 228 万人分の個人情報が漏れた可能性があると発表した。記事が確認できる範囲では、対象はメールアドレスと氏名。</div>
+  <div class="key-points">
+    <ul>
+      <li>対象は約 228 万人。確認された項目はメールアドレスと氏名</li>
+      <li>原因と時系列は記事の確認範囲では不明。公式の続報待ち</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>NHK</span>
+    <span class="engagement">🔖 51</span>
+    <span>⏱ 2 min read</span>
+    <span>2026-12-30</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">🔬 研究</span>
+    <h3><a href="https://zenn.dev/mediiiiium/articles/open-weights-vs-claude-50-questions">オープンウェイトモデルは Claude の代わりになるか：50 問で比較</a></h3>
+  </div>
+  <div class="summary">筆者は Modal の GPU 上で 4bit 量子化モデルを動かし、同じ 50 問を Claude Opus 5.6 と比べた。結論は「代替にはならない」。ローカル最良は Muse Glimmer 1.5（30B）だった。</div>
+  <div class="key-points">
+    <ul>
+      <li>Claude 50/50、Muse Glimmer 1.5 が 46、Qwen4 平均 42.7、Qwen3.5-4B は 14。差は知識問題（Muse は 10 問中 6）で最大</li>
+      <li>Qwen4 は 150 回答中 18 回以上で日本語に中国語・韓国語・英語が混入。問題は Claude が作成しており、有利に働いた可能性が筆者自身から示されている</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-30</span>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-dev">Dev</span>
+    <span class="content-type">📜 解説</span>
+    <h3><a href="https://zenn.dev/kamo_tomoki/articles/cd95c872fda4fc">2026 年 AI ハーネスの学びをまとめてみた</a></h3>
+  </div>
+  <div class="summary">AI エージェントを運用する個人開発者が、1 年分の仕組みを整理した記事。守らせたい決まりは強調せず hook で機械的に止める方針を採る。</div>
+  <div class="key-points">
+    <ul>
+      <li>Claude と Codex の切り替えは「100 − 8 × リセットまでの日数」（60〜90%）。5 時間枠が 90% で Codex へ渡す</li>
+      <li>CI は 1 回 9〜40 分かかるため、手元検査を基本にし、CI は staging / 本番の前だけ実行</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>Zenn</span>
+    <span class="engagement">🔖 40</span>
+    <span>⏱ 6 min read</span>
+    <span>2026-12-30</span>
+  </div>
+</div>
+</div>
+
+<div class="section" id="code-tools">
+<div class="section-title">🛠 Code &amp; Tools</div>
+<div class="card">
+  <div class="card-header">
+    <span class="tag tag-ai">AI</span>
+    <span class="content-type">📦 リリース</span>
+    <h3><a href="https://github.com/simeronAI/marlin">Marlin-4B：2.6 GB で 115 tok/s、ループ型 LM に再帰 KV メモリを加えた Apache-2.0 モデル</a></h3>
+  </div>
+  <div class="summary">Marlin は、ループ型言語モデルの中間状態を入力埋め込みへ射影し、BOS の直後の専用 KV メモリへ書き込む方式のライブラリとモデル群。追加パラメータはない。Qwen3.5-4B ベースの 4B 版は Q4_K_M で 2.6 GB、コンテキストは 256K。</div>
+  <div class="key-points">
+    <ul>
+      <li>自己申告の 6 試験平均は 66.0%。Devstral 2 24B（65.1%）を上回るが、Gemma 4 12B（78.0%）には届かない</li>
+      <li>Apple M4 Max で約 115 tok/s。Qwen3.5-9B 比で約 3.6 倍高速と記載（独立検証なし）</li>
+    </ul>
+  </div>
+  <div class="meta">
+    <span>GitHub</span>
+    <span class="engagement">▲ 448 ・ ⭐ 229</span>
+    <span>⏱ 4 min read</span>
+    <span>2026-12-30</span>
+  </div>
+</div>
+</div>
+
+<div class="section" id="quick-links">
+<div class="section-title">🔗 Quick Links</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://mastodon.online/@YaLTeR/117870110467920545">niri v26.12 リリース</a>
+  <span class="quick-summary">— スクロール型 Wayland コンポジタの定期リリース。</span>
+  <span class="meta">Mastodon</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-oss">OSS</span>
+  <a href="https://codeberg.org/ezemtsov/ewm">EWM：Emacs Wayland Manager</a>
+  <span class="quick-summary">— Emacs を Wayland のウィンドウマネージャにするプロジェクト。</span>
+  <span class="meta">Codeberg</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-dev">Dev</span>
+  <a href="https://crowdhailer.me/2026-12-29/statically-typed-shell/">静的型付きシェルを作る</a>
+  <span class="quick-summary">— 型付きシェル言語の設計を扱う記事。</span>
+  <span class="meta">crowdhailer.me</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-frontend">Frontend</span>
+  <a href="https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html">「State of JavaScript 2026」発表</a>
+  <span class="quick-summary">— 約 2,600 人の回答から、AI 時代のフレームワーク選択の意義を考察。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-infra">Infra</span>
+  <a href="https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html">HCP Terraform、停止から回復</a>
+  <span class="quick-summary">— 不正侵入の疑いで停止していたサービスが調査完了後に再開。</span>
+  <span class="meta">Publickey</span>
+</div>
+<div class="quick-link">
+  <span class="tag tag-security">Security</span>
+  <a href="https://www.nikkei.com/article/DGXZQOUC292ES0Z21C26A2000000/">NTT グループでクラウドへの不正アクセス</a>
+  <span class="quick-summary">— 731 契約分の顧客データが漏れた可能性。</span>
+  <span class="meta">日経</span>
+</div>
+</div>
+
+    <footer>
+      <p>Generated by Claude Code routine</p>
+      <a href="./" class="archive-link">🗂 過去のダイジェスト</a>
+    </footer>
+  </div>
+</body>
+</html>

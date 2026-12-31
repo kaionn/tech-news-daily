@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2026-12-30</title>
-  <meta name="description" content="Google Gemini テスト環境に侵入 / glibc に 26 年潜む root 昇格バグ / ConfusedTCP">
+  <title>Tech News Daily — 2026-12-31</title>
+  <meta name="description" content="Ladybird が Windows 向けα版 / NIST が RSA・ECC を 2032 年に原則禁止へ / CyberAgent が PR の人間レビューを 16% に">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2026-12-30">
-  <meta property="og:description" content="Google Gemini テスト環境に侵入 / glibc に 26 年潜む root 昇格バグ / ConfusedTCP">
+  <meta property="og:title" content="Tech News Daily — 2026-12-31">
+  <meta property="og:description" content="Ladybird が Windows 向けα版 / NIST が RSA・ECC を 2032 年に原則禁止へ / CyberAgent が PR の人間レビューを 16% に">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2026-12-30 (Wed)</div>
+      <div class="date">2026-12-31 (Thu)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -33,9 +33,9 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 14 articles</span>
-      <span>🏷 7 categories</span>
-      <span>📡 11 sources</span>
+      <span>📰 19 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 15 sources</span>
     </div>
 
     <nav class="toc">
@@ -48,238 +48,359 @@
 
     <div class="numbers-bar">
       <div class="number-item">
-        <span class="number-value">26年</span>
-        <span class="number-label">glibc の root 昇格バグが潜んだ期間</span>
+        <span class="number-value">64% → 16%</span>
+        <span class="number-label">CyberAgent の既存システムで、作者以外がレビューした PR の割合（7月→11月）</span>
       </div>
       <div class="number-item">
-        <span class="number-value">115 tok/s</span>
-        <span class="number-label">Marlin-4B（M4 Max、自己申告）</span>
+        <span class="number-value">2032</span>
+        <span class="number-label">NIST が量子脆弱な公開鍵暗号を原則禁止にする予定の年末</span>
       </div>
       <div class="number-item">
-        <span class="number-value">228万人</span>
-        <span class="number-label">小学館の流出可能性のある対象</span>
+        <span class="number-value">4.7x</span>
+        <span class="number-label">Bun 1.5 AOT コンパイラによる起動速度の最大向上</span>
       </div>
     </div>
 
     <div class="section" id="top-stories">
-<div class="section-title">🔥 Top Stories</div>
-<div class="card featured deep-dive">
-  <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">DEEP DIVE: Google、Gemini のテスト環境に侵入され 2 モデルのコードが複製されたと公表</a></h3>
-  </div>
-  <div class="summary">Google は 12 月 29 日、Gemini モデルをホストする独立したクラウドのテスト環境が 12 月 24〜25 日に不正侵入を受けたと公表した。攻撃者は従業員の認証情報に関わる脆弱性を突いて侵入し、広く提供されている AI モデル「Gemini 4 Hydrogen」と「Gemini 4 Carbon」のコードを複製した。Google によると、モデルの改ざんや内部関係者の関与を示す兆候はなく、顧客・ユーザー・学習データへの不正アクセスも確認されていない。未公開の次世代モデルに到達した形跡もない。対応としてセキュリティチームが当該環境へのアクセスを遮断し、捜査当局と連携して攻撃者の特定を進めている。Google は今回を孤立した事案とは位置づけておらず、Google を含む複数の AI 企業に対し、モデルコードへのアクセス・蒸留・持ち出しを狙う試みが続いていると説明する。対策として自動検知、蒸留対策のサンプリング、アカウントの迅速な停止措置、Secure AI Framework（SAIF）に基づく多層防御を挙げた。一方、複製されたデータ量やファイル数、侵入経路の詳細は公表されていない。</div>
-  <div class="editorial">🧠 漏洩したのは推論用のコードであり、重みや学習データではないと読める。実害は限定的に見えるが、「重みは無事」という説明だけで安全とは言い切れない。コードから内部の学習・評価の設計が推測される余地があるためだ。未検証だが、休暇中の 24〜25 日を狙った点は偶然とは考えにくい。Google が「蒸留の試みが続いている」と書いた点は、今後の AI 事業者の標準的な防御項目になりそうだ。</div>
-  <div class="key-points">
-    <ul>
-      <li>侵入期間は 2026-12-24〜25。対象は Gemini 4 Hydrogen / Carbon のコードで、改ざん・顧客データ流出は未確認</li>
-      <li>対策は自動検知、anti-distillation サンプリング、アカウント即時停止、SAIF の多層防御</li>
-      <li>投稿は Google の Heather Adkins 氏と Chris Betz 氏の連名。はてブでは日経が 119、Yahoo が 61 を集めた</li>
-    </ul>
-  </div>
-  <div class="why-it-matters">💡 Gemini 系モデルを社内で組み込む場合、テスト環境の資格情報の権限範囲と有効期限を棚卸しする価値がある。年末年始の休暇中に起きた点も、当直体制の見直し材料になる。</div>
-  <div class="meta">
-    <span>blog.google</span>
-    <span class="engagement">▲ 1527</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-12-30</span>
-  </div>
-</div>
-<div class="card featured">
-  <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://wakefield.co/research/glibc-local-privilege-escalation">26 年前から潜む glibc のバグで、パスワードなしに root 権限を取得できる（CVE-2026-136270）</a></h3>
-  </div>
-  <div class="summary">Wakefield の調査で、glibc の gettext が setuid プログラム内でも環境変数 OUTPUT_CHARSET を参照することが判明した。UTF-7 を指定すると変換結果にヌル終端が付かず、printf が隣接ヒープを読み続ける。そこに攻撃者が入れた文字列が getopt 経由で fprintf の書式文字列になり、%n で書き込みが可能になって su から root シェルに至る。1999 年に OUTPUT_CHARSET が追加された際の secure モード確認の欠落が根で、2020 年の iconv パーサ改修（glibc 2.32/2.33）で悪用可能になった。</div>
-  <div class="key-points">
-    <ul>
-      <li>修正は commit 360590d3（2026-12-08）。OUTPUT_CHARSET を setuid 除去リストへ追加し、gettext を __libc_secure_getenv に変更</li>
-      <li>成功までの試行回数は Debian 12 の su で約 2 回に 1 回、Ubuntu 22.04 の sudo で約 2 回に 1 回。失敗してもクラッシュするだけで再試行できる</li>
-      <li>Debian 11〜13、Ubuntu 20.04〜26.04 デスクトップ、RHEL 8/9 系、Amazon Linux 2023 で確認。Alpine（musl）は対象外</li>
-    </ul>
-  </div>
-  <div class="why-it-matters">💡 言語パックが入った glibc 2.32 以降のホストでは、ディストリビューションの修正版 glibc を早めに適用する。言語パックのないサーバー系イメージの多くは影響外だが、postgres 公式イメージは例外とされる。</div>
-  <div class="meta">
-    <span>wakefield.co</span>
-    <span class="engagement">▲ 720</span>
-    <span>⏱ 7 min read</span>
-    <span>2026-12-30</span>
-  </div>
-</div>
-</div>
+      <div class="section-title">🔥 Top Stories</div>
 
-<div class="section" id="dev-engineering">
-<div class="section-title">⚡ Dev &amp; Engineering</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://www.openwall.com/lists/oss-security/2026/12/29/9">ConfusedTCP（CVE-2026-157840）：Linux カーネルの既定設定でリモートからメモリ破壊</a></h3>
-  </div>
-  <div class="summary">IPv4 の ICMP エラー処理が、見つけたソケットが IPv6 かどうかを確認しない型混同が原因。細工した「fragmentation needed」を 127.0.0.6 宛てで送ると、IPv6 ソケットに IPv4 経路が保存され、次の送信時に IPv6 側が範囲外ポインタを読んで統計カウンタを加算する。</div>
-  <div class="key-points">
-    <ul>
-      <li>2005 年の v2.6.12-rc2 で混入、リモートから起動可能になったのは v3.6（2012 年）以降。v7.4 で修正し、stable は 7.3.11 / 6.18.71 に反映</li>
-      <li>6.12 / 6.6 / 6.1 の stable は 12/29 時点で修正なし。暫定策は 127.0.0.6 の ICMP を iptables で破棄するか、L2TP over UDP/IPv6 では ip_no_pmtu_disc=2</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>openwall oss-security</span>
-    <span class="engagement">▲ 156</span>
-    <span>⏱ 5 min read</span>
-    <span>2026-12-30</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html">中国のパスポート発行用証明書に脆弱な RSA 鍵、Fermat 法と素因数共有で破られる</a></h3>
-  </div>
-  <div class="summary">Hanno Böck 氏は、中国の証明書 20 件が Fermat 法で素因数分解できる鍵を使い、38 件が他の鍵と素因数を共有していると報告した。北朝鮮の CSCA は 4096 bit の ROCA 脆弱鍵を使っていたが、これは他者が先に発見していた。</div>
-  <div class="key-points">
-    <ul>
-      <li>素因数共有は fastgcd、ROCA は badkeys で検出。badkeys の最新版に中国の素因数を追加</li>
-      <li>10/24・26 に ICAO と CNCERT へ報告し、12/18 に失効リスト追加の回答を得た。ICAO の非公開要請は断った</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>hboeck.de</span>
-    <span class="engagement">▲ Lobsters 91</span>
-    <span>⏱ 5 min read</span>
-    <span>2026-12-30</span>
-  </div>
-</div>
-</div>
+      <div class="card featured deep-dive">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://ladybird.org/posts/windows-alpha/">DEEP DIVE: Ladybird が Windows 向けアルファ版を公開、当初計画を前倒し</a></h3>
+        </div>
+        <div class="summary">独立系ブラウザエンジン Ladybird が 12 月 30 日、Windows 向けアルファ版（バージョン 2026.53.0 から）を公開した。Ladybird は既存ブラウザのエンジンを流用せず、ゼロから実装を進めてきたプロジェクトで、これまで macOS と Linux が対象だった。Windows 版は当初もっと先の予定だったが、ユーザーからの要望が多く前倒しされた。実装は Windows ネイティブで、描画に Direct3D を使い、動画は GPU でデコードする。Web コンテンツはサンドボックス内で動き、スペルチェックやメディアコントロールといった Windows の標準機能とも連携する。新バージョンの自動ダウンロードと自動インストールにも対応した。対象は x64 PC のみで、3 プラットフォームの中で最も新しいため、macOS や Linux にない不具合が残りうる。開発チームはアルファ版にセキュリティ上の保証はないと明記している。ブラウザ内から壊れたサイトを報告でき、クラッシュ後はレポートの内容を確認して送信の可否を選べる。アルファの最初の 1 か月間に集まった報告が多くの問題の修正につながったという。開発資金はスポンサーと寄付で賄われ、開発者はフルタイムで作業している。</div>
+        <div class="editorial">🧠 Windows はブラウザ利用者の最大母集団であり、対応によって不具合報告と互換性テストの母数が増える。報告機能がブラウザに組み込まれている点は、広告収入に頼らない小規模チームがサイト互換性を詰める手段として合理的だ。ただし x64 のみ・セキュリティ保証なしのアルファである以上、実運用への投入は時期尚早で、Windows 版の品質は数か月後の報告の減り方で判断したい。</div>
+        <div class="key-points">
+          <ul>
+            <li>バージョン 2026.53.0 から。Direct3D 描画と GPU 動画デコードを備えるネイティブビルド</li>
+            <li>macOS・Linux 版と同じエンジンを使うネイティブ実装。Web コンテンツはサンドボックス内で動く</li>
+            <li>対応は x64 PC のみ。自動更新あり、セキュリティ保証なし</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 Chromium・Gecko・WebKit 以外のエンジンでの表示確認が Windows でもできるようになるため、自社サイトの標準準拠を試す環境として入れておく価値がある。</div>
+        <div class="meta">
+          <span>Ladybird</span>
+          <span class="engagement">▲ 893</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
 
-<div class="section" id="jp-community">
-<div class="section-title">🇯🇵 日本語テックコミュニティ</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-security">Security</span>
-    <span class="content-type">🔒 セキュリティ</span>
-    <h3><a href="https://news.web.nhk/newsweb/na/nd-20261229de99318">小学館、不正アクセスで約 228 万人の個人情報が流出した可能性</a></h3>
-  </div>
-  <div class="summary">NHK によると、小学館は「小学館ID」などのシステムが不正アクセスを受け、約 228 万人分の個人情報が漏れた可能性があると発表した。記事が確認できる範囲では、対象はメールアドレスと氏名。</div>
-  <div class="key-points">
-    <ul>
-      <li>対象は約 228 万人。確認された項目はメールアドレスと氏名</li>
-      <li>原因と時系列は記事の確認範囲では不明。公式の続報待ち</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>NHK</span>
-    <span class="engagement">🔖 51</span>
-    <span>⏱ 2 min read</span>
-    <span>2026-12-30</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-ai">AI</span>
-    <span class="content-type">🔬 研究</span>
-    <h3><a href="https://zenn.dev/mediiiiium/articles/open-weights-vs-claude-50-questions">オープンウェイトモデルは Claude の代わりになるか：50 問で比較</a></h3>
-  </div>
-  <div class="summary">筆者は Modal の GPU 上で 4bit 量子化モデルを動かし、同じ 50 問を Claude Opus 5.6 と比べた。結論は「代替にはならない」。ローカル最良は Muse Glimmer 1.5（30B）だった。</div>
-  <div class="key-points">
-    <ul>
-      <li>Claude 50/50、Muse Glimmer 1.5 が 46、Qwen4 平均 42.7、Qwen3.5-4B は 14。差は知識問題（Muse は 10 問中 6）で最大</li>
-      <li>Qwen4 は 150 回答中 18 回以上で日本語に中国語・韓国語・英語が混入。問題は Claude が作成しており、有利に働いた可能性が筆者自身から示されている</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Zenn</span>
-    <span>⏱ 6 min read</span>
-    <span>2026-12-30</span>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-dev">Dev</span>
-    <span class="content-type">📜 解説</span>
-    <h3><a href="https://zenn.dev/kamo_tomoki/articles/cd95c872fda4fc">2026 年 AI ハーネスの学びをまとめてみた</a></h3>
-  </div>
-  <div class="summary">AI エージェントを運用する個人開発者が、1 年分の仕組みを整理した記事。守らせたい決まりは強調せず hook で機械的に止める方針を採る。</div>
-  <div class="key-points">
-    <ul>
-      <li>Claude と Codex の切り替えは「100 − 8 × リセットまでの日数」（60〜90%）。5 時間枠が 90% で Codex へ渡す</li>
-      <li>CI は 1 回 9〜40 分かかるため、手元検査を基本にし、CI は staging / 本番の前だけ実行</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>Zenn</span>
-    <span class="engagement">🔖 40</span>
-    <span>⏱ 6 min read</span>
-    <span>2026-12-30</span>
-  </div>
-</div>
-</div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://csrc.nist.gov/projects/crypto-transitions">NIST が暗号アルゴリズム移行ページを更新、RSA・ECC は 2032 年末に原則禁止へ</a></h3>
+        </div>
+        <div class="summary">NIST は 12 月 30 日に暗号アルゴリズム移行ページを更新し、量子コンピュータの実用化と従来型公開鍵暗号への解読進展を理由に、耐量子暗号（PQC）への移行期限を示した。P-256 や Ed25519 など 384 ビット未満の ECC 曲線は現時点で非推奨で、2027 年末以降は原則禁止となる。RSA や P-384 以上の ECC は 2028 年末以降に非推奨、2032 年末以降に原則禁止となる計画だ。同日、米政府が耐量子暗号に関する共同声明の続報を NSA のサイトで公表し、Hacker News で議論になった。</div>
+        <div class="key-points">
+          <ul>
+            <li>移行先は ML-KEM（FIPS 203）、ML-DSA（FIPS 204）、SLH-DSA（FIPS 205）</li>
+            <li>2027 年末: 384 ビット未満の ECC 曲線を原則禁止（署名検証など既存データの扱いを除く）</li>
+            <li>2028 年末: RSA と P-384 以上の ECC が非推奨に。2032 年末に原則禁止の予定</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 TLS 証明書や署名鍵に Ed25519・P-256 を使っているなら、2027 年末までに ML-DSA 等への移行計画を立てる必要がある。</div>
+        <div class="meta">
+          <span>NIST</span>
+          <span class="engagement">▲ 244</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
 
-<div class="section" id="code-tools">
-<div class="section-title">🛠 Code &amp; Tools</div>
-<div class="card">
-  <div class="card-header">
-    <span class="tag tag-ai">AI</span>
-    <span class="content-type">📦 リリース</span>
-    <h3><a href="https://github.com/simeronAI/marlin">Marlin-4B：2.6 GB で 115 tok/s、ループ型 LM に再帰 KV メモリを加えた Apache-2.0 モデル</a></h3>
-  </div>
-  <div class="summary">Marlin は、ループ型言語モデルの中間状態を入力埋め込みへ射影し、BOS の直後の専用 KV メモリへ書き込む方式のライブラリとモデル群。追加パラメータはない。Qwen3.5-4B ベースの 4B 版は Q4_K_M で 2.6 GB、コンテキストは 256K。</div>
-  <div class="key-points">
-    <ul>
-      <li>自己申告の 6 試験平均は 66.0%。Devstral 2 24B（65.1%）を上回るが、Gemma 4 12B（78.0%）には届かない</li>
-      <li>Apple M4 Max で約 115 tok/s。Qwen3.5-9B 比で約 3.6 倍高速と記載（独立検証なし）</li>
-    </ul>
-  </div>
-  <div class="meta">
-    <span>GitHub</span>
-    <span class="engagement">▲ 448 ・ ⭐ 229</span>
-    <span>⏱ 4 min read</span>
-    <span>2026-12-30</span>
-  </div>
-</div>
-</div>
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://developers.cyberagent.co.jp/blog/archives/68357/">CyberAgent、AI に実装を任せるためコードレビューを再設計。人間のレビュー率は 64% から 16% へ</a></h3>
+        </div>
+        <div class="summary">CyberAgent の開発部門は、AI が実装する前提でコードレビューを設計し直した。対象はネットワークで閉じた社内業務システムと新規 Web プロダクトで、小規模チームが素早くロールバックできる環境に限る。既存の社内システムでは、作者以外がレビューした PR が 7 月の 64% から 11 月には 16% に減った。人間は機能仕様と計画をまとめた HTML を承認するだけで、実装からマージまでは AI が担う。インフラの Terraform 変更だけは影響が大きく戻しにくいため、人間のレビューを残している。</div>
+        <div class="key-points">
+          <ul>
+            <li>月間の feat PR は 4 月の 73 件から 11 月の 333 件に増加（約 4.5 倍）</li>
+            <li>レビュー前に lefthook・リンタ・SAST を走らせ、AI が lint 設定を緩められないようフックで変更を拒否する</li>
+            <li>マージ済み PR のリバート率は 6〜8 月が 0.49%（1,847 件）、9〜11 月が 0.34%（2,620 件）</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 AI 実装を増やすなら、レビュー担当を増やすより先に静的検査と自動検証を前倒しで整えるほうが効く。ただし著者自身が、PR 粒度の変化で前後比較は厳密でないと断っている。</div>
+        <div class="meta">
+          <span>CyberAgent Developers Blog</span>
+          <span class="engagement">🔖 73</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-15</span>
+        </div>
+      </div>
+    </div>
 
-<div class="section" id="quick-links">
-<div class="section-title">🔗 Quick Links</div>
-<div class="quick-link">
-  <span class="tag tag-oss">OSS</span>
-  <a href="https://mastodon.online/@YaLTeR/117870110467920545">niri v26.12 リリース</a>
-  <span class="quick-summary">— スクロール型 Wayland コンポジタの定期リリース。</span>
-  <span class="meta">Mastodon</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-oss">OSS</span>
-  <a href="https://codeberg.org/ezemtsov/ewm">EWM：Emacs Wayland Manager</a>
-  <span class="quick-summary">— Emacs を Wayland のウィンドウマネージャにするプロジェクト。</span>
-  <span class="meta">Codeberg</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-dev">Dev</span>
-  <a href="https://crowdhailer.me/2026-12-29/statically-typed-shell/">静的型付きシェルを作る</a>
-  <span class="quick-summary">— 型付きシェル言語の設計を扱う記事。</span>
-  <span class="meta">crowdhailer.me</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-frontend">Frontend</span>
-  <a href="https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html">「State of JavaScript 2026」発表</a>
-  <span class="quick-summary">— 約 2,600 人の回答から、AI 時代のフレームワーク選択の意義を考察。</span>
-  <span class="meta">Publickey</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-infra">Infra</span>
-  <a href="https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html">HCP Terraform、停止から回復</a>
-  <span class="quick-summary">— 不正侵入の疑いで停止していたサービスが調査完了後に再開。</span>
-  <span class="meta">Publickey</span>
-</div>
-<div class="quick-link">
-  <span class="tag tag-security">Security</span>
-  <a href="https://www.nikkei.com/article/DGXZQOUC292ES0Z21C26A2000000/">NTT グループでクラウドへの不正アクセス</a>
-  <span class="quick-summary">— 731 契約分の顧客データが漏れた可能性。</span>
-  <span class="meta">日経</span>
-</div>
-</div>
+    <div class="section" id="dev-engineering">
+      <div class="section-title">⚡ Dev &amp; Engineering</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html">Bun 1.5、JavaScript/TypeScript を機械語にコンパイルする AOT コンパイラを搭載</a></h3>
+        </div>
+        <div class="summary">Bun 1.5 は `bun compile` により、npm パッケージのコードを含む JavaScript/TypeScript を事前に機械語へ変換する。ウォームアップが要らないため、JIT 実行より起動が速い。Bun によれば Claude Code を AOT コンパイルしたところ、メモリと CPU の使用量が約 40% 減った。</div>
+        <div class="key-points">
+          <ul>
+            <li>JIT のウォームアップが不要になり、起動速度が最大 4.7 倍</li>
+            <li>アイドル時のサーバー CPU 使用率が 71〜91% 低下。gzip は 5 倍、Brotli は 30 倍高速化</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Publickey</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-21</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://gleam.run/news/banning-zerover-and-verifying-semver/">Gleam v1.20.0、v0 パッケージの公開を禁止し SemVer 違反を検査</a></h3>
+        </div>
+        <div class="summary">Gleam v1.20.0 では `gleam publish` が API の変更内容とバージョン番号の上げ方が合っているかを検査し、合わなければ警告する。v0 のパッケージは公開できなくなり、v1 以上が必須になった。依存関係の脆弱性を調べる `gleam audit` も加わった。</div>
+        <div class="key-points">
+          <ul>
+            <li>Erlang Ecosystem Foundation の CNA 勧告データを使い、未解決の勧告があると `gleam audit` が非ゼロで終了するため CI に組み込める</li>
+            <li>依存解決は Hex API ではなくリリースの tarball のメタデータを読み、レート制限を避ける</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Gleam</span>
+          <span class="engagement">▲ 85</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://www.jonathanlhuang.com/llms/">How LLMs work: バイグラムから Transformer までを図で追う解説</a></h3>
+        </div>
+        <div class="summary">「The capital of France is」から「Paris」を予測する 1 つの例で、バイグラムモデルから Transformer までを順に説明する。バイグラムは文脈を無視し、文脈を伸ばすと表が指数的に膨らむ点を示し、アテンションと MLP を重ねる構成へつなげる。例の数値は説明用の仮のもの。</div>
+        <div class="key-points">
+          <ul>
+            <li>GPT-2 のトークナイザは 50,257 トークン、最小モデルで 1 トークン 768 次元。GPT-3 は 12,288 次元・96 層</li>
+            <li>トークン化のため文字数の数え上げが苦手で、指示を長いプロンプトの後ろで繰り返すと効く理由も、因果マスクから説明される</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>jonathanlhuang.com</span>
+          <span class="engagement">▲ 722</span>
+          <span>⏱ 20 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-product">Product</span>
+          <span class="content-type">💰 ビジネス</span>
+          <h3><a href="https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline">IBM、コンサルティング部門で米国のビザ・永住権スポンサーを大半の職種で終了</a></h3>
+        </div>
+        <div class="summary">IBM は 11 月 10 日に方針変更を認め、対象社員は 12 月 31 日までに米国外のポジションへ移るか退社する必要がある。IBM は対象人数を公表していない。理由としては、技能労働者ビザの利用が複数年にわたり減っていること、人材の確保状況、顧客ニーズを挙げた。</div>
+        <div class="key-points">
+          <ul>
+            <li>IBM Consulting の従業員は世界で 15 万人超。移動を断った社員には 3 か月分の退職金が提示されたと報じられている</li>
+            <li>H-1B の社員は雇用終了後、最長 60 日の猶予が認められる場合がある</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>LawCommentary</span>
+          <span class="engagement">▲ 254</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="jp-community">
+      <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">👀 注目</span>
+          <h3><a href="https://qiita.com/magicant/items/bff8b34fe1d9093b020e">私の AGENTS.md を紹介します</a></h3>
+        </div>
+        <div class="summary">製品ごとのリポジトリ内 AGENTS.md では好みに合わないため、著者が個人用に作った AGENTS.md の中身を公開した記事。作業の前提確認、各ターン冒頭でのプロンプト解釈の表明、プッシュや PR 作成などの副作用に明示的な承認を求めるルール、日本語の文体指示を含む。</div>
+        <div class="key-points">
+          <ul>
+            <li>読み手の注意力がボトルネックという前提で、現状説明から始め、質問は一度に一つにする</li>
+            <li>文体の自己レビューは出力が遅くなるため採用せず、悪い例と良い例を AGENTS.md に直接書く</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Qiita</span>
+          <span class="engagement">🔖 224</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://zenn.dev/loglass/articles/acbc2877bf6d42">ワンタイムパスワードはフィッシングを防げないのに、パスキーはなぜ防げるのか</a></h3>
+        </div>
+        <div class="summary">TOTP は入力先のサイトを記録しないため、偽サイトが中継した番号を本物のサイトは区別できない。パスキーは RP ID に結び付き、ブラウザがドメインを検証する。Chrome の仮想認証器を使ったローカル検証で確かめている。</div>
+        <div class="key-points">
+          <ul>
+            <li>似たドメインの偽ページが本物の RP ID を指定すると SecurityError になり、認証器は呼ばれない</li>
+            <li>兄弟サブドメインはブラウザ検査を通るため、サーバー側で許可オリジンを厳密に列挙する必要がある</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://zenn.dev/harieshokunin/articles/terraform-destroy-staging-teardown">コスト削減のために Terraform destroy で検証環境を削除する：AI と組むときの落とし穴と分担</a></h3>
+        </div>
+        <div class="summary">約 1 年変更のなかった検証環境を terraform destroy で削除した記録。コマンドの実行は人間が行い、Claude には 1 コマンドずつ提案させて出力を照合した。</div>
+        <div class="key-points">
+          <ul>
+            <li>`-refresh=false` の plan は削除対象 94 件と出したが、実際は 201 件。リージョン未設定の「Invalid AWS Region」エラーが出力に埋もれていた</li>
+            <li>destroy 後も SSM パラメータや親ゾーンの NS レコードなどが残り、解消に約 5 日かかった</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Zenn</span>
+          <span>⏱ 7 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://blog.serverworks.co.jp/ops-agent-insident-investigation">AWS Ops Agent でインシデント調査を自律実行させてみた</a></h3>
+        </div>
+        <div class="summary">12 月 2 日に「AWS DevOps Agent」から改名された AWS Ops Agent を試した記事。環境変数が欠けた Lambda の KeyError に対し、24 時間以上空けた 2 回の調査で根本原因を特定した。</div>
+        <div class="key-points">
+          <ul>
+            <li>料金は 1 エージェント秒あたり $0.0083。平均約 8 分の調査で約 $3.98</li>
+            <li>調査後に GitHub Issue を自動作成する運用ルールは安定して動かず、チャットで手動依頼すれば作れた</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>Serverworks Blog</span>
+          <span class="engagement">🔖 12</span>
+          <span>⏱ 6 min read</span>
+          <span>2026-12-29</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="code-tools">
+      <div class="section-title">🛠 Code &amp; Tools</div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://www.tgk.dev/">Terminal Graphics Kit (tgk): ターミナルにチャートや Web ページを描画</a></h3>
+        </div>
+        <div class="summary">ピクセルをローカルまたは SSH 越しにターミナルへ流し込み、画像・チャート・ライブの Web ページを表示する CLI（`tg`）、Claude Code プラグイン、Rust ライブラリの 3 点セット。MIT ライセンスで macOS と Linux 向けに無償公開されている。</div>
+        <div class="key-points">
+          <ul>
+            <li>対応端末は Ghostty・kitty・iTerm2 など 6 種。変更したピクセルだけを送るので、アイドル時の CPU 使用はゼロ</li>
+            <li>Web コンテンツは Ladybird、GPU 描画は wgpu で処理。Claude Code プラグインは 2.1.339 以降が必要</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>tgk.dev</span>
+          <span class="engagement">▲ 105</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-oss">OSS</span>
+          <span class="content-type">🛠 ツール</span>
+          <h3><a href="https://gigazine.net/news/20261230-open-notebook/">Open Notebook: NotebookLM 風のノートツールをセルフホストできる OSS</a></h3>
+        </div>
+        <div class="summary">PDF・Office 文書・URL・YouTube を取り込み、引用付きでチャットや要約ができる NotebookLM 代替。MIT ライセンスで、Python と SurrealDB を使い Docker で動く。ローカルモデルだけを使えばデータは外部に送られない。</div>
+        <div class="key-points">
+          <ul>
+            <li>OpenAI・Anthropic・Ollama など約 24 プロバイダに対応。1〜4 人話者のポッドキャスト生成と MCP サーバーも備える</li>
+            <li>認証は単一パスワードのみでマルチユーザー管理は未実装。アップロード上限は既定 100MB</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>GIGAZINE</span>
+          <span class="engagement">🔖 21</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-30</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="quick-links">
+      <div class="section-title">🔗 Quick Links</div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html">JetBrains、既存 IDE 群の後継「JetBrains Focus」を発表</a>
+        <span class="quick-summary">— 基本無料で全プログラミング言語に対応し、AI エージェントを標準搭載。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-data">Data</span>
+        <a href="https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html">Amazon Aurora DSQL、ナノ秒単位の時刻指定ポイントインタイムリカバリが利用可能に</a>
+        <span class="quick-summary">— 復旧時点をナノ秒の精度で指定できる。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-frontend">Frontend</span>
+        <a href="https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html">「State of JavaScript 2026」発表</a>
+        <span class="quick-summary">— 約 2,600 人の回答から、AI コーディング時代にフレームワーク選択の意味が薄れたかが論点に。</span>
+        <span class="meta">Publickey</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-frontend">Frontend</span>
+        <a href="https://blog.jxck.io/entries/2026-12-30/yearly-2026-summary.html">Web の 2026 年を振り返る</a>
+        <span class="quick-summary">— Jxck による年間まとめ記事。</span>
+        <span class="meta">blog.jxck.io</span>
+        <span class="engagement">🔖 117</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://joho-todai.com/mac-slows-down-appearance-auto-mode-hidden-windows-4104/">Mac が重くなる原因は外観モード「自動」と 4,104 個の隠れウィンドウ</a>
+        <span class="quick-summary">— 動作が遅い Mac の調査記録。</span>
+        <span class="meta">情報の灯台</span>
+        <span class="engagement">🔖 28</span>
+      </div>
+
+      <div class="quick-link">
+        <span class="tag tag-oss">OSS</span>
+        <a href="https://matthewsanabria.com/posts/leaving-github-personally/">I'm Leaving GitHub, Personally</a>
+        <span class="quick-summary">— 個人プロジェクトを GitHub から移す理由を書いた個人ブログ。</span>
+        <span class="meta">matthewsanabria.com</span>
+      </div>
+    </div>
 
     <footer>
       <p>Generated by Claude Code routine</p>
