@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2026-12-31</title>
-  <meta name="description" content="Ladybird が Windows 向けα版 / NIST が RSA・ECC を 2032 年に原則禁止へ / CyberAgent が PR の人間レビューを 16% に">
+  <title>Tech News Daily — 2027-01-01</title>
+  <meta name="description" content="NSA など 5 機関が弱体化した暗号を名指し / Grok 5 発表 / 2.66 兆パラメータの River-1-Base 公開">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2026-12-31">
-  <meta property="og:description" content="Ladybird が Windows 向けα版 / NIST が RSA・ECC を 2032 年に原則禁止へ / CyberAgent が PR の人間レビューを 16% に">
+  <meta property="og:title" content="Tech News Daily — 2027-01-01">
+  <meta property="og:description" content="NSA など 5 機関が弱体化した暗号を名指し / Grok 5 発表 / 2.66 兆パラメータの River-1-Base 公開">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2026-12-31 (Thu)</div>
+      <div class="date">2027-01-01 (Fri)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -33,8 +33,8 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 19 articles</span>
-      <span>🏷 8 categories</span>
+      <span>📰 17 articles</span>
+      <span>🏷 5 categories</span>
       <span>📡 15 sources</span>
     </div>
 
@@ -48,17 +48,27 @@
 
     <div class="numbers-bar">
       <div class="number-item">
-        <span class="number-value">64% → 16%</span>
-        <span class="number-label">CyberAgent の既存システムで、作者以外がレビューした PR の割合（7月→11月）</span>
+        <span class="number-value">2.66T</span>
+        <span class="number-label">River-1-Base の総パラメータ数（アクティブ 52.8B）</span>
       </div>
       <div class="number-item">
-        <span class="number-value">2032</span>
-        <span class="number-label">NIST が量子脆弱な公開鍵暗号を原則禁止にする予定の年末</span>
+        <span class="number-value">2027 年末</span>
+        <span class="number-label">P-256 など 384 ビット未満の楕円曲線鍵が使用不可になる NIST 案</span>
       </div>
       <div class="number-item">
-        <span class="number-value">4.7x</span>
-        <span class="number-label">Bun 1.5 AOT コンパイラによる起動速度の最大向上</span>
+        <span class="number-value">45.7秒 → 約4秒</span>
+        <span class="number-label">タブ 500 個の LLM 分類を、番号返しに変えた場合の所要時間</span>
       </div>
+    </div>
+
+    <div class="weekly-keywords">
+      <div class="section-title">📊 今週のキーワード</div>
+      <div class="keyword-chips">
+        <span class="keyword-chip">PQC 移行の前倒し</span>
+        <span class="keyword-chip">AI に任せる開発プロセス</span>
+        <span class="keyword-chip">年末のリリース集中</span>
+      </div>
+      <div class="keyword-summary">今週は暗号の移行期限が繰り上がり、NIST は RSA を 2032 年末、P-256 を 2027 年末に使用不可とする方針を示した。並行して CyberAgent のレビュー再設計や Brendan Gregg のプロンプト運用など、AI に実装と検証を任せる前提でプロセスを組み替える事例が並んだ。Bun 1.5、Gleam 1.20、Nimony 6.0 と年末のリリースも続いた。</div>
     </div>
 
     <div class="section" id="top-stories">
@@ -66,73 +76,74 @@
 
       <div class="card featured deep-dive">
         <div class="card-header">
-          <span class="tag tag-oss">OSS</span>
-          <span class="content-type">📦 リリース</span>
-          <h3><a href="https://ladybird.org/posts/windows-alpha/">DEEP DIVE: Ladybird が Windows 向けアルファ版を公開、当初計画を前倒し</a></h3>
-        </div>
-        <div class="summary">独立系ブラウザエンジン Ladybird が 12 月 30 日、Windows 向けアルファ版（バージョン 2026.53.0 から）を公開した。Ladybird は既存ブラウザのエンジンを流用せず、ゼロから実装を進めてきたプロジェクトで、これまで macOS と Linux が対象だった。Windows 版は当初もっと先の予定だったが、ユーザーからの要望が多く前倒しされた。実装は Windows ネイティブで、描画に Direct3D を使い、動画は GPU でデコードする。Web コンテンツはサンドボックス内で動き、スペルチェックやメディアコントロールといった Windows の標準機能とも連携する。新バージョンの自動ダウンロードと自動インストールにも対応した。対象は x64 PC のみで、3 プラットフォームの中で最も新しいため、macOS や Linux にない不具合が残りうる。開発チームはアルファ版にセキュリティ上の保証はないと明記している。ブラウザ内から壊れたサイトを報告でき、クラッシュ後はレポートの内容を確認して送信の可否を選べる。アルファの最初の 1 か月間に集まった報告が多くの問題の修正につながったという。開発資金はスポンサーと寄付で賄われ、開発者はフルタイムで作業している。</div>
-        <div class="editorial">🧠 Windows はブラウザ利用者の最大母集団であり、対応によって不具合報告と互換性テストの母数が増える。報告機能がブラウザに組み込まれている点は、広告収入に頼らない小規模チームがサイト互換性を詰める手段として合理的だ。ただし x64 のみ・セキュリティ保証なしのアルファである以上、実運用への投入は時期尚早で、Windows 版の品質は数か月後の報告の減り方で判断したい。</div>
-        <div class="key-points">
-          <ul>
-            <li>バージョン 2026.53.0 から。Direct3D 描画と GPU 動画デコードを備えるネイティブビルド</li>
-            <li>macOS・Linux 版と同じエンジンを使うネイティブ実装。Web コンテンツはサンドボックス内で動く</li>
-            <li>対応は x64 PC のみ。自動更新あり、セキュリティ保証なし</li>
-          </ul>
-        </div>
-        <div class="why-it-matters">💡 Chromium・Gecko・WebKit 以外のエンジンでの表示確認が Windows でもできるようになるため、自社サイトの標準準拠を試す環境として入れておく価値がある。</div>
-        <div class="meta">
-          <span>Ladybird</span>
-          <span class="engagement">▲ 893</span>
-          <span>⏱ 4 min read</span>
-          <span>2026-12-30</span>
-        </div>
-      </div>
-
-      <div class="card featured">
-        <div class="card-header">
           <span class="tag tag-security">Security</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://csrc.nist.gov/projects/crypto-transitions">NIST が暗号アルゴリズム移行ページを更新、RSA・ECC は 2032 年末に原則禁止へ</a></h3>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://www.techno-edge.net/article/2026/12/31/6200.html">DEEP DIVE: 米 NSA など 5 機関が弱体化した公開鍵暗号を名指し、NIST は移行期限を 3〜8 年前倒し</a></h3>
         </div>
-        <div class="summary">NIST は 12 月 30 日に暗号アルゴリズム移行ページを更新し、量子コンピュータの実用化と従来型公開鍵暗号への解読進展を理由に、耐量子暗号（PQC）への移行期限を示した。P-256 や Ed25519 など 384 ビット未満の ECC 曲線は現時点で非推奨で、2027 年末以降は原則禁止となる。RSA や P-384 以上の ECC は 2028 年末以降に非推奨、2032 年末以降に原則禁止となる計画だ。同日、米政府が耐量子暗号に関する共同声明の続報を NSA のサイトで公表し、Hacker News で議論になった。</div>
+        <div class="summary">12 月 5 日、OpenAI と Anthropic はそれぞれ未公開の AI モデルが現行の公開鍵暗号の弱点を独立に発見したと米政府へ報告した。これを受け 12 月 30 日、NSA を中心とする米 5 機関が共同声明を出し、優先的に置き換えるべきアルゴリズムを名指しした。声明自体に期限はなく、脅威評価も 12 月 2 日時点から変わっていない。期限を定めたのは同日公表の NIST の改定スケジュールである。384 ビット未満の楕円曲線鍵（P-256、Ed25519 など）は即時に非推奨となり、2027 年末以降は使用不可になる。従来は 2030 年末に非推奨とする計画だったため、8 年の前倒しだ。RSA（2048 ビット以上）、P-384、P-521 は 2028 年末に非推奨、2032 年末に使用不可となる予定で、従来の 2030 年・2035 年から動いた。FIPS 186 形式の Diffie-Hellman パラメータは即時に使用不可、DSA、VPN の IKE グループ 22〜24、ペアリング系楕円曲線暗号は「直ちに対応」に分類された。RSA は声明の優先リストには入っていない。ML-KEM との併用（ハイブリッド）方式は期限後も鍵交換に使える。Google Chrome は 2027 年 3 月 15 日から P-256 鍵を使う認証局を信頼しなくなり、OpenAI と Anthropic は自社の PQC 移行を 2027 年初頭へ前倒しする。日本政府も 12 月 25 日に、今年度内の PQC 移行ロードマップ策定を表明した。</div>
+        <div class="editorial">🧠 昨日の RSA・ECC「2032 年」報道から、P-256 の期限が 2027 年末まで縮んだ。AI が暗号の弱点を見つけたという 2 社の報告は詳細が非公開で、どのアルゴリズムへのどんな攻撃かは未検証だ。ただし Chrome の 2027 年 3 月という具体日が出た以上、議論の段階は過ぎている。一方で RSA が優先リストに入っていない点は、期限が再び動く余地を残す。</div>
         <div class="key-points">
           <ul>
-            <li>移行先は ML-KEM（FIPS 203）、ML-DSA（FIPS 204）、SLH-DSA（FIPS 205）</li>
-            <li>2027 年末: 384 ビット未満の ECC 曲線を原則禁止（署名検証など既存データの扱いを除く）</li>
-            <li>2028 年末: RSA と P-384 以上の ECC が非推奨に。2032 年末に原則禁止の予定</li>
+            <li>384 ビット未満の楕円曲線鍵は即時非推奨、2027 年末で使用不可（従来は 2030 年末に非推奨）</li>
+            <li>RSA 2048 ビット以上・P-384・P-521 は 2028 年末に非推奨、2032 年末に使用不可の予定</li>
+            <li>Chrome は 2027 年 3 月 15 日から P-256 鍵を使う認証局を信頼しない</li>
           </ul>
         </div>
-        <div class="why-it-matters">💡 TLS 証明書や署名鍵に Ed25519・P-256 を使っているなら、2027 年末までに ML-DSA 等への移行計画を立てる必要がある。</div>
+        <div class="why-it-matters">💡 TLS 証明書や JWT 署名に P-256 / Ed25519 を使っているなら、2027 年内に暗号の棚卸しと ML-KEM・ML-DSA 対応の計画が必要になる。</div>
         <div class="meta">
-          <span>NIST</span>
-          <span class="engagement">▲ 244</span>
+          <span>TechnoEdge</span>
+          <span class="engagement">🔖 14</span>
           <span>⏱ 5 min read</span>
-          <span>2026-12-30</span>
+          <span>2026-12-31</span>
         </div>
       </div>
 
       <div class="card featured">
         <div class="card-header">
           <span class="tag tag-ai">AI</span>
-          <span class="content-type">👀 注目</span>
-          <h3><a href="https://developers.cyberagent.co.jp/blog/archives/68357/">CyberAgent、AI に実装を任せるためコードレビューを再設計。人間のレビュー率は 64% から 16% へ</a></h3>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://spacexsi.com/news/grok-5">SpaceX Super Intelligence が Grok 5 を発表、1.8 兆パラメータ</a></h3>
         </div>
-        <div class="summary">CyberAgent の開発部門は、AI が実装する前提でコードレビューを設計し直した。対象はネットワークで閉じた社内業務システムと新規 Web プロダクトで、小規模チームが素早くロールバックできる環境に限る。既存の社内システムでは、作者以外がレビューした PR が 7 月の 64% から 11 月には 16% に減った。人間は機能仕様と計画をまとめた HTML を承認するだけで、実装からマージまでは AI が担う。インフラの Terraform 変更だけは影響が大きく戻しにくいため、人間のレビューを残している。</div>
+        <div class="summary">SpaceX Super Intelligence（旧 SpaceXSI）が 12 月 31 日に Grok 5 を発表した。ループ型 Transformer の 1.8 兆パラメータモデルで、NVIDIA GPU 22 万基を使い 11 日間で 100 兆トークンを学習したという。Artificial Analysis のスコアは 60 で、Gemini 4 Neon と並び、OpenAI と Anthropic の最上位モデルにわずかに届かない水準。Grok 4.7 からは 25 ポイント上がった。提供は限定ベータで、価格とコンテキスト長は公表されていない。</div>
         <div class="key-points">
           <ul>
-            <li>月間の feat PR は 4 月の 73 件から 11 月の 333 件に増加（約 4.5 倍）</li>
-            <li>レビュー前に lefthook・リンタ・SAST を走らせ、AI が lint 設定を緩められないようフックで変更を拒否する</li>
-            <li>マージ済み PR のリバート率は 6〜8 月が 0.49%（1,847 件）、9〜11 月が 0.34%（2,620 件）</li>
+            <li>学習は 100 兆トークン・GPU 22 万基・11 日間、独自の C++ スタックを使用</li>
+            <li>GB300 NVL72 ラックの中央値は定格 136 kW の 86% で稼働、次期モデルは 91%</li>
+            <li>Artificial Analysis スコア 60 で Gemini 4 Neon と並び、Grok 4.7 から +25</li>
           </ul>
         </div>
-        <div class="why-it-matters">💡 AI 実装を増やすなら、レビュー担当を増やすより先に静的検査と自動検証を前倒しで整えるほうが効く。ただし著者自身が、PR 粒度の変化で前後比較は厳密でないと断っている。</div>
+        <div class="why-it-matters">💡 クローズドベータで価格も API 条件も不明のため、現時点で選定に入れるのは早い。第三者ベンチの追試を待ちたい。</div>
         <div class="meta">
-          <span>CyberAgent Developers Blog</span>
-          <span class="engagement">🔖 73</span>
-          <span>⏱ 8 min read</span>
-          <span>2026-12-15</span>
+          <span>SpaceX Super Intelligence</span>
+          <span class="engagement">▲ 682</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-31</span>
         </div>
       </div>
+
+      <div class="card featured">
+        <div class="card-header">
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://river.ai/river-1-base">River が 2.66 兆パラメータのオープンウェイト River-1-Base を公開</a></h3>
+        </div>
+        <div class="summary">元 xAI 共同創業者 Igor Babuschkin 氏が率いる River が 12 月 31 日、River-1-Base を公開した。総パラメータ 2.66 兆、アクティブ 528 億で、コンテキストは 100 万トークン。4 人のチームが約 60 日で作り、計算コストは GB300 を約 138 万 GPU 時間使い、1 時間 5.45 ドルの例示レートで約 750 万ドルと見積もられている。Simon Willison 氏は instruct 版が OpenRouter に載るまで試していない。</div>
+        <div class="key-points">
+          <ul>
+            <li>総 2.66T・アクティブ 52.8B、コンテキスト 1M のオープンウェイト</li>
+            <li>Hugging Face 上のサイズは 5.32 TB、派生モデル名に「River」を含める条項付き</li>
+            <li>約 1.38M GB300 GPU 時間で約 750 万ドル（例示レート）</li>
+          </ul>
+        </div>
+        <div class="why-it-matters">💡 5.32 TB はローカル実行の対象外で、当面は API 提供や蒸留版が現実的。ライセンスの命名条項も確認が必要。</div>
+        <div class="meta">
+          <span>River / Simon Willison</span>
+          <span class="engagement">▲ 567</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-31</span>
+        </div>
+      </div>
+
     </div>
 
     <div class="section" id="dev-engineering">
@@ -140,21 +151,45 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-dev">Dev</span>
-          <span class="content-type">📦 リリース</span>
-          <h3><a href="https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html">Bun 1.5、JavaScript/TypeScript を機械語にコンパイルする AOT コンパイラを搭載</a></h3>
+          <span class="tag tag-infra">Infra</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html">Brendan Gregg「Performance Prompts」: 性能分析の第三の時代は AI プロンプト</a></h3>
         </div>
-        <div class="summary">Bun 1.5 は `bun compile` により、npm パッケージのコードを含む JavaScript/TypeScript を事前に機械語へ変換する。ウォームアップが要らないため、JIT 実行より起動が速い。Bun によれば Claude Code を AOT コンパイルしたところ、メモリと CPU の使用量が約 40% 減った。</div>
+        <div class="summary">Brendan Gregg 氏は、性能エンジニアリングを数式の時代、ツールの時代に続き、プロンプト・スキル・エージェントの時代に入ったと論じる。CPU プロファイル 1 時間分から最適化案 10 件を期待高速化率順の表にさせ、トレードオフ列を付け、コードは書かせない指示が基本形だ。他者が修正中の案を除く一文を足して、既に修正済みの案の再発見を防いだ。</div>
         <div class="key-points">
           <ul>
-            <li>JIT のウォームアップが不要になり、起動速度が最大 4.7 倍</li>
-            <li>アイドル時のサーバー CPU 使用率が 71〜91% 低下。gzip は 5 倍、Brotli は 30 倍高速化</li>
+            <li>継続プロファイラの 1 時間分から最適化 10 件を表で出させ、サブエージェントを使わせる</li>
+            <li>採択後は canary・staging・統計テストまで AI が回し、PR を作る。週あたり数十件のバグを修正</li>
+            <li>SREcon EU 2026（46 分）と Linux Plumbers 2026（23 分）の講演あり</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Publickey</span>
-          <span>⏱ 3 min read</span>
-          <span>2026-12-21</span>
+          <span>brendangregg.com</span>
+          <span class="engagement">▲ 309</span>
+          <span>⏱ 8 min read</span>
+          <span>2026-12-31</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="tag tag-dev">Dev</span>
+          <span class="content-type">📦 リリース</span>
+          <h3><a href="https://nimony.org/version_6_0_0.html">Nimony 6.0.0 が初の安定版、6 系ではソース互換を維持</a></h3>
+        </div>
+        <div class="summary">Nim の次世代実装 Nimony が 12 月 29 日に 6.0.0 を出した。6 系の間は 6.0.0 でコンパイルできるコードがコンパイルできる状態を保つ。0.6.4 以降の 1 か月で 600 件超のバグを修正し、ファザーが 128 件、LLM 駆動のテストが 1,500 件超を報告した。</div>
+        <div class="key-points">
+          <ul>
+            <li>境界チェックのコストは移植ゲームの bot 対戦で CPU 時間 13% 減、チェック無効時との差は 1% 以内</li>
+            <li>独自バックエンドは C コンパイラ経路よりフルビルドが 2.7 倍速い</li>
+            <li>`--os:embedded --cpu:arm32` で Cortex-M を対象化、3 か月ごとにリリース</li>
+          </ul>
+        </div>
+        <div class="meta">
+          <span>nimony.org</span>
+          <span class="engagement">▲ 150</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-31</span>
         </div>
       </div>
 
@@ -162,64 +197,44 @@
         <div class="card-header">
           <span class="tag tag-oss">OSS</span>
           <span class="content-type">📦 リリース</span>
-          <h3><a href="https://gleam.run/news/banning-zerover-and-verifying-semver/">Gleam v1.20.0、v0 パッケージの公開を禁止し SemVer 違反を検査</a></h3>
+          <h3><a href="https://lwn.net/Articles/1117144/">Niri 26.12 リリース、キーバインド・リモートアクセス・ウルトラワイド対応を強化</a></h3>
         </div>
-        <div class="summary">Gleam v1.20.0 では `gleam publish` が API の変更内容とバージョン番号の上げ方が合っているかを検査し、合わなければ警告する。v0 のパッケージは公開できなくなり、v1 以上が必須になった。依存関係の脆弱性を調べる `gleam audit` も加わった。</div>
+        <div class="summary">スクロール型タイリングの Wayland コンポジタ Niri が 26.12 を出した。LWN の記事によれば、キーバインドの新オプション、リモートアクセス機能、ウルトラワイドモニター向けの改善が入った。詳細な変更点は GitHub のリリースページにまとまっている。</div>
         <div class="key-points">
           <ul>
-            <li>Erlang Ecosystem Foundation の CNA 勧告データを使い、未解決の勧告があると `gleam audit` が非ゼロで終了するため CI に組み込める</li>
-            <li>依存解決は Hex API ではなくリリースの tarball のメタデータを読み、レート制限を避ける</li>
+            <li>新しいキーバインド設定オプションを追加</li>
+            <li>リモートアクセス機能を追加、ウルトラワイドモニター向けに改善</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Gleam</span>
-          <span class="engagement">▲ 85</span>
-          <span>⏱ 5 min read</span>
-          <span>2026-12-30</span>
+          <span>LWN.net</span>
+          <span class="engagement">▲ 177</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-31</span>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-ai">AI</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://www.jonathanlhuang.com/llms/">How LLMs work: バイグラムから Transformer までを図で追う解説</a></h3>
+          <span class="tag tag-security">Security</span>
+          <span class="content-type">🔒 セキュリティ</span>
+          <h3><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">Claude Desktop が不正検知の Sift を読み込み、チャット題名を送信していたとの調査</a></h3>
         </div>
-        <div class="summary">「The capital of France is」から「Paris」を予測する 1 つの例で、バイグラムモデルから Transformer までを順に説明する。バイグラムは文脈を無視し、文脈を伸ばすと表が指数的に膨らむ点を示し、アテンションと MLP を重ねる構成へつなげる。例の数値は説明用の仮のもの。</div>
+        <div class="summary">DavidBellamy 氏のリポジトリは、macOS 版 Claude Desktop の Chromium キャッシュから、不正検知サービス Sift のスクリプトが読み込まれていた証拠を示す。`s-cdn.anthropic.com` は `b-0.hexagon-cdn.com` への CNAME で、ビーコンには平文のチャット題名、アカウント UUID、約 75 個の端末指紋が含まれたと主張する。本文は含まれないとする。Anthropic は Sift をサブプロセッサ一覧に載せている。いずれも作者の主張で、独立検証はされていない。</div>
         <div class="key-points">
           <ul>
-            <li>GPT-2 のトークナイザは 50,257 トークン、最小モデルで 1 トークン 768 次元。GPT-3 は 12,288 次元・96 層</li>
-            <li>トークン化のため文字数の数え上げが苦手で、指示を長いプロンプトの後ろで繰り返すと効く理由も、因果マスクから説明される</li>
+            <li>ビーコンのファイルは 6,437 バイト、Sift の s.js は 25,301 バイトで fingerprintjs2 を同梱</li>
+            <li>SHA-256 と確認手順を公開し、利用者が自分のキャッシュで検証できる</li>
           </ul>
         </div>
         <div class="meta">
-          <span>jonathanlhuang.com</span>
-          <span class="engagement">▲ 722</span>
-          <span>⏱ 20 min read</span>
-          <span>2026-12-30</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-product">Product</span>
-          <span class="content-type">💰 ビジネス</span>
-          <h3><a href="https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline">IBM、コンサルティング部門で米国のビザ・永住権スポンサーを大半の職種で終了</a></h3>
-        </div>
-        <div class="summary">IBM は 11 月 10 日に方針変更を認め、対象社員は 12 月 31 日までに米国外のポジションへ移るか退社する必要がある。IBM は対象人数を公表していない。理由としては、技能労働者ビザの利用が複数年にわたり減っていること、人材の確保状況、顧客ニーズを挙げた。</div>
-        <div class="key-points">
-          <ul>
-            <li>IBM Consulting の従業員は世界で 15 万人超。移動を断った社員には 3 か月分の退職金が提示されたと報じられている</li>
-            <li>H-1B の社員は雇用終了後、最長 60 日の猶予が認められる場合がある</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>LawCommentary</span>
-          <span class="engagement">▲ 254</span>
+          <span>GitHub</span>
+          <span class="engagement">▲ 649</span>
           <span>⏱ 4 min read</span>
-          <span>2026-12-30</span>
+          <span>2026-12-31</span>
         </div>
       </div>
+
     </div>
 
     <div class="section" id="jp-community">
@@ -229,40 +244,40 @@
         <div class="card-header">
           <span class="tag tag-ai">AI</span>
           <span class="content-type">👀 注目</span>
-          <h3><a href="https://qiita.com/magicant/items/bff8b34fe1d9093b020e">私の AGENTS.md を紹介します</a></h3>
+          <h3><a href="https://yaneuraou.yaneu.com/2026/12/31/astra-6-3-is-breaking-shogi-ai/">GPT-6.3 Astra が将棋 AI の開発現場を変えている（やねうらお氏）</a></h3>
         </div>
-        <div class="summary">製品ごとのリポジトリ内 AGENTS.md では好みに合わないため、著者が個人用に作った AGENTS.md の中身を公開した記事。作業の前提確認、各ターン冒頭でのプロンプト解釈の表明、プッシュや PR 作成などの副作用に明示的な承認を求めるルール、日本語の文体指示を含む。</div>
+        <div class="summary">やねうらお氏は、12 月公開の GPT-6.3 Astra により将棋 AI の NNUE 学習器の開発が急速に進んだと書く。RTX 5090 での学習器 tatara は毎秒 400 万〜1000 万局面を処理し、1000 億局面（約 4TB）を 2 時間 47 分で読める計算になり、HDD の読み出しが律速になった。実験計画から棋力計測まで Astra に任せる開発者も出ている。</div>
         <div class="key-points">
           <ul>
-            <li>読み手の注意力がボトルネックという前提で、現状説明から始め、質問は一度に一つにする</li>
-            <li>文体の自己レビューは出力が遅くなるため採用せず、悪い例と良い例を AGENTS.md に直接書く</li>
+            <li>半年前と比べ NNUE の学習時間は約 1/10 との著者見積もり</li>
+            <li>RTX 3080 Ti で毎秒 262 万→608 万局面（約 2.3 倍）、ただし同棋力到達時間が 1/2.3 になるとは限らない</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Qiita</span>
-          <span class="engagement">🔖 224</span>
+          <span>やねうらお.com</span>
+          <span class="engagement">🔖 227</span>
           <span>⏱ 6 min read</span>
-          <span>2026-12-30</span>
+          <span>2026-12-31</span>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-security">Security</span>
-          <span class="content-type">🔒 セキュリティ</span>
-          <h3><a href="https://zenn.dev/loglass/articles/acbc2877bf6d42">ワンタイムパスワードはフィッシングを防げないのに、パスキーはなぜ防げるのか</a></h3>
+          <span class="tag tag-ai">AI</span>
+          <span class="content-type">📜 解説</span>
+          <h3><a href="https://qiita.com/tabzipsa/items/0bcb114b2ca9e1afe7d3">LLM にタブ ID を 500 個書き写させるのをやめたら、分類が 45 秒から 4 秒になった</a></h3>
         </div>
-        <div class="summary">TOTP は入力先のサイトを記録しないため、偽サイトが中継した番号を本物のサイトは区別できない。パスキーは RP ID に結び付き、ブラウザがドメインを検証する。Chrome の仮想認証器を使ったローカル検証で確かめている。</div>
+        <div class="summary">Chrome 拡張でタブを AI に分類させると遅い原因は、推論よりもタブ ID と確信度を長く書き写す出力量だった。同じホスト名のタブを先にまとめて 1 から番号を振り、番号だけを返させ、展開はサーバー側で行うと、500 タブ（92 サイト）で 45.7 秒が 3.5〜4.1 秒になった。</div>
         <div class="key-points">
           <ul>
-            <li>似たドメインの偽ページが本物の RP ID を指定すると SecurityError になり、認証器は呼ばれない</li>
-            <li>兄弟サブドメインはブラウザ検査を通るため、サーバー側で許可オリジンを厳密に列挙する必要がある</li>
+            <li>出力は 200 タブで約 3,000〜3,600 トークンから 400 トークン弱へ</li>
+            <li>ボタン押下から完了までは 100 タブで 28 秒→9.6〜12.4 秒、AI 以外の Chrome 側処理が残る</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Zenn</span>
-          <span>⏱ 8 min read</span>
-          <span>2026-12-30</span>
+          <span>Qiita</span>
+          <span>⏱ 4 min read</span>
+          <span>2026-12-31</span>
         </div>
       </div>
 
@@ -270,42 +285,22 @@
         <div class="card-header">
           <span class="tag tag-infra">Infra</span>
           <span class="content-type">📜 解説</span>
-          <h3><a href="https://zenn.dev/harieshokunin/articles/terraform-destroy-staging-teardown">コスト削減のために Terraform destroy で検証環境を削除する：AI と組むときの落とし穴と分担</a></h3>
+          <h3><a href="https://qiita.com/Haradasn/items/890fbdfaca196db9a73c">Lambda MicroVMs の自動再開の注意点: 止めた後の最初の接続で 12 台すべてがエラー</a></h3>
         </div>
-        <div class="summary">約 1 年変更のなかった検証環境を terraform destroy で削除した記録。コマンドの実行は人間が行い、Claude には 1 コマンドずつ提案させて出力を照合した。</div>
+        <div class="summary">Qiita の人気記事で、Lambda MicroVMs の自動再開を使う際、停止後に最初に接続すると 12 台すべてでエラーになったという検証報告。再開直後の接続を前提にした設計を見直すきっかけになる。</div>
         <div class="key-points">
           <ul>
-            <li>`-refresh=false` の plan は削除対象 94 件と出したが、実際は 201 件。リージョン未設定の「Invalid AWS Region」エラーが出力に埋もれていた</li>
-            <li>destroy 後も SSM パラメータや親ゾーンの NS レコードなどが残り、解消に約 5 日かかった</li>
+            <li>検証した 12 台すべてで、停止後の最初の接続がエラー</li>
+            <li>自動再開を使う構成では、初回接続の失敗を織り込んだリトライ設計が必要</li>
           </ul>
         </div>
         <div class="meta">
-          <span>Zenn</span>
-          <span>⏱ 7 min read</span>
-          <span>2026-12-30</span>
+          <span>Qiita</span>
+          <span>⏱ 5 min read</span>
+          <span>2026-12-31</span>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-infra">Infra</span>
-          <span class="content-type">🛠 ツール</span>
-          <h3><a href="https://blog.serverworks.co.jp/ops-agent-insident-investigation">AWS Ops Agent でインシデント調査を自律実行させてみた</a></h3>
-        </div>
-        <div class="summary">12 月 2 日に「AWS DevOps Agent」から改名された AWS Ops Agent を試した記事。環境変数が欠けた Lambda の KeyError に対し、24 時間以上空けた 2 回の調査で根本原因を特定した。</div>
-        <div class="key-points">
-          <ul>
-            <li>料金は 1 エージェント秒あたり $0.0083。平均約 8 分の調査で約 $3.98</li>
-            <li>調査後に GitHub Issue を自動作成する運用ルールは安定して動かず、チャットで手動依頼すれば作れた</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>Serverworks Blog</span>
-          <span class="engagement">🔖 12</span>
-          <span>⏱ 6 min read</span>
-          <span>2026-12-29</span>
-        </div>
-      </div>
     </div>
 
     <div class="section" id="code-tools">
@@ -313,22 +308,22 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="tag tag-dev">Dev</span>
+          <span class="tag tag-security">Security</span>
           <span class="content-type">🛠 ツール</span>
-          <h3><a href="https://www.tgk.dev/">Terminal Graphics Kit (tgk): ターミナルにチャートや Web ページを描画</a></h3>
+          <h3><a href="https://github.com/OWASP/CVE-Lite-CLI">OWASP CVE Lite CLI: 脆弱性を見つけ、直すコマンドまで出す依存関係スキャナ</a></h3>
         </div>
-        <div class="summary">ピクセルをローカルまたは SSH 越しにターミナルへ流し込み、画像・チャート・ライブの Web ページを表示する CLI（`tg`）、Claude Code プラグイン、Rust ライブラリの 3 点セット。MIT ライセンスで macOS と Linux 向けに無償公開されている。</div>
+        <div class="summary">OWASP Lab Project の MIT ライセンス製スキャナ。ロックファイルを OSV と npm advisory API に照合し、`npm install` や `pnpm add` の修正コマンドを直接依存・間接依存別に提示する。`--fix` で検証済みの直接依存を更新して再スキャンできる。</div>
         <div class="key-points">
           <ul>
-            <li>対応端末は Ghostty・kitty・iTerm2 など 6 種。変更したピクセルだけを送るので、アイドル時の CPU 使用はゼロ</li>
-            <li>Web コンテンツは Ladybird、GPU 描画は wgpu で処理。Claude Code プラグインは 2.1.339 以降が必要</li>
+            <li>npm・pnpm・Yarn・Bun と Python（`--python`）に対応、出力は SARIF・CycloneDX・SPDX・HTML</li>
+            <li>リリース後の待機期間（cooldown）を警告し、SolidJS や Valibot が採用</li>
           </ul>
         </div>
         <div class="meta">
-          <span>tgk.dev</span>
-          <span class="engagement">▲ 105</span>
+          <span>GitHub</span>
+          <span class="engagement">⭐ 871</span>
           <span>⏱ 3 min read</span>
-          <span>2026-12-30</span>
+          <span>2026-12-31</span>
         </div>
       </div>
 
@@ -336,69 +331,57 @@
         <div class="card-header">
           <span class="tag tag-oss">OSS</span>
           <span class="content-type">🛠 ツール</span>
-          <h3><a href="https://gigazine.net/news/20261230-open-notebook/">Open Notebook: NotebookLM 風のノートツールをセルフホストできる OSS</a></h3>
+          <h3><a href="https://gigazine.net/news/20261231-linux-on-apple-silicon-m1-m6/">Aurora Silicon: Apple Silicon Mac で Linux/Windows を動かすオープンソース基盤</a></h3>
         </div>
-        <div class="summary">PDF・Office 文書・URL・YouTube を取り込み、引用付きでチャットや要約ができる NotebookLM 代替。MIT ライセンスで、Python と SurrealDB を使い Docker で動く。ローカルモデルだけを使えばデータは外部に送られない。</div>
+        <div class="summary">M1〜M6 と MacBook Neo を対象に、Fedora、Arch Linux ARM、Debian、NixOS、Ubuntu を選んでインストールできる。デスクトップは KDE Plasma、GNOME、ミニマルから選ぶ。Windows 用ドライバーは開発中。</div>
         <div class="key-points">
           <ul>
-            <li>OpenAI・Anthropic・Ollama など約 24 プロバイダに対応。1〜4 人話者のポッドキャスト生成と MCP サーバーも備える</li>
-            <li>認証は単一パスワードのみでマルチユーザー管理は未実装。アップロード上限は既定 100MB</li>
+            <li>MacBook Neo（A18 Pro）では 31 機能が正常、3 機能が部分動作</li>
+            <li>記事時点のインストール実績は 1,224 件</li>
           </ul>
         </div>
         <div class="meta">
           <span>GIGAZINE</span>
-          <span class="engagement">🔖 21</span>
-          <span>⏱ 5 min read</span>
-          <span>2026-12-30</span>
+          <span class="engagement">🔖 19</span>
+          <span>⏱ 3 min read</span>
+          <span>2026-12-31</span>
         </div>
       </div>
+
     </div>
 
     <div class="section" id="quick-links">
       <div class="section-title">🔗 Quick Links</div>
 
       <div class="quick-link">
-        <span class="tag tag-dev">Dev</span>
-        <a href="https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html">JetBrains、既存 IDE 群の後継「JetBrains Focus」を発表</a>
-        <span class="quick-summary">— 基本無料で全プログラミング言語に対応し、AI エージェントを標準搭載。</span>
-        <span class="meta">Publickey</span>
+        <span class="tag tag-security">Security</span>
+        <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">ChatGPT Desktop、学習と分析をオフにしてもローカルコードをアップロードするとの報告</a>
+        <span class="quick-summary">— HN で 1,309 ポイントを集めた。</span>
+        <span class="meta">mooth.ai</span>
       </div>
-
-      <div class="quick-link">
-        <span class="tag tag-data">Data</span>
-        <a href="https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html">Amazon Aurora DSQL、ナノ秒単位の時刻指定ポイントインタイムリカバリが利用可能に</a>
-        <span class="quick-summary">— 復旧時点をナノ秒の精度で指定できる。</span>
-        <span class="meta">Publickey</span>
-      </div>
-
-      <div class="quick-link">
-        <span class="tag tag-frontend">Frontend</span>
-        <a href="https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html">「State of JavaScript 2026」発表</a>
-        <span class="quick-summary">— 約 2,600 人の回答から、AI コーディング時代にフレームワーク選択の意味が薄れたかが論点に。</span>
-        <span class="meta">Publickey</span>
-      </div>
-
-      <div class="quick-link">
-        <span class="tag tag-frontend">Frontend</span>
-        <a href="https://blog.jxck.io/entries/2026-12-30/yearly-2026-summary.html">Web の 2026 年を振り返る</a>
-        <span class="quick-summary">— Jxck による年間まとめ記事。</span>
-        <span class="meta">blog.jxck.io</span>
-        <span class="engagement">🔖 117</span>
-      </div>
-
       <div class="quick-link">
         <span class="tag tag-dev">Dev</span>
-        <a href="https://joho-todai.com/mac-slows-down-appearance-auto-mode-hidden-windows-4104/">Mac が重くなる原因は外観モード「自動」と 4,104 個の隠れウィンドウ</a>
-        <span class="quick-summary">— 動作が遅い Mac の調査記録。</span>
-        <span class="meta">情報の灯台</span>
-        <span class="engagement">🔖 28</span>
+        <a href="https://orlp.net/blog/anchorsort/">Anchorsort: シンプルな安定インプレース O(n log n) ソート</a>
+        <span class="quick-summary">— 安定性とインプレースを両立する新しいソートの解説。</span>
+        <span class="meta">orlp.net</span>
       </div>
-
+      <div class="quick-link">
+        <span class="tag tag-dev">Dev</span>
+        <a href="https://fil-c.org/forks">Fil-C Forks</a>
+        <span class="quick-summary">— メモリ安全な C 実装 Fil-C の fork に関する記事。</span>
+        <span class="meta">fil-c.org</span>
+      </div>
       <div class="quick-link">
         <span class="tag tag-oss">OSS</span>
-        <a href="https://matthewsanabria.com/posts/leaving-github-personally/">I'm Leaving GitHub, Personally</a>
-        <span class="quick-summary">— 個人プロジェクトを GitHub から移す理由を書いた個人ブログ。</span>
-        <span class="meta">matthewsanabria.com</span>
+        <a href="https://www.gnu.org/philosophy/tentative-no-llm-code.html">Please Do Not Install Code Generated By LLMs Into GNU Packages</a>
+        <span class="quick-summary">— GNU が LLM 生成コードの取り込みを控えるよう求める暫定見解。</span>
+        <span class="meta">gnu.org</span>
+      </div>
+      <div class="quick-link">
+        <span class="tag tag-ai">AI</span>
+        <a href="https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/">&quot;Good Enough&quot; Local Inference on Mac</a>
+        <span class="quick-summary">— Mac でのローカル推論を実用水準にする構成の解説。</span>
+        <span class="meta">nightwatchcybersecurity.com</span>
       </div>
     </div>
 
