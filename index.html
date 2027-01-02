@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech News Daily — 2027-01-01</title>
-  <meta name="description" content="NSA など 5 機関が弱体化した暗号を名指し / Grok 5 発表 / 2.66 兆パラメータの River-1-Base 公開">
+  <title>Tech News Daily — 2027-01-02</title>
+  <meta name="description" content="37signals が課金キー流出で 75,868 アカウント分の情報漏えい / Microsoft が TRELLIS.3 公開 / Vim に modeline 経由の脆弱性">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech News Daily">
-  <meta property="og:title" content="Tech News Daily — 2027-01-01">
-  <meta property="og:description" content="NSA など 5 機関が弱体化した暗号を名指し / Grok 5 発表 / 2.66 兆パラメータの River-1-Base 公開">
+  <meta property="og:title" content="Tech News Daily — 2027-01-02">
+  <meta property="og:description" content="37signals が課金キー流出で 75,868 アカウント分の情報漏えい / Microsoft が TRELLIS.3 公開 / Vim に modeline 経由の脆弱性">
   <meta property="og:url" content="https://tech-news.kaion-lab.com/">
   <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
   <div class="container">
     <header>
       <h1>Tech News Daily</h1>
-      <div class="date">2027-01-01 (Fri)</div>
+      <div class="date">2027-01-02 (Sat)</div>
       <div class="tagline">AI が毎朝届けるテックニュースダイジェスト</div>
       <nav class="site-nav">
         <a href="./" class="active">📰 日刊ダイジェスト</a>
@@ -33,9 +33,9 @@
     </header>
 
     <div class="stats-bar">
-      <span>📰 17 articles</span>
-      <span>🏷 5 categories</span>
-      <span>📡 15 sources</span>
+      <span>📰 21 articles</span>
+      <span>🏷 8 categories</span>
+      <span>📡 13 sources</span>
     </div>
 
     <nav class="toc">
@@ -48,341 +48,377 @@
 
     <div class="numbers-bar">
       <div class="number-item">
-        <span class="number-value">2.66T</span>
-        <span class="number-label">River-1-Base の総パラメータ数（アクティブ 52.8B）</span>
+        <span class="number-value">75,868</span>
+        <span class="number-label">37signals で閲覧されたアカウント数（約 2 時間 12 分）</span>
       </div>
       <div class="number-item">
-        <span class="number-value">2027 年末</span>
-        <span class="number-label">P-256 など 384 ビット未満の楕円曲線鍵が使用不可になる NIST 案</span>
+        <span class="number-value">3.88B</span>
+        <span class="number-label">TRELLIS.3 のパラメータ数</span>
       </div>
       <div class="number-item">
-        <span class="number-value">45.7秒 → 約4秒</span>
-        <span class="number-label">タブ 500 個の LLM 分類を、番号返しに変えた場合の所要時間</span>
+        <span class="number-value">8.5</span>
+        <span class="number-label">Vim の modeline 脆弱性の CVSS v4 スコア</span>
       </div>
-    </div>
-
-    <div class="weekly-keywords">
-      <div class="section-title">📊 今週のキーワード</div>
-      <div class="keyword-chips">
-        <span class="keyword-chip">PQC 移行の前倒し</span>
-        <span class="keyword-chip">AI に任せる開発プロセス</span>
-        <span class="keyword-chip">年末のリリース集中</span>
-      </div>
-      <div class="keyword-summary">今週は暗号の移行期限が繰り上がり、NIST は RSA を 2032 年末、P-256 を 2027 年末に使用不可とする方針を示した。並行して CyberAgent のレビュー再設計や Brendan Gregg のプロンプト運用など、AI に実装と検証を任せる前提でプロセスを組み替える事例が並んだ。Bun 1.5、Gleam 1.20、Nimony 6.0 と年末のリリースも続いた。</div>
     </div>
 
     <div class="section" id="top-stories">
       <div class="section-title">🔥 Top Stories</div>
-
-      <div class="card featured deep-dive">
-        <div class="card-header">
-          <span class="tag tag-security">Security</span>
-          <span class="content-type">🔒 セキュリティ</span>
-          <h3><a href="https://www.techno-edge.net/article/2026/12/31/6200.html">DEEP DIVE: 米 NSA など 5 機関が弱体化した公開鍵暗号を名指し、NIST は移行期限を 3〜8 年前倒し</a></h3>
+        <div class="card featured deep-dive">
+          <div class="card-header">
+            <span class="tag tag-security">Security</span>
+            <span class="content-type">🔒 セキュリティ</span>
+            <h3><a href="https://37signals.com/notice/2026-12-30/post-mortem">DEEP DIVE: 37signals が課金システムの鍵流出で顧客 75,868 アカウントの情報を閲覧された経緯を公表</a></h3>
+          </div>
+          <div class="summary">12 月 30 日、外部の第三者が 37signals の社内課金システム用キーを使い、顧客アカウントの記録を読み出した。キーは同社が 2025 年 12 月 2 日に公開したコードの中に残っていた。閲覧は 11:02 UTC から 13:14 UTC までの約 2 時間 12 分で、自動監視が 12:51 に検知し、13:45 にキーを差し替えた。対象は 73,201 人が持つ 75,868 アカウントで、うち 43,668 件は解約済み、解約済みのうち 37,707 件は一度も課金されていない。全アカウントで氏名・メールアドレス・アカウント名・プラン・開設日が、一部では請求先住所、請求書の日付と金額、カードのブランド・下 4 桁・有効期限が読まれた。メモ欄 2 件には銀行口座番号が含まれていた。パスワードと完全なカード番号、製品内の顧客コンテンツは対象外である。同社は原因を 4 つの誤りに整理した。Fizzy の開発環境と本番環境で同一キーを使用（2025 年 6 月）、そのキーをコードにデフォルト値として埋め込み（11 月）、鍵入りのままコードを公開（12 月 2 日）、シークレットスキャナで検証せず「安全」と判定（12 月 3 日）。加えて、キーが社外ネットワークからも使えたこと、全製品のアカウントを開けたこと、解約済みデータを長く保持していたことが被害を広げた。</div>
+          <div class="editorial">🧠 事故の連鎖を 4 つの日付で示した点は、再発防止を語る文書として具体的で、ここは評価できる。ただし、調査に使えるログは約 1 か月分しかなく、2025 年 12 月の公開から今回まで誰もキーを使わなかったかは検証できていない。公開リポジトリのキーは、発見された時点ではなく公開された時点から漏えいとみなすのが妥当だと考える。</div>
+          <div class="key-points">
+            <ul>
+              <li>読み取りのみで、調査できた約 1 か月分のログ上はアカウントの改変なし。侵入者が変更したのは、自身がキーで作った 2 アカウントだけ</li>
+              <li>有効なメールがある 62,129 人に通知。閉鎖済み HEY アドレスしかない約 11,000 人のうち、連絡できたのは 363 人で、約 10,700 人には届いていない</li>
+              <li>対策は、課金キーを社内ネットワークからのみ受け付ける設定、製品ごとにキーの範囲を分離、スキャナの無視注記を廃止、本番専用キーがないと Fizzy を起動させない仕様</li>
+            </ul>
+          </div>
+          <div class="why-it-matters">💡 リポジトリを公開する前に、過去のシークレットスキャン例外と dev/prod 共用キーを棚卸ししておくと、同じ経路での流出を防げる。</div>
+          <div class="meta">
+            <span>37signals</span>
+            <span class="engagement">🔖 10</span>
+            <span>⏱ 8 min read</span>
+            <span>2026-12-30</span>
+          </div>
         </div>
-        <div class="summary">12 月 5 日、OpenAI と Anthropic はそれぞれ未公開の AI モデルが現行の公開鍵暗号の弱点を独立に発見したと米政府へ報告した。これを受け 12 月 30 日、NSA を中心とする米 5 機関が共同声明を出し、優先的に置き換えるべきアルゴリズムを名指しした。声明自体に期限はなく、脅威評価も 12 月 2 日時点から変わっていない。期限を定めたのは同日公表の NIST の改定スケジュールである。384 ビット未満の楕円曲線鍵（P-256、Ed25519 など）は即時に非推奨となり、2027 年末以降は使用不可になる。従来は 2030 年末に非推奨とする計画だったため、8 年の前倒しだ。RSA（2048 ビット以上）、P-384、P-521 は 2028 年末に非推奨、2032 年末に使用不可となる予定で、従来の 2030 年・2035 年から動いた。FIPS 186 形式の Diffie-Hellman パラメータは即時に使用不可、DSA、VPN の IKE グループ 22〜24、ペアリング系楕円曲線暗号は「直ちに対応」に分類された。RSA は声明の優先リストには入っていない。ML-KEM との併用（ハイブリッド）方式は期限後も鍵交換に使える。Google Chrome は 2027 年 3 月 15 日から P-256 鍵を使う認証局を信頼しなくなり、OpenAI と Anthropic は自社の PQC 移行を 2027 年初頭へ前倒しする。日本政府も 12 月 25 日に、今年度内の PQC 移行ロードマップ策定を表明した。</div>
-        <div class="editorial">🧠 昨日の RSA・ECC「2032 年」報道から、P-256 の期限が 2027 年末まで縮んだ。AI が暗号の弱点を見つけたという 2 社の報告は詳細が非公開で、どのアルゴリズムへのどんな攻撃かは未検証だ。ただし Chrome の 2027 年 3 月という具体日が出た以上、議論の段階は過ぎている。一方で RSA が優先リストに入っていない点は、期限が再び動く余地を残す。</div>
-        <div class="key-points">
-          <ul>
-            <li>384 ビット未満の楕円曲線鍵は即時非推奨、2027 年末で使用不可（従来は 2030 年末に非推奨）</li>
-            <li>RSA 2048 ビット以上・P-384・P-521 は 2028 年末に非推奨、2032 年末に使用不可の予定</li>
-            <li>Chrome は 2027 年 3 月 15 日から P-256 鍵を使う認証局を信頼しない</li>
-          </ul>
+        <div class="card featured">
+          <div class="card-header">
+            <span class="tag tag-ai">AI</span>
+            <span class="content-type">🔬 研究</span>
+            <h3><a href="https://microsoft.github.io/TRELLIS.3/">Microsoft Research が 3D 生成モデル TRELLIS.3 を公開、生成・編集・部品分解を 1 モデルで</a></h3>
+          </div>
+          <div class="summary">TRELLIS.3 は、従来の VAE（潜在空間への圧縮）を使わず、明示的なジオメトリを直接扱うフローマッチング方式の 3D 生成モデルである。3.88B パラメータの疎 Transformer で、ボクセルグリッドを 16³ ボクセルのブロックに分けて処理する。全体生成だけでなく、選択領域の局所編集、部品の単体生成（取っ手だけ別パーツとして作る等）、シーンの外挿ができ、エージェントが形状を確認しながら同じモデルを繰り返し呼ぶ使い方も想定している。</div>
+          <div class="key-points">
+            <ul>
+              <li>ギャラリーは 14 ドメイン 210 件の単一画像 2048³ 生成で、TRELLIS.2・Pixal3D・Hi3D 1.0・UltraShape と比較している</li>
+              <li>条件入力は、テキスト、RGB ビュー、クレイレンダー、マスク、点群。セマンティック用に Qwen3-VL、空間用に DINOv3 を凍結エンコーダとして使う</li>
+              <li>ページ上の記載は学術・研究目的のみで、商用利用は想定外。実際のライセンスはリポジトリ（microsoft/TRELLIS.3）で確認が必要</li>
+            </ul>
+          </div>
+          <div class="why-it-matters">💡 3D アセットの自動生成をプロダクトに組み込む場合、まずライセンスが商用利用を許すかを確認してから評価に入るとよい。</div>
+          <div class="meta">
+            <span>Microsoft Research</span>
+            <span class="engagement">▲ 675</span>
+            <span>⏱ 6 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-        <div class="why-it-matters">💡 TLS 証明書や JWT 署名に P-256 / Ed25519 を使っているなら、2027 年内に暗号の棚卸しと ML-KEM・ML-DSA 対応の計画が必要になる。</div>
-        <div class="meta">
-          <span>TechnoEdge</span>
-          <span class="engagement">🔖 14</span>
-          <span>⏱ 5 min read</span>
-          <span>2026-12-31</span>
+        <div class="card featured">
+          <div class="card-header">
+            <span class="tag tag-security">Security</span>
+            <span class="content-type">🔒 セキュリティ</span>
+            <h3><a href="https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh">Vim の modeline 経由でファイルを開くだけでコマンド実行、CVE-2026-160591（9.2.1608 で修正）</a></h3>
+          </div>
+          <div class="summary">Vim のオプション検証関数 validate_opt_idx() が、キーコード系オプション（t_xx など）の検証を飛ばしていた。このため modeline からキーコードを設定でき、&#x27;modelinestrict&#x27; を有効にしても、サンドボックスでも防げない。攻撃者は端末が返すカーソル位置レポートの文字列をキー入力に割り当て、エディタコマンドを実行させる。通常のテキストファイルの modeline だけで成立する。</div>
+          <div class="key-points">
+            <ul>
+              <li>CVSS v4 は 8.5（High）。9.2.1608 より前のバージョンが対象</li>
+              <li>条件は、Unix 系の端末版 Vim、modeline 有効（非 root ユーザーの既定）、被害者が当該ファイルを開くこと。GUI 版は影響を受けない</li>
+              <li>フォーカスレポート応答と tags ファイル経由でも同じ欠陥があり、&#x27;nomodeline&#x27; でも成立するとされる</li>
+            </ul>
+          </div>
+          <div class="why-it-matters">💡 端末版 Vim を使うなら 9.2.1608 以降に更新する。更新まで、信頼できないファイルは :set nomodeline だけに頼らず開かない。</div>
+          <div class="meta">
+            <span>GitHub Security Advisory</span>
+            <span class="engagement">▲ 106</span>
+            <span>⏱ 4 min read</span>
+            <span>2026-12-28</span>
+          </div>
         </div>
-      </div>
-
-      <div class="card featured">
-        <div class="card-header">
-          <span class="tag tag-ai">AI</span>
-          <span class="content-type">📦 リリース</span>
-          <h3><a href="https://spacexsi.com/news/grok-5">SpaceX Super Intelligence が Grok 5 を発表、1.8 兆パラメータ</a></h3>
-        </div>
-        <div class="summary">SpaceX Super Intelligence（旧 SpaceXSI）が 12 月 31 日に Grok 5 を発表した。ループ型 Transformer の 1.8 兆パラメータモデルで、NVIDIA GPU 22 万基を使い 11 日間で 100 兆トークンを学習したという。Artificial Analysis のスコアは 60 で、Gemini 4 Neon と並び、OpenAI と Anthropic の最上位モデルにわずかに届かない水準。Grok 4.7 からは 25 ポイント上がった。提供は限定ベータで、価格とコンテキスト長は公表されていない。</div>
-        <div class="key-points">
-          <ul>
-            <li>学習は 100 兆トークン・GPU 22 万基・11 日間、独自の C++ スタックを使用</li>
-            <li>GB300 NVL72 ラックの中央値は定格 136 kW の 86% で稼働、次期モデルは 91%</li>
-            <li>Artificial Analysis スコア 60 で Gemini 4 Neon と並び、Grok 4.7 から +25</li>
-          </ul>
-        </div>
-        <div class="why-it-matters">💡 クローズドベータで価格も API 条件も不明のため、現時点で選定に入れるのは早い。第三者ベンチの追試を待ちたい。</div>
-        <div class="meta">
-          <span>SpaceX Super Intelligence</span>
-          <span class="engagement">▲ 682</span>
-          <span>⏱ 4 min read</span>
-          <span>2026-12-31</span>
-        </div>
-      </div>
-
-      <div class="card featured">
-        <div class="card-header">
-          <span class="tag tag-ai">AI</span>
-          <span class="content-type">📦 リリース</span>
-          <h3><a href="https://river.ai/river-1-base">River が 2.66 兆パラメータのオープンウェイト River-1-Base を公開</a></h3>
-        </div>
-        <div class="summary">元 xAI 共同創業者 Igor Babuschkin 氏が率いる River が 12 月 31 日、River-1-Base を公開した。総パラメータ 2.66 兆、アクティブ 528 億で、コンテキストは 100 万トークン。4 人のチームが約 60 日で作り、計算コストは GB300 を約 138 万 GPU 時間使い、1 時間 5.45 ドルの例示レートで約 750 万ドルと見積もられている。Simon Willison 氏は instruct 版が OpenRouter に載るまで試していない。</div>
-        <div class="key-points">
-          <ul>
-            <li>総 2.66T・アクティブ 52.8B、コンテキスト 1M のオープンウェイト</li>
-            <li>Hugging Face 上のサイズは 5.32 TB、派生モデル名に「River」を含める条項付き</li>
-            <li>約 1.38M GB300 GPU 時間で約 750 万ドル（例示レート）</li>
-          </ul>
-        </div>
-        <div class="why-it-matters">💡 5.32 TB はローカル実行の対象外で、当面は API 提供や蒸留版が現実的。ライセンスの命名条項も確認が必要。</div>
-        <div class="meta">
-          <span>River / Simon Willison</span>
-          <span class="engagement">▲ 567</span>
-          <span>⏱ 4 min read</span>
-          <span>2026-12-31</span>
-        </div>
-      </div>
-
     </div>
 
     <div class="section" id="dev-engineering">
       <div class="section-title">⚡ Dev &amp; Engineering</div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-infra">Infra</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html">Brendan Gregg「Performance Prompts」: 性能分析の第三の時代は AI プロンプト</a></h3>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-ai">AI</span>
+            <span class="content-type">📜 解説</span>
+            <h3><a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">Armin Ronacher「Agents Don&#x27;t Hallucinate」: エージェントの誤推測は反復で潰せる</a></h3>
+          </div>
+          <div class="summary">著者はモデルに、ソースも仕様もない新言語のコンパイル済みバイナリだけを渡し、言語を解析させた。エージェントは --help とシンボルダンプからキーワードと標準ライブラリのソースを見つけ、構文を推測してエラーを分類し、約 5 分でサンプルと暫定ドキュメントを作った。推測の誤りは次のツール呼び出しで棄却されるので、ループ内のハルシネーションは安価だと論じる。</div>
+          <div class="key-points">
+            <ul>
+              <li>別セッションが暫定ドキュメントだけで動作し、誤り（unit にリテラルがない、実際は () が使える）を実行で訂正した</li>
+              <li>DeepSeek V4.1 Flash でも別経路で成功。標準ライブラリのソースを削った条件でも、遅くなるが成功した</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>Armin Ronacher</span>
+            <span class="engagement">▲ 46</span>
+            <span>⏱ 7 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-        <div class="summary">Brendan Gregg 氏は、性能エンジニアリングを数式の時代、ツールの時代に続き、プロンプト・スキル・エージェントの時代に入ったと論じる。CPU プロファイル 1 時間分から最適化案 10 件を期待高速化率順の表にさせ、トレードオフ列を付け、コードは書かせない指示が基本形だ。他者が修正中の案を除く一文を足して、既に修正済みの案の再発見を防いだ。</div>
-        <div class="key-points">
-          <ul>
-            <li>継続プロファイラの 1 時間分から最適化 10 件を表で出させ、サブエージェントを使わせる</li>
-            <li>採択後は canary・staging・統計テストまで AI が回し、PR を作る。週あたり数十件のバグを修正</li>
-            <li>SREcon EU 2026（46 分）と Linux Plumbers 2026（23 分）の講演あり</li>
-          </ul>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-dev">Dev</span>
+            <span class="content-type">📜 解説</span>
+            <h3><a href="https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/">localhost には任意のサブドメインが自動で付く: /etc/hosts 編集なしでマルチドメイン開発</a></h3>
+          </div>
+          <div class="summary">anything.localhost や a.b.localhost のように、localhost の配下は全て 127.0.0.1 に解決される。hosts ファイルの編集が要らず、ブラウザはこれらを HTTPS なしでも安全なコンテキストとして扱うため、Cookie のスコープ分離やサブドメイン別ルーティングの検証に使える。</div>
+          <div class="key-points">
+            <ul>
+              <li>対応ブラウザ・OS の一覧は記事に記載なし。手元の環境で名前解決を確認してから採用する</li>
+              <li>HN で 882 ポイントを集め、今日の front page で最高クラスの反応</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>charemza.name</span>
+            <span class="engagement">▲ 882</span>
+            <span>⏱ 3 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-        <div class="meta">
-          <span>brendangregg.com</span>
-          <span class="engagement">▲ 309</span>
-          <span>⏱ 8 min read</span>
-          <span>2026-12-31</span>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-dev">Dev</span>
+            <span class="content-type">👀 注目</span>
+            <h3><a href="https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/">「ボトルネックはソフトウェアの供給でなく需要では」Jason Gorman</a></h3>
+          </div>
+          <div class="summary">ソフトウェアを速く安く作れるようになれば、満たされていない需要が吸収するという前提が業界にはある。著者は App Store のデータ（futigo.io 経由）で、アプリの追加は加速しているのに需要はほとんど動いていないと指摘し、制約はユーザーの注意にあるのではと問う。エージェントや「ファクトリー」の整備より、価値のある課題の発見に時間を使うべきだと結ぶ。</div>
+          <div class="key-points">
+            <ul>
+              <li>記事内に具体的な数値はなく、根拠は外部データ（futigo.io）へのリンクのみ。数値は未検証</li>
+              <li>コード生成の高速化だけでは、需要がなければ価値にならないというのが主張の要点</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>Codemanship</span>
+            <span class="engagement">▲ 469</span>
+            <span>⏱ 4 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-dev">Dev</span>
-          <span class="content-type">📦 リリース</span>
-          <h3><a href="https://nimony.org/version_6_0_0.html">Nimony 6.0.0 が初の安定版、6 系ではソース互換を維持</a></h3>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-frontend">Frontend</span>
+            <span class="content-type">📜 解説</span>
+            <h3><a href="https://roblillack.net/write-html-email">「HTML メールを送ろう」: 72 桁折り返しのプレーンテキスト慣習への反論</a></h3>
+          </div>
+          <div class="summary">プレーンテキスト派が根拠にする RFC 1855（65 桁未満）や RFC 5322（推奨 78 桁）は、改行位置を送信者が決める前提にある。iPhone で OpenBSD の告知が二重に折り返されて箇条書きが崩れる例や、返信ごとに &gt; が増えて再折り返しされる引用の崩れを挙げ、format=flowed は Apple が 2009 年に削除したと指摘する。</div>
+          <div class="key-points">
+            <ul>
+              <li>WCAG の 400% ズームでは 1 行約 33 文字になり、72 桁折り返しでは読めない</li>
+              <li>提案は、構造を使った HTML を既定にし、生成したプレーンテキスト部を併送。クライアント側はスクリプトや自動リモート読込を防ぐこと</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>roblillack.net</span>
+            <span class="engagement">▲ 53</span>
+            <span>⏱ 5 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-        <div class="summary">Nim の次世代実装 Nimony が 12 月 29 日に 6.0.0 を出した。6 系の間は 6.0.0 でコンパイルできるコードがコンパイルできる状態を保つ。0.6.4 以降の 1 か月で 600 件超のバグを修正し、ファザーが 128 件、LLM 駆動のテストが 1,500 件超を報告した。</div>
-        <div class="key-points">
-          <ul>
-            <li>境界チェックのコストは移植ゲームの bot 対戦で CPU 時間 13% 減、チェック無効時との差は 1% 以内</li>
-            <li>独自バックエンドは C コンパイラ経路よりフルビルドが 2.7 倍速い</li>
-            <li>`--os:embedded --cpu:arm32` で Cortex-M を対象化、3 か月ごとにリリース</li>
-          </ul>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-dev">Dev</span>
+            <span class="content-type">🛠 ツール</span>
+            <h3><a href="https://ooopsie.dev/">OoOpsie: アウトオブオーダー実行を 1 サイクルずつ見られる CPU パイプラインシミュレータ</a></h3>
+          </div>
+          <div class="summary">ブラウザ上で、命令が並行して実行され分岐予測が外れる様子をサイクル単位で再生・逆再生できる教材。C またはアセンブリを Compiler Explorer 経由で x86-64 にコンパイルして流せる。Spectre/Meltdown で、破棄された処理から秘密が漏れる様子も示す。</div>
+          <div class="key-points">
+            <ul>
+              <li>Intel 486 から Golden Cove、AMD Zen 2〜5、Arm Neoverse N1/V1/V2、Alpha 21264、PS2 の R5900 など数十のコアを収録</li>
+              <li>サイクル数は実機チューニングに使わないよう注意書きあり。BSD 2-clause ライセンス</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>ooopsie.dev</span>
+            <span class="engagement">▲ 164</span>
+            <span>⏱ 5 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-        <div class="meta">
-          <span>nimony.org</span>
-          <span class="engagement">▲ 150</span>
-          <span>⏱ 5 min read</span>
-          <span>2026-12-31</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-oss">OSS</span>
-          <span class="content-type">📦 リリース</span>
-          <h3><a href="https://lwn.net/Articles/1117144/">Niri 26.12 リリース、キーバインド・リモートアクセス・ウルトラワイド対応を強化</a></h3>
-        </div>
-        <div class="summary">スクロール型タイリングの Wayland コンポジタ Niri が 26.12 を出した。LWN の記事によれば、キーバインドの新オプション、リモートアクセス機能、ウルトラワイドモニター向けの改善が入った。詳細な変更点は GitHub のリリースページにまとまっている。</div>
-        <div class="key-points">
-          <ul>
-            <li>新しいキーバインド設定オプションを追加</li>
-            <li>リモートアクセス機能を追加、ウルトラワイドモニター向けに改善</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>LWN.net</span>
-          <span class="engagement">▲ 177</span>
-          <span>⏱ 3 min read</span>
-          <span>2026-12-31</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-security">Security</span>
-          <span class="content-type">🔒 セキュリティ</span>
-          <h3><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">Claude Desktop が不正検知の Sift を読み込み、チャット題名を送信していたとの調査</a></h3>
-        </div>
-        <div class="summary">DavidBellamy 氏のリポジトリは、macOS 版 Claude Desktop の Chromium キャッシュから、不正検知サービス Sift のスクリプトが読み込まれていた証拠を示す。`s-cdn.anthropic.com` は `b-0.hexagon-cdn.com` への CNAME で、ビーコンには平文のチャット題名、アカウント UUID、約 75 個の端末指紋が含まれたと主張する。本文は含まれないとする。Anthropic は Sift をサブプロセッサ一覧に載せている。いずれも作者の主張で、独立検証はされていない。</div>
-        <div class="key-points">
-          <ul>
-            <li>ビーコンのファイルは 6,437 バイト、Sift の s.js は 25,301 バイトで fingerprintjs2 を同梱</li>
-            <li>SHA-256 と確認手順を公開し、利用者が自分のキャッシュで検証できる</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>GitHub</span>
-          <span class="engagement">▲ 649</span>
-          <span>⏱ 4 min read</span>
-          <span>2026-12-31</span>
-        </div>
-      </div>
-
     </div>
 
     <div class="section" id="jp-community">
       <div class="section-title">🇯🇵 日本語テックコミュニティ</div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-ai">AI</span>
-          <span class="content-type">👀 注目</span>
-          <h3><a href="https://yaneuraou.yaneu.com/2026/12/31/astra-6-3-is-breaking-shogi-ai/">GPT-6.3 Astra が将棋 AI の開発現場を変えている（やねうらお氏）</a></h3>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-dev">Dev</span>
+            <span class="content-type">🛠 ツール</span>
+            <h3><a href="https://dev.classmethod.jp/articles/fastapi-official-mcp-server/">既存の FastAPI に 2 行足すだけで MCP サーバーが作れるようになったので試してみた</a></h3>
+          </div>
+          <div class="summary">FastAPI 0.169.0 以降で MCP サーバー機能が組み込まれた。main.py に mcp = app.mcp() と、既存ルートの上に @mcp.tool を足すだけで /mcp が公開される。REST エンドポイントはそのまま動く。筆者は ECS Express Mode 上の FastAPI を、Bedrock AgentCore Runtime 上の Strands Agents から呼んで確認した。</div>
+          <div class="key-points">
+            <ul>
+              <li>要件は Python 3.11 以上。検証環境は FastAPI 0.170.1、Python 3.14.3、Claude Code 2.1.358</li>
+              <li>REST の認証は MCP に自動では及ばない。非 localhost では FASTMCP_HTTP_ALLOWED_HOSTS でホスト許可が必要</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>DevelopersIO</span>
+            <span class="engagement">🔖 39</span>
+            <span>⏱ 6 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-        <div class="summary">やねうらお氏は、12 月公開の GPT-6.3 Astra により将棋 AI の NNUE 学習器の開発が急速に進んだと書く。RTX 5090 での学習器 tatara は毎秒 400 万〜1000 万局面を処理し、1000 億局面（約 4TB）を 2 時間 47 分で読める計算になり、HDD の読み出しが律速になった。実験計画から棋力計測まで Astra に任せる開発者も出ている。</div>
-        <div class="key-points">
-          <ul>
-            <li>半年前と比べ NNUE の学習時間は約 1/10 との著者見積もり</li>
-            <li>RTX 3080 Ti で毎秒 262 万→608 万局面（約 2.3 倍）、ただし同棋力到達時間が 1/2.3 になるとは限らない</li>
-          </ul>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-dev">Dev</span>
+            <span class="content-type">👀 注目</span>
+            <h3><a href="https://zenn.dev/karamage/articles/49662933e2b0ae">2027 年、新言語 Blood で変わる AI 駆動開発</a></h3>
+          </div>
+          <div class="summary">OpenCode の開発チームが作ったとされる言語 Blood の紹介。関数が使う外部サービスを needs { } で宣言し、宣言のない外部呼び出しはコンパイルが通らない。provide { } でモックなしに実装を差し替えてテストでき、外部パッケージは既定で権限ゼロ、FFI と生ポインタは禁止。</div>
+          <div class="key-points">
+            <ul>
+              <li>著者の報告では、360 万行のコードベースで 1 行を変更したときの型・所有権・影響テストの確認が約 0.2 秒</li>
+              <li>v0.0.26 時点で公開 API の約束を明示する構文など未実装があり、性能評価は著者個人の検証に基づく</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>Zenn</span>
+            <span class="engagement">🔖 135</span>
+            <span>⏱ 8 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-        <div class="meta">
-          <span>やねうらお.com</span>
-          <span class="engagement">🔖 227</span>
-          <span>⏱ 6 min read</span>
-          <span>2026-12-31</span>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-ai">AI</span>
+            <span class="content-type">🛠 ツール</span>
+            <h3><a href="https://zenn.dev/pagoragi/articles/t3-code-vps-ai-workspace">開発・情報収集・記憶共有まで、T3 Code と VPS で作る個人用 AI 環境</a></h3>
+          </div>
+          <div class="summary">T3 Code のサーバーを 1 台の Linux VPS に置き、スマホと PC から Tailscale 経由で同じ会話を開く構成。Codex に修正を頼み、Claude Code にレビューさせる使い分けができ、未コミットの変更も共有される。t3 service install、t3 pair --tailscale で設定する。</div>
+          <div class="key-points">
+            <ul>
+              <li>OVHcloud US の VPS-4（8 vCPU、24GB、月額 27.50 ドル）で、8 日間の CPU 使用率 95 パーセンタイルは 42.0%、メモリは 2.83GiB</li>
+              <li>並列エージェントなら 6〜8 vCPU と 12〜16GB が目安。ペアリング用のリンクと QR は共有しない</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>Zenn</span>
+            <span class="engagement">🔖 14</span>
+            <span>⏱ 6 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-ai">AI</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://qiita.com/tabzipsa/items/0bcb114b2ca9e1afe7d3">LLM にタブ ID を 500 個書き写させるのをやめたら、分類が 45 秒から 4 秒になった</a></h3>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-security">Security</span>
+            <span class="content-type">📜 解説</span>
+            <h3><a href="https://zenn.dev/task4233/articles/approval-record-tamper-resistance">サーバが侵害されても「誰が何を承認したか」を偽れない記録は作れるか</a></h3>
+          </div>
+          <div class="summary">サーバが完全に侵害されると、改ざん不能ストレージでも偽の記録を新規に書かれる。著者は、パスキーによる操作ハッシュへの署名、本人確認と公開鍵ハッシュの結合、独立した承認画面、Merkle ログと外部ウィットネスを重ねる設計を示す。</div>
+          <div class="key-points">
+            <ul>
+              <li>復旧経路が最も弱く、鍵の追加・復旧時に本人確認をやり直すことを推奨</li>
+              <li>結論は、完全に偽造不能な記録は作れず、攻撃者に複数の独立した主体の侵害を要求する設計にとどまる</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>Zenn</span>
+            <span>⏱ 8 min read</span>
+            <span>2026-12-31</span>
+          </div>
         </div>
-        <div class="summary">Chrome 拡張でタブを AI に分類させると遅い原因は、推論よりもタブ ID と確信度を長く書き写す出力量だった。同じホスト名のタブを先にまとめて 1 から番号を振り、番号だけを返させ、展開はサーバー側で行うと、500 タブ（92 サイト）で 45.7 秒が 3.5〜4.1 秒になった。</div>
-        <div class="key-points">
-          <ul>
-            <li>出力は 200 タブで約 3,000〜3,600 トークンから 400 トークン弱へ</li>
-            <li>ボタン押下から完了までは 100 タブで 28 秒→9.6〜12.4 秒、AI 以外の Chrome 側処理が残る</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>Qiita</span>
-          <span>⏱ 4 min read</span>
-          <span>2026-12-31</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-infra">Infra</span>
-          <span class="content-type">📜 解説</span>
-          <h3><a href="https://qiita.com/Haradasn/items/890fbdfaca196db9a73c">Lambda MicroVMs の自動再開の注意点: 止めた後の最初の接続で 12 台すべてがエラー</a></h3>
-        </div>
-        <div class="summary">Qiita の人気記事で、Lambda MicroVMs の自動再開を使う際、停止後に最初に接続すると 12 台すべてでエラーになったという検証報告。再開直後の接続を前提にした設計を見直すきっかけになる。</div>
-        <div class="key-points">
-          <ul>
-            <li>検証した 12 台すべてで、停止後の最初の接続がエラー</li>
-            <li>自動再開を使う構成では、初回接続の失敗を織り込んだリトライ設計が必要</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>Qiita</span>
-          <span>⏱ 5 min read</span>
-          <span>2026-12-31</span>
-        </div>
-      </div>
-
     </div>
 
     <div class="section" id="code-tools">
       <div class="section-title">🛠 Code &amp; Tools</div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-security">Security</span>
-          <span class="content-type">🛠 ツール</span>
-          <h3><a href="https://github.com/OWASP/CVE-Lite-CLI">OWASP CVE Lite CLI: 脆弱性を見つけ、直すコマンドまで出す依存関係スキャナ</a></h3>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-oss">OSS</span>
+            <span class="content-type">🛠 ツール</span>
+            <h3><a href="https://zenn.dev/kariya_mitsuru/articles/14191a1da5b253">mise が便利だからみんなで使おう: ツール導入・環境変数・タスクを 1 つに</a></h3>
+          </div>
+          <div class="summary">Rust 製の mise は、mise use -g yq aws gh ripgrep fzf uv のように複数ツールを一度に入れられ、sudo は原則不要。設定は ~/.config/mise/config.toml に記録され、新マシンでは mise install で復元できる。mise use node@22 で mise.toml が作られ、cd で版が切り替わる。</div>
+          <div class="key-points">
+            <ul>
+              <li>公開から 24 時間以内の版を既定で無視するため、侵害されたリリースを拾うリスクが下がる</li>
+              <li>conda 版 vim は Lua/Ruby 非対応、tmux は Sixel 非対応。サードパーティプラグインは権限付きで動くので導入前に確認する</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>Zenn</span>
+            <span>⏱ 7 min read</span>
+            <span>2026-12-31</span>
+          </div>
         </div>
-        <div class="summary">OWASP Lab Project の MIT ライセンス製スキャナ。ロックファイルを OSV と npm advisory API に照合し、`npm install` や `pnpm add` の修正コマンドを直接依存・間接依存別に提示する。`--fix` で検証済みの直接依存を更新して再スキャンできる。</div>
-        <div class="key-points">
-          <ul>
-            <li>npm・pnpm・Yarn・Bun と Python（`--python`）に対応、出力は SARIF・CycloneDX・SPDX・HTML</li>
-            <li>リリース後の待機期間（cooldown）を警告し、SolidJS や Valibot が採用</li>
-          </ul>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-oss">OSS</span>
+            <span class="content-type">👀 注目</span>
+            <h3><a href="https://github.com/RoanBrand/espix">espix: ESP32 向け Unix 系カーネル/ランタイム</a></h3>
+          </div>
+          <div class="summary">ESP-IDF 上に独自カーネルを載せ、Linux システムコールを実装して小さな Linux プログラムを再コンパイルで動かせる。プロセス、スレッド、シグナル、パイプ、ソケットに加え、VNC 経由のデスクトップ、pkg による BusyBox・MicroPython・SQLite の導入ができる。</div>
+          <div class="key-points">
+            <ul>
+              <li>対応は ESP32-S3 と S31（P4 は予定）。TinyGo は S31 のみ。MIT ライセンス</li>
+              <li>SSH、Tailscale、WireGuard、systemd 形式のユニット、ロールバック付きネットワーク更新に対応</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>GitHub</span>
+            <span class="engagement">⭐ 326</span>
+            <span>⏱ 4 min read</span>
+            <span>2027-01-01</span>
+          </div>
         </div>
-        <div class="meta">
-          <span>GitHub</span>
-          <span class="engagement">⭐ 871</span>
-          <span>⏱ 3 min read</span>
-          <span>2026-12-31</span>
+        <div class="card">
+          <div class="card-header">
+            <span class="tag tag-product">Product</span>
+            <span class="content-type">📦 リリース</span>
+            <h3><a href="https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html">JetBrains が既存 IDE の後継「JetBrains Focus」を発表、基本無料で全言語対応</a></h3>
+          </div>
+          <div class="summary">IntelliJ IDEA や PhpStorm などの後継として、全プログラミング言語に対応する Focus を発表した。基本版には、Claude・Codex・JetBrains AI を使うエージェント開発の JetBrains Air とバージョン管理付きエディタが含まれる。既存のプロジェクト、プラグイン、ライセンスは互換。</div>
+          <div class="key-points">
+            <ul>
+              <li>言語別のコード解析、デバッガ、プロファイラはプラグインとして提供予定。早期アクセスは 2027 年初頭</li>
+              <li>AI エージェント向けにタイプ情報と参照関係を返す IDE CLI も発表</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <span>Publickey</span>
+            <span>⏱ 4 min read</span>
+            <span>2026-12-21</span>
+          </div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="tag tag-oss">OSS</span>
-          <span class="content-type">🛠 ツール</span>
-          <h3><a href="https://gigazine.net/news/20261231-linux-on-apple-silicon-m1-m6/">Aurora Silicon: Apple Silicon Mac で Linux/Windows を動かすオープンソース基盤</a></h3>
-        </div>
-        <div class="summary">M1〜M6 と MacBook Neo を対象に、Fedora、Arch Linux ARM、Debian、NixOS、Ubuntu を選んでインストールできる。デスクトップは KDE Plasma、GNOME、ミニマルから選ぶ。Windows 用ドライバーは開発中。</div>
-        <div class="key-points">
-          <ul>
-            <li>MacBook Neo（A18 Pro）では 31 機能が正常、3 機能が部分動作</li>
-            <li>記事時点のインストール実績は 1,224 件</li>
-          </ul>
-        </div>
-        <div class="meta">
-          <span>GIGAZINE</span>
-          <span class="engagement">🔖 19</span>
-          <span>⏱ 3 min read</span>
-          <span>2026-12-31</span>
-        </div>
-      </div>
-
     </div>
 
     <div class="section" id="quick-links">
       <div class="section-title">🔗 Quick Links</div>
-
-      <div class="quick-link">
-        <span class="tag tag-security">Security</span>
-        <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">ChatGPT Desktop、学習と分析をオフにしてもローカルコードをアップロードするとの報告</a>
-        <span class="quick-summary">— HN で 1,309 ポイントを集めた。</span>
-        <span class="meta">mooth.ai</span>
-      </div>
-      <div class="quick-link">
-        <span class="tag tag-dev">Dev</span>
-        <a href="https://orlp.net/blog/anchorsort/">Anchorsort: シンプルな安定インプレース O(n log n) ソート</a>
-        <span class="quick-summary">— 安定性とインプレースを両立する新しいソートの解説。</span>
-        <span class="meta">orlp.net</span>
-      </div>
-      <div class="quick-link">
-        <span class="tag tag-dev">Dev</span>
-        <a href="https://fil-c.org/forks">Fil-C Forks</a>
-        <span class="quick-summary">— メモリ安全な C 実装 Fil-C の fork に関する記事。</span>
-        <span class="meta">fil-c.org</span>
-      </div>
-      <div class="quick-link">
-        <span class="tag tag-oss">OSS</span>
-        <a href="https://www.gnu.org/philosophy/tentative-no-llm-code.html">Please Do Not Install Code Generated By LLMs Into GNU Packages</a>
-        <span class="quick-summary">— GNU が LLM 生成コードの取り込みを控えるよう求める暫定見解。</span>
-        <span class="meta">gnu.org</span>
-      </div>
-      <div class="quick-link">
-        <span class="tag tag-ai">AI</span>
-        <a href="https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/">&quot;Good Enough&quot; Local Inference on Mac</a>
-        <span class="quick-summary">— Mac でのローカル推論を実用水準にする構成の解説。</span>
-        <span class="meta">nightwatchcybersecurity.com</span>
-      </div>
+        <div class="quick-link">
+          <span class="tag tag-dev">Dev</span>
+          <a href="https://ignorethecode.net/blog/2026/12/30/the_mac_i_want_is_linux/">The Mac I Want is Linux</a>
+          <span class="quick-summary">— Mac に求める姿が Linux に近いとする論考（Lobsters 90 点）。</span>
+          <span class="meta">ignorethecode.net</span>
+        </div>
+        <div class="quick-link">
+          <span class="tag tag-security">Security</span>
+          <a href="https://just-use-rsa-4096-and-stop-caring.com/">Sysadmins: Just use RSA-4096 and stop caring</a>
+          <span class="quick-summary">— RSA-4096 を使い続ければよいとする主張（Lobsters 51 点）。</span>
+          <span class="meta">just-use-rsa-4096-and-stop-caring.com</span>
+        </div>
+        <div class="quick-link">
+          <span class="tag tag-data">Data</span>
+          <a href="https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html">Amazon Aurora DSQL にナノ秒単位のポイントインタイムリカバリ</a>
+          <span class="quick-summary">— サーバーレス PostgreSQL 互換 DB で、ナノ秒精度の時刻指定による復元が可能に。</span>
+          <span class="meta">Publickey</span>
+        </div>
+        <div class="quick-link">
+          <span class="tag tag-infra">Infra</span>
+          <a href="https://www.publickey1.jp/blog/26/webrailwayweb.html">Railway が静的 Web サイトのホスティングを無料提供へ</a>
+          <span class="quick-summary">— Railway Websites はグローバル CDN 経由で配信する。</span>
+          <span class="meta">Publickey</span>
+        </div>
+        <div class="quick-link">
+          <span class="tag tag-frontend">Frontend</span>
+          <a href="https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html">State of JavaScript 2026 発表、AI 時代にフレームワーク選択の意味は薄れたか</a>
+          <span class="quick-summary">— 約 2,600 人の回答から、AI がコードを書くほどフレームワーク選択の比重が下がる傾向を論じる。</span>
+          <span class="meta">Publickey</span>
+        </div>
+        <div class="quick-link">
+          <span class="tag tag-infra">Infra</span>
+          <a href="https://zenn.dev/hiyanger/articles/1b07db2e85f6da">AWS で通知しておくべきセキュリティ設定</a>
+          <span class="quick-summary">— AWS アカウントで通知を有効にしておくべきセキュリティ関連の設定を整理。</span>
+          <span class="meta">Zenn</span>
+        </div>
     </div>
 
     <footer>
