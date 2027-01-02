@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI プロダクト動向 | Tech News Daily</title>
-<meta name="description" content="コーディング以外の仕事をするエージェントを、Claude Code や Codex の実行基盤（ハーネス）の上に作る例が増えている。Thoughtworks は 11 月 4 日公開の Technology Radar Vol.35 で、…">
+<meta name="description" content="エージェントが知っているのは、コンテキストウィンドウに入っている内容だけだ。実行中にユーザーがブラウザのタブを切り替える、AGENTS.md が編集される、MCP サーバーがつながってツールが増える。こうした変化は、エージェント自身のツー…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tech News Daily">
-<meta property="og:title" content="コーディング以外の仕事も、コーディングエージェントのハーネスで動かす — ループは自作せず借りる、業務側は薄いツール層にして渡す、道具を配るだけでは仕事の流れは変わらない | AI プロダクト動向">
-<meta property="og:description" content="コーディング以外の仕事をするエージェントを、Claude Code や Codex の実行基盤（ハーネス）の上に作る例が増えている。Thoughtworks は 11 月 4 日公開の Technology Radar Vol.35 で、…">
+<meta property="og:title" content="実行中に変わった状態をエージェントにどう伝えるか — system prompt は書き換えず末尾に足す、ユーザーの発言と混ぜずに枠を付ける、コンテキストから消えたら取り直す | AI プロダクト動向">
+<meta property="og:description" content="エージェントが知っているのは、コンテキストウィンドウに入っている内容だけだ。実行中にユーザーがブラウザのタブを切り替える、AGENTS.md が編集される、MCP サーバーがつながってツールが増える。こうした変化は、エージェント自身のツー…">
 <meta property="og:url" content="https://tech-news.kaion-lab.com/ai-trends.html">
 <meta property="og:image" content="https://tech-news.kaion-lab.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 <div class="container">
 <header>
   <h1>🧠 AI プロダクト動向</h1>
-  <p class="date">2026-12-31 発行（読了 10 分）</p>
+  <p class="date">2027-01-02 発行（読了 8 分）</p>
   <p class="tagline">実プロダクトのアーキテクチャ・使用例から AI 開発の現在地を週 3 回・1 号 1 テーマで深掘り</p>
   <nav class="site-nav">
     <a href="./">📰 日刊ダイジェスト</a>
@@ -85,80 +85,88 @@ footer a{color:var(--primary-500);text-decoration:none}
 </header>
 
 <div class="theme-hero">
-  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">CODING-HARNESS-REUSE</span></span>
-  <h2>コーディング以外の仕事も、コーディングエージェントのハーネスで動かす — ループは自作せず借りる、業務側は薄いツール層にして渡す、道具を配るだけでは仕事の流れは変わらない</h2>
-  <p class="lede">コーディング以外の仕事をするエージェントを、Claude Code や Codex の実行基盤（ハーネス）の上に作る例が増えている。Thoughtworks は 11 月 4 日公開の Technology Radar Vol.35 で、この手法を Trial に置いた。Tencent Hunyuan は 12 月 27〜28 日、Claude Code と Codex に手を加えずにロボットを操作させる研究 Hypa を公開した。一方、Anthropic が 12 月 7 日に公開した社会科学者 960 人のランダム化比較試験では、Claude Code を配っても研究の進め方はほとんど変わらなかった。使われたのはデータ整理や分析など、コードを書く部分に限られていた。今号は、自前のループを捨てる判断、業務をツールとして渡す形、ハーネスを借りても変わらない部分の 3 点を見る。</p>
+  <span class="kicker">今号のテーマ <span class="tag tag-ai" style="margin-left:.4rem">STATE-SYNC</span></span>
+  <h2>実行中に変わった状態をエージェントにどう伝えるか — system prompt は書き換えず末尾に足す、ユーザーの発言と混ぜずに枠を付ける、コンテキストから消えたら取り直す</h2>
+  <p class="lede">エージェントが知っているのは、コンテキストウィンドウに入っている内容だけだ。実行中にユーザーがブラウザのタブを切り替える、AGENTS.md が編集される、MCP サーバーがつながってツールが増える。こうした変化は、エージェント自身のツール呼び出しを経ずに起きる。12 月後半には、この「外で変わった状態」の渡し方について具体的な実装が続けて出た。Mastra は 12 月 20 日に State Signals を公開し、OpenClaw は 12 月 17 日に、指示の変更を system prompt の再構築ではなく履歴への追記で届ける変更をマージした。どちらも prompt cache を壊さずに、モデルに最新の状態を確実に読ませることを狙っている。今号は、状態を置く場所、更新の見せ方、消えた状態の取り直し方の 3 点を見る。</p>
 </div>
 
 <div class="tldr">
   <div class="label">TL;DR — 3 行で</div>
   <ul>
-    <li>非コーディング用のエージェントも、自前でエージェントループを組まずに、成熟したコーディングエージェントの実行基盤を借りて作り始めた。Thoughtworks は Claude Agent SDK、Codex SDK、OpenCode、Pi を挙げ、長いタスクでのコンテキスト圧縮、セッションの永続化、ヘッドレス実行がすでに揃っている点を利点とした。LangChain は広告運用の分析エージェントを、ファイルとシェルを持つコーディングエージェントとして作った</li>
-    <li>ハーネスには手を入れず、業務の側を少数のツールにして渡す。Tencent の Hypa は、ロボットを /spec・/status・/observe・/act・/finish の 5 つのツールだけで Claude Code と Codex に渡した。追加学習したモデルで、シミュレーション上の平均成功率は 34.0% から 64.7% に上がったと報告している。実機での検証はまだない</li>
-    <li>道具を配るだけでは、コーディング以外の仕事の流れは変わらない。Anthropic の試験では、Claude Code を渡された研究者が使ったのはデータ整理、分析、頑健性チェックだった。研究のアイデア出しや研究設計では、対照群との差がほとんど出なかった。論文の投稿数の増加は 4% で、統計的に有意ではなかった</li>
+    <li>実行中に変わった状態は、system prompt を書き換えずに会話の末尾へ足す形に揃いつつある。Mastra の State Signals は、状態を名前付きの「レーン」に分け、最初に全体（snapshot）、以降は差分（delta）を末尾に追加する。system prompt に現在の状態を埋め込むと、更新のたびに先頭が変わって prompt cache が外れるからだ</li>
+    <li>追記した更新は、ユーザーの発言と混ぜずに「ランタイムからの更新」と枠を付けて届ける。OpenClaw の検証では、枠のないユーザー発言として届けた指示変更に Sonnet が従ったのは 10 回中 2 回、GPT-5.5 は 0 回だった。専用の見出しで枠を付けた形では、Opus、Sonnet、GPT-5.5 の 3 モデルとも 10 回中 10 回従った</li>
+    <li>コンテキストの圧縮や切り詰めで過去の状態が消えたら、状態が変わっていなくても送り直す。Mastra は、ウィンドウ内に snapshot が残っているかを処理側に渡し、消えていれば改めて snapshot を送る。OpenClaw は、再構築のときに古い更新を片付け、履歴の窓から落ちた更新は差分だけを再送する</li>
   </ul>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 1: エージェントループは自作せず、成熟したコーディングエージェントの実行基盤を借りる</div>
+  <div class="section-title">📐 パターン 1: 変わった状態は system prompt を書き換えず、会話の末尾に足す</div>
   <div class="theme-section">
-    <p>Thoughtworks は Technology Radar Vol.35 で、「汎用エージェントのためのコーディングハーネス」を Trial に置いた。文書処理、運用サポート、移行計画のような非コーディングのエージェントは、これまでエージェントフレームワークを選んでループを自前で組むのが普通だった。それが、成熟したコーディングエージェントの実行基盤をそのまま使う形に変わりつつある。取り込み口として挙がっているのは、Claude Agent SDK、Codex SDK と app-server、OpenCode のサーバーと SDK、Pi の SDK と RPC モードだ。これらの実行基盤は、長いタスクでのコンテキスト圧縮、セッションの永続化、ヘッドレス実行をすでに備えている。対話で使うときと同じスキル、サブエージェント、指示ファイルをそのまま使い回せる。LangChain の広告運用エージェントも同じ考えで作られた。チームは「コーディングエージェントは知識労働者だ」と書き、LangSmith Sandbox の microVM に pandas、DuckDB、openpyxl を入れて渡した。そのうえで 6 つのスキル、19 ページの社内 wiki、広告プラットフォームとデータウェアハウスのツールを持たせた。基盤には自社のオープンソースハーネス Deep Agents を使っている。</p><p>この形に寄っていくのは、知識労働の中身がコーディングエージェントの仕事とほぼ同じだからだ。ファイルを読み、情報を変換し、分析を走らせ、結果を書く。難しいのは長時間の実行、コンテキストの管理、失敗からの回復のほうだが、これはハーネスの層の問題で、コーディング用途で何度も試されてきた。ただし Thoughtworks は注意点も挙げている。組み込みのシステムプロンプトやツールはエージェントをコードを書く方向へ誘導するので、業務に合わせて見直す必要がある。大きな組み込みプロンプトは毎ターンの費用に乗るので、トークン消費も増える。ガードレールもハーネスごとに違う。Codex と Claude Agent SDK はサンドボックスと承認ポリシーを備えているが、Pi はそれを拡張機能に任せている。</p>
+    <p>Mastra が 12 月 20 日に公開した State Signals は、エージェントの外で変わる状態を、system prompt を書き換えずに渡す仕組みだ。状態は <code>browser</code> のような名前付きの「レーン」に分かれ、スレッド単位で管理される。最初に状態の全体を <code>mode: 'snapshot'</code> で送り、その後は変わった部分だけを <code>mode: 'delta'</code> で送る。どちらも既存のコンテキストの後ろに追加されるので、system prompt と会話履歴はそのまま残る。送り方は 2 つある。ブラウザ連携がタブの切り替えを報告するような、ループの外からの更新には <code>sendStateSignal()</code> を使う。ループ内のプロセッサが持つ状態には <code>computeStateSignal()</code> を使い、モデルへの入力ステップごとに呼ばれて、snapshot、delta、変化なしのどれかを返す。同じ <code>cacheKey</code> と <code>mode</code> の更新は重複として捨てられる。何を変化とみなすかは、Mastra ではなく状態を送る側が決める。</p><p>この形に寄っていく理由は、これまでの 2 つの回避策がどちらも高くつくからだ。行動の前に毎回ブラウザを確認させるとツール呼び出しが増える。現在の状態を system prompt に書くと、更新のたびに先頭が変わって prompt cache が外れる。Claude Code の変更履歴にも同じ問題への修正が並んでいる。セッションの途中で追加された MCP やプラグインのツールをツール一覧に足すと、キャッシュの再利用が壊れていた。9 月の 2.1.267 からは、対応モデルにはそれらを遅延定義として渡すようになった。先頭は固定し、変化は後ろに積む。キャッシュを前提にしたエージェントでは、この構造が前提になりつつある。</p>
     <div class="example">
-      <div class="product">Thoughtworks Technology Radar Vol.35：Coding harness for general-purpose agents（11 月 4 日公開、Trial）</div>
-      <div class="approach">非コーディングのエージェントを、フレームワークで自作したループではなく、コーディングエージェントの実行基盤の上に作る</div>
-      <div class="detail">コンサルティング会社が自社の案件で使った結果を評価して Trial に置いている。社内では .NET アプリケーション移行の支援ツールをこの方法で作った。利点として、制御の自由度と引き換えに、十分に使い込まれた実行基盤が手に入ることを挙げる。注意点として、組み込みプロンプトがコード寄りであることと、トークン消費が増えることも併記しており、採用の判断材料がそろっている</div>
-      <a href="https://www.thoughtworks.com/radar/techniques/coding-harness-for-general-purpose-agents">📄 一次ソース</a>
+      <div class="product">Mastra（State Signals）</div>
+      <div class="approach">状態を名前付きレーンに分け、snapshot と delta を会話の末尾に追加する</div>
+      <div class="detail">Mastra は 12 月 20 日の記事で、ユーザーが手でタブを切り替えたのにエージェントは設定ページを開いたままだと思い込む例を挙げている。重複の判定は送る側が付ける cacheKey で行う。毎回ランダムなキーを付けると不要な更新が増え、状態が変わったのに同じキーを使うと必要な更新が捨てられる、と注意している</div>
+      <a href="https://mastra.ai/blog/state-signals">📄 一次ソース</a>
     </div>
     <div class="example">
-      <div class="product">LangChain：広告運用の分析エージェント（9 月 13 日公開、オープンソース化済み）</div>
-      <div class="approach">広告分析担当として、ファイル・シェル・サンドボックスを持つコーディングエージェントを作った。計算は決定論的なコードに移し、判断だけをモデルに任せた</div>
-      <div class="detail">最初の週次レポートは入力 390 万トークン、所要 18 分、費用は 3 ドル強だった。計算をコードに移した後は、約 40 倍安く、約 13 倍速い 85 秒になった。200 以上ある広告ツールは、検索・スキーマ取得・実行の 3 つのメタツール越しに見せ、初回ターンのコンテキストを約 3 万 8 千トークンから約 1 万 2 千トークンに減らした。数値はすべて LangChain の自己申告だ</div>
-      <a href="https://www.langchain.com/blog/paid-media-agent">📄 一次ソース</a>
+      <div class="product">Claude Code（セッション途中のツール追加）</div>
+      <div class="approach">途中でつながったツールを一覧に足さず、遅延定義として渡してキャッシュの先頭を守る</div>
+      <div class="detail">2.1.267（9 月 9 日）の変更履歴に、ToolSearch のないセッションでセッション途中の MCP やプラグインのツールをツール一覧に追加すると prompt cache の再利用が壊れる不具合の修正がある。10 月 16 日の 2.1.302 では、途中で追加したツールを ToolSearch や圧縮の後に読み直したときのキャッシュミスも直している</div>
+      <a href="https://code.claude.com/docs/en/changelog">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 社内業務のエージェントを新しく作るなら、フレームワークでループを組む前に、コーディングエージェントの SDK で足りないかを確かめる。採用するときは、組み込みのシステムプロンプトとツールを業務に合わせて見直し、1 ターンあたりのトークン費用を先に測る。</div>
+    <div class="takeaway"><strong>示唆:</strong> エージェントに渡す情報を「固定の先頭」と「変わる末尾」に分け、変わる情報を system prompt に書いていないかを確かめる。書いているなら、まずそこを追記型に移す。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 2: ハーネスには手を入れず、業務の側を少数のツールにして渡す</div>
+  <div class="section-title">📐 パターン 2: 更新はユーザーの発言と混ぜず、ランタイムからの通知として枠を付ける</div>
   <div class="theme-section">
-    <p>Tencent Hunyuan の Hypa（Hunyuan Physical Agent）は、Claude Code と Codex の実行ロジックを変えずにロボットを操作させる。ロボットは薄いサービス層を通して、5 つのツールとしてだけ見える。<code>/spec</code> は腕の構成、カメラの校正値、動作の単位と範囲、時間と動作回数の予算といった静的な情報を返す。<code>/status</code> は関節角やグリッパーの開き、残りの予算を返し、<code>/observe</code> はカメラ画像と深度を返す。<code>/act</code> は動作目標をまとめて実行して結果を返す。逆運動学はロボット側の制御器が解き、高水準のスキルは用意していない。<code>/finish</code> では、エージェントが成功・失敗・断念のどれかを宣言する。シミュレーターが持つ物体の正確な位置や完了フラグはエージェントに見せない。実機と同じく、自分の観測から成否を判断させるためだ。基盤モデル Hy4 を、汎用のエージェント軌跡 30 万件とロボット操作の軌跡 10 万件で追加学習した Hy4-Hypa は、2 つのシミュレーションベンチマークで平均成功率を 34.0% から 64.7% に上げたと報告している。</p><p>ハーネスを変えないのは、コーディングエージェント側の改善をそのまま受け取るためだ。計画、コンテキスト管理、自己検証が良くなれば、ロボットの作業にも効く。業務固有の工夫は、ツールの切り方と学習データに集める。LangChain の広告運用エージェントも同じ分け方をしている。200 以上の広告ツールを 3 つのメタツールにまとめ、書き込みは承認を通る別経路に分けた。どちらの例でも、ハーネスに合わせて業務を小さなツールの組に分解している。ただし Hypa の結果はすべて Tencent によるシミュレーション上の数字で、実機での検証も、コードとモデルの公開もまだない。</p>
+    <p>OpenClaw が 12 月 17 日にマージした PR #225505 は、実行中のチャットで AGENTS.md、スキル、ツール一覧、権限が変わったときの伝え方を変えた。以前は変更のたびに system prompt を作り直していたので、長い会話では変更のたびに履歴全体のキャッシュが外れていた。新しい方式では、system prompt と履歴の先頭をバイト単位で固定する。変更は「System prompt update.」という見出しのブロックとして一度だけ履歴に追加し、ユーザーの文章には混ぜない。こうした更新が正式な指示であることは、固定部分の Runtime Context に一度だけ書いておく。権限の変更も同じ更新ブロックで届け、別に出していた一時的な通知は廃止した。</p><p>作り直す方式がそもそも入った理由は、履歴に追記した更新をモデルが無視していたことだった。PR はその原因を、追記したことではなく届け方にあったと分析している。プロキシ経由では枠のないユーザー発言として、ワーカー経由ではユーザーのプロンプトの後ろに付けて送っていた。これではモデルからはプロンプトインジェクションに見える。PR は 10 回ずつの試行を載せている。枠のないユーザー発言として届けた場合、変更に従ったのは Opus が 10 回、Sonnet が 2 回、GPT-5.5 が 0 回だった。枠を付けたこの PR の方式では、3 モデルとも 10 回中 10 回だった。ただし、ユーザーが更新の見出しを貼り付けて偽装した場合に一部のモデルがそれに従う問題は、未解決の課題として残されている。枠は従わせるためにも、偽装を防ぐためにも要る。</p>
     <div class="example">
-      <div class="product">Tencent Hunyuan：Hypa（12 月 27〜28 日公開）</div>
-      <div class="approach">Claude Code と Codex のハーネスを変えず、ロボットを 5 つのツール（/spec・/status・/observe・/act・/finish）として渡し、モデル側を追加学習した</div>
-      <div class="detail">ハーネスを変えずに、ツール層と学習データだけで別の領域に持ち込んだ例として最も踏み込んでいる。RoboDojo では成功率が 24.1% から 62.3% に、RoboTwin 2.0 では 44.0% から 67.0% に上がった。両モデルが解いた 32 シーンでは、やり取りの回数の中央値が 70 から 20 に減り、1 タスクあたりの費用も 1.28 ドルから 0.52 ドルに下がったとしている。いずれも Tencent 自身によるシミュレーション上の測定で、実機での数値は出ていない</div>
-      <a href="https://hy.tencent.ai/research/hypa">📄 一次ソース</a>
+      <div class="product">OpenClaw（PR #225505）</div>
+      <div class="approach">指示の変更を、専用の見出しを付けたランタイムの更新として履歴に一度だけ追加する</div>
+      <div class="detail">Opus、Sonnet、GPT-5.5 で 10 回ずつ試し、枠のない追記と枠付きの追記で変更に従う割合を比べている。同じ方式で作り直し方式と同等の 10/10/10 に届いたことを、キャッシュを壊さない方式に切り替える根拠にした。ユーザーが見出しを偽装した場合の扱いは、残課題として明記されている</div>
+      <a href="https://github.com/openclaw/openclaw/pull/225505">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 既存のハーネスに業務を載せるときは、ハーネスを改造するより先に、業務を状態を読む・観測する・実行する・終了を宣言するといった少数のツールに切り出せるかを考える。シミュレーターの正解データのように本番では手に入らない情報は、検証の段階からエージェントに見せない。</div>
+    <div class="takeaway"><strong>示唆:</strong> 状態の更新をユーザーのメッセージに連結して送っているなら、専用の枠と「この枠は正式な更新だ」という固定の一文に置き換える。置き換えたら、ユーザーがその枠を偽装したときの挙動も合わせてテストする。</div>
   </div>
 </div>
 
 <div class="section">
-  <div class="section-title">📐 パターン 3: 道具を配るだけでは、コーディング以外の仕事の流れは変わらない</div>
+  <div class="section-title">📐 パターン 3: コンテキストから消えた状態は、変化がなくても取り直す</div>
   <div class="theme-section">
-    <p>Anthropic の研究チームは 12 月 7 日、量的社会科学の研究者を対象にしたランダム化比較試験の結果を公開した。コーディングエージェントを使っていなかった研究者 960 人のうち 400 人に、Claude Code を使える Claude Max を 2 か月間無償で提供し、残る 560 人を対照群とした。提供群で利用が対照群より増えたのは、データ整理（34% 対 25%）、分析とコーディング（42% 対 35%）、頑健性チェック（39% 対 28%）、改稿（約 35% 対 24%）だった。アイデア出し、文献レビュー、研究設計では意味のある差が出なかった。提供群は実証プロジェクトの開始が 14% 増えたが、論文の投稿・公開は 4% 増にとどまり、統計的に有意ではなかった。論文の質の差も有意ではなかった。研究者がボトルネックとして多く挙げたのはデータの入手と執筆だったが、ここでの AI 利用は対照群と変わらなかった。</p><p>著者らは、提供群は「主にコーディングと分析の高速化に使い、それ以外の働き方はあまり変えなかった」とまとめている。そのうえで、コーディングエージェントでソフトウェア開発以外の仕事を速めるには、個別のコーディング作業の自動化ではなく、研究の進め方そのものを変える必要があると結論づけた。一方、試験の開始前から自分で使い始めていた研究者 248 人は、プロジェクト開始が 24% 多く、論文の投稿・公開も 27% 多かった。ただしこの群は無作為に割り付けたものではないので、ツールの効果とは言い切れない。ハーネスを借りれば実行基盤は手に入るが、業務をファイル・ツール・検証の形に組み替えるところまでは自動では起きない。LangChain の例が wiki、決定論的なコード、承認カードまで作り込んでいたのは、この組み替えを人が設計した結果と読める（推測）。</p>
+    <p>追記型には弱点がある。状態を伝えたメッセージは、圧縮や切り詰めで後からコンテキストの外に押し出される。Mastra の <code>computeStateSignal()</code> には、直前の snapshot、それ以降の delta、<code>contextWindow.hasSnapshot</code> が渡される。圧縮で古い snapshot が消えると <code>hasSnapshot</code> が false になるので、ブラウザの状態が変わっていなくても新しい snapshot を送り直せる。保存されたスレッド履歴には元の snapshot と delta が別に残り、モデルが今見ている窓とは区別される。OpenClaw も同じ問題を扱っている。圧縮、リセット、モデルや経路の切り替えで再構築するときは、それまでの更新を片付ける。履歴の窓から古い更新が落ちたら、次のリクエストでは差分だけを送り直す。</p><p>ここで見えてくるのは、エージェントの状態管理が「保存された履歴」と「モデルが今見ている窓」の 2 層になったことだ。前者は記録として残り、後者は圧縮のたびに作り直される。状態の伝え方を設計するときは、今の窓に最新の全体像が入っているかを毎ステップ確かめる処理が必要になる。その責任をフレームワーク側が持つのか、アプリケーション側が持つのかは、実装によって異なる。Mastra は、何が変化かの判定と状態のマージ（たとえば閉じたタブの削除）をアプリケーション側の責任として明記している。</p>
     <div class="example">
-      <div class="product">Anthropic：コーディングエージェントは社会科学を速めるか（12 月 7 日公開、技術レポート）</div>
-      <div class="approach">研究者 960 人を無作為に分け、400 人に Claude Code を 2 か月間無償提供し、作業内容・成果物・質を 6 か月追跡した</div>
-      <div class="detail">非コーディングの専門職にコーディングエージェントを渡した効果を、ランダム化比較試験で測った数少ない公開例だ。使い道はコードを書く工程に集中し、アイデア出し、研究設計、データの入手、執筆は変わらなかった。無償期間の終了後に自費で Claude Max を契約した割合は、提供群 31%、対照群 14% だった。論文の質の採点は Claude Opus 5.5 による自動採点で、事前登録した指標に基づいている</div>
-      <a href="https://www.anthropic.com/research/social-science-rct">📄 一次ソース</a>
+      <div class="product">Mastra（computeStateSignal と hasSnapshot）</div>
+      <div class="approach">ウィンドウ内に snapshot が残っているかを毎ステップ確かめ、消えていれば送り直す</div>
+      <div class="detail">Mastra は入力ステップごとに computeStateSignal() を呼び、lastSnapshot、deltasSinceSnapshot、contextWindow.hasSnapshot を渡す。記事の 4 つ目の例が、切り詰めで snapshot が消えた後に、状態が変わっていなくても送り直すケースだ</div>
+      <a href="https://mastra.ai/blog/state-signals">📄 一次ソース</a>
     </div>
-    <div class="takeaway"><strong>示唆:</strong> 社内にコーディングエージェントを配るだけで、コード以外の業務が速くなるとは考えない。効果を出したい業務は、入力データの置き場所、使うツール、成果の確かめ方を先に決め、エージェントが扱える形に組み替えてから渡す。</div>
+    <div class="example">
+      <div class="product">OpenClaw（更新の片付けと差分の再送）</div>
+      <div class="approach">再構築では古い更新を片付け、窓から落ちた更新は差分だけを送り直す</div>
+      <div class="detail">同じ PR で、圧縮、リセット、モデルや経路の切り替えのときに以前の更新を片付ける処理と、履歴の窓が以前の更新を落としたときに次のリクエストで差分だけを再送する処理を入れている。追記型を続けるには、どの更新が今の窓に残っているかを管理する必要がある</div>
+      <a href="https://github.com/openclaw/openclaw/pull/225505">📄 一次ソース</a>
+    </div>
+    <div class="takeaway"><strong>示唆:</strong> 圧縮や切り詰めを入れるなら、その直後のステップで「今の状態の全体」が窓に入っているかをテストする。差分だけが残って元の snapshot が消えた状態は、古い状態のまま動き続けるより気づきにくい。</div>
   </div>
   <div class="editorial">
     <span class="label">✍️ 編集後記</span>
-    コーディングエージェントのハーネスは、コードを書くための道具から、ファイルとツールで表せる仕事なら何でも動かせる実行基盤になりつつある。ただし、ロボットでも広告運用でも、成果を出した例では、ハーネスの外にある業務の側をツールと検証の形に作り替えていた。借りられるのはループまでで、仕事の分解は自分たちで設計する必要がある。
+    状態をどう渡すかは、これまで「プロンプトに何を書くか」の問題として扱われてきた。今月出た実装は、これを書き込む場所、届けるときの枠、消えたときの取り直しという 3 つの設計判断に分けている。prompt cache が前提になった以上、先頭を固定したまま末尾で最新の状態を保つことが、ハーネスの仕事の一つになったと見ている。
   </div>
 </div>
 
 <div class="section">
   <div class="section-title">🔗 今号の動向ピックアップ</div>
-  <div class="quick-link"><a href="https://www.langchain.com/blog/how-to-build-a-company-coding-agent">LangChain、会社共有のコーディングエージェントの作り方を公開</a><span class="quick-summary">Deep Agents ハーネスの上で、指示、スキル、会話ごとのサンドボックス、ミドルウェア、スケジュール、メモリをそれぞれファイルやディレクトリで定義する構成を示した。秘密情報はサンドボックスの外のプロキシで付ける。業務エージェントがハーネスから借りる部品が一通りそろっており、第 1 セクションの「何を借りるか」の具体的な一覧として読める。</span></div>
-  <div class="quick-link"><a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">常駐型エージェントの 6 パターン — ハートビート、目標ファイル、夜間の記憶整理</a><span class="quick-summary">LangChain は Slack に常駐するエージェントについて、毎時のハートビート、目標ごとの Markdown ファイル、朝のブリーフィングを cron で回す共有スキル、夜間の記憶整理などのパターンをまとめた。未承諾の提案は 24 時間に 1 回まで、という注意の予算も決めている。コーディング用のハーネスで定型の非コーディング業務を回すときに、ハーネスの上へ何を足すかの実例になる。</span></div>
+  <div class="quick-link"><a href="https://mastra.ai/blog/announcing-mastra-event-engine">Mastra Event Engine — ワーカー障害やデプロイをまたいで実行を続ける実行モード</a><span class="quick-summary">Mastra は 12 月 21 日、ステップの出力を PubSub 上のイベントとして受け渡し、途中の結果をストレージに残して、ワーカーが落ちても続きから再開する実行モードを公開した。中断したステップは最初からやり直しになるため、再開のたびに最新の外部状態をエージェントに渡し直す本号の設計とも組み合わせて考える必要がある。</span></div>
+  <div class="quick-link"><a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">LangChain「Patterns for building persistent agents」</a><span class="quick-summary">LangChain は 12 月 19 日、常駐型エージェントが定期的に起きて状況を取り込むハートビートや、目標の進捗をメモリファイルに記録して起きるたびに読み直す設計を紹介した。外の変化を通知で受けるのではなく、エージェント側から取りに行く形で状態を同期する例として、本号のテーマと対になる。</span></div>
+  <div class="quick-link"><a href="https://www.openclacky.com/engineering/cache-invalidation-surface">OpenClacky「Every AI Agent Feature Is a Cache Invalidation Surface」</a><span class="quick-summary">OpenClacky の創業者が、スキル、メモリ、サブエージェント、モデル切り替えといった機能の一つひとつが prompt cache を壊す入り口になると論じ、system prompt をセッション中は固定して日付や OS などの変わる情報を別メッセージに出す設計を紹介している。変わる状態を先頭から外すという本号の第 1 セクションの考え方を、5 月の時点で実装していた例だ。</span></div>
 </div>
 
 <div class="section">
   <div class="section-title">📚 過去号</div>
+  <div class="archive-item"><span class="week">2026-12-31</span><div class="body"><a href="ai-trends/2026-12-31.html">コーディング以外の仕事も、コーディングエージェントのハーネスで動かす — ループは自作せず借りる、業務側は薄いツール層にして渡す、道具を配るだけでは仕事の流れは変わらない</a><span class="sub">非コーディング用のエージェントも、自前でエージェントループを組まずに、成熟したコーディングエージェントの実行基盤を借りて作り始めた。Thoughtworks は Claude Agent SDK、Codex SDK、OpenCode、Pi を挙げ、長いタスクでのコンテキスト圧縮、セッションの永続化、ヘッドレス実行がすでに揃っている点を利点とした。LangChain は広告運用の分析エージェントを、ファイルとシェルを持つコーディングエージェントとして作った</span></div></div>
   <div class="archive-item"><span class="week">2026-12-29</span><div class="body"><a href="ai-trends/2026-12-29.html">エージェントの評価器は「プロンプト 1 本の採点役」から「検証済みの部品」へ — 生成より先に批評役を作る、評価結果を分析して評価器の穴を探す、全件を読むには専用の小型モデルを使う</a><span class="sub">評価器は生成側より先に作り、人の判断と照合してから門番にする。Figma は良い例と悪い例を 500 件以上集めて批評役を先に作り、人のレビューを通してから生成側を自律ループで磨いた。Expedia はすべての LLM 判定を人のラベルで校正し、評価器ごとに一致率と校正状況をカードに記録している</span></div></div>
   <div class="archive-item"><span class="week">2026-12-26</span><div class="body"><a href="ai-trends/2026-12-26.html">エージェントの監視は「実行前に止める」だけでは足りない — 止める監視と後から読む監視を重ねる、監視が見ていない経路を先に塞ぐ、監視そのものを攻撃して取りこぼしを測る</a><span class="sub">監視は 2 層で組む。ツール呼び出しを実行前に止める同期の層と、推論を含む記録を後から読む非同期の層だ。Thinking Machines の同期モニタは 1 日約 6 億件の呼び出しを検査し、約 99% は決定論的なルールで判定する。記録の読み直しでは 4B の小型モデルで候補を絞り、大きい判定モデルに渡す。OpenAI も軽い検知器から調査エージェントまで段階を分けている</span></div></div>
   <div class="archive-item"><span class="week">2026-12-24</span><div class="body"><a href="ai-trends/2026-12-24.html">CI の失敗はエージェントが一次切り分けする — 診断は読み取り専用で修正と分ける、再実行で通っても flaky と決めない、直ったかはマージ後の実行で確かめる</a><span class="sub">診断するエージェントには読み取り権限だけを渡し、修正とは別の工程にする。OpenAI の openai-ci-v1 は Contents と Actions の読み取りだけで動き、ジョブの再実行もコードの変更もできない。GitLab の診断 Skill も、診断中は再実行・設定変更・ソース編集をしないと明記している</span></div></div>
@@ -229,7 +237,7 @@ footer a{color:var(--primary-500);text-decoration:none}
 </div>
 
 <footer>
-  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2026-12-31.json">data/ai-trends/2026-12-31.json</a>（このページは JSON からの生成物）</p>
+  <p>毎週火・木・土 07:00 発行。一次ソースは <a href="data/ai-trends/2027-01-02.json">data/ai-trends/2027-01-02.json</a>（このページは JSON からの生成物）</p>
   <p style="margin-top:.5rem"><a href="./">📰 日刊ダイジェストに戻る</a></p>
 </footer>
 </div>
